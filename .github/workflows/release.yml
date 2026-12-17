@@ -1,0 +1,134 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
+jobs:
+  create-release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+
+    - name: Get version from tag
+      id: tag_name
+      run: |
+        echo "version=${GITHUB_REF#refs/tags/v}" >> $GITHUB_OUTPUT
+
+    - name: Generate changelog
+      id: changelog
+      run: |
+        PREVIOUS_TAG=$(git describe --tags --abbrev=0 2>/dev/null || echo "")
+        if [ -z "$PREVIOUS_TAG" ]; then
+          CHANGELOG=$(git log --pretty=format:"%h %s" | head -20)
+        else
+          CHANGELOG=$(git log $PREVIOUS_TAG..HEAD --pretty=format:"%h %s")
+        fi
+        echo "changelog<<EOF" >> $GITHUB_OUTPUT
+        echo "$CHANGELOG" >> $GITHUB_OUTPUT
+        echo "EOF" >> $GITHUB_OUTPUT
+
+    - name: Create GitHub Release
+      uses: actions/create-release@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        tag_name: ${{ github.ref }}
+        release_name: Release ${{ steps.tag_name.outputs.version }}
+        body: |
+          ## Maschine Agent Instrument v${{ steps.tag_name.outputs.version }}
+
+          ### What's Changed
+
+          ${{ steps.changelog.outputs.changelog }}
+
+          ### Docker Images
+
+          ```bash
+          docker pull ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/backend:v${{ steps.tag_name.outputs.version }}
+          docker pull ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/frontend:v${{ steps.tag_name.outputs.version }}
+          ```
+
+          ### Installation
+
+          See [docs/INSTALLATION.md](https://github.com/${{ github.repository }}/blob/main/docs/INSTALLATION.md)
+
+          ### Contributors
+
+          Thank you to all contributors to this release! 🎉
+
+          ---
+
+          **Full Changelog:** https://github.com/${{ github.repository }}/compare/...v${{ steps.tag_name.outputs.version }}
+
+        draft: false
+        prerelease: false
+
+    - name: Build backend Docker image
+      uses: docker/setup-buildx-action@v3
+
+    - name: Log in to Container Registry
+      uses: docker/login-action@v3
+      with:
+        registry: ${{ env.REGISTRY }}
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Build and push backend
+      uses: docker/build-push-action@v5
+      with:
+        context: ./backend
+        file: ./docker/Dockerfile.backend
+        push: true
+        tags: |
+          ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/backend:v${{ steps.tag_name.outputs.version }}
+          ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/backend:latest
+
+    - name: Build and push frontend
+      uses: docker/build-push-action@v5
+      with:
+        context: ./frontend
+        file: ./docker/Dockerfile.frontend
+        push: true
+        tags: |
+          ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/frontend:v${{ steps.tag_name.outputs.version }}
+          ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/frontend:latest
+
+    - name: Publish to npm (optional)
+      if: false  # Enable when ready
+      run: |
+        cd frontend
+        npm ci
+        npm run build
+        npm publish
+
+    - name: Post release to Slack
+      if: success()
+      uses: 8398a7/action-slack@v3
+      with:
+        status: 'custom'
+        custom_payload: |
+          {
+            text: "🎉 Maschine Agent Instrument v${{ steps.tag_name.outputs.version }} Released!",
+            blocks: [
+              {
+                type: "section",
+                text: {
+                  type: "mrkdwn",
+                  text: "*Maschine Agent Instrument v${{ steps.tag_name.outputs.version }}* released 🎉\n\n<https://github.com/${{ github.repository }}/releases/tag/v${{ steps.tag_name.outputs.version }}|View Release>"
+                }
+              }
+            ]
+          }
+        webhook_url: ${{ secrets.SLACK_WEBHOOK }}

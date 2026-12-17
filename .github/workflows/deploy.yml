@@ -1,0 +1,138 @@
+name: Deploy with GitOps
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '.gitops/**'
+      - '.github/workflows/deploy.yml'
+  workflow_run:
+    workflows: ["Build & Push Docker Images"]
+    types: [completed]
+    branches: [main, dev]
+
+env:
+  REGISTRY: ghcr.io
+  GITOPS_REPO: ${{ github.repository }}-gitops
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' || github.event.workflow_run.conclusion == 'success'
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Determine environment
+      id: env
+      run: |
+        if [ "${{ github.ref }}" == "refs/heads/main" ]; then
+          echo "environment=production" >> $GITHUB_OUTPUT
+          echo "namespace=mai-prod" >> $GITHUB_OUTPUT
+        else
+          echo "environment=staging" >> $GITHUB_OUTPUT
+          echo "namespace=mai-staging" >> $GITHUB_OUTPUT
+        fi
+
+    - name: Checkout GitOps repo
+      uses: actions/checkout@v4
+      with:
+        repository: ${{ github.repository }}-gitops
+        ref: main
+        token: ${{ secrets.GITOPS_TOKEN }}
+        path: gitops-repo
+
+    - name: Update image references
+      run: |
+        IMAGE_TAG=${{ github.sha }}
+        ENV=${{ steps.env.outputs.environment }}
+
+        # Update backend image
+        sed -i "s|image: .*/backend:.*|image: ${{ env.REGISTRY }}/${{ github.repository }}/backend:${IMAGE_TAG}|g" \
+          gitops-repo/kustomize/${ENV}/backend-patch.yaml
+
+        # Update frontend image
+        sed -i "s|image: .*/frontend:.*|image: ${{ env.REGISTRY }}/${{ github.repository }}/frontend:${IMAGE_TAG}|g" \
+          gitops-repo/kustomize/${ENV}/frontend-patch.yaml
+
+    - name: Push updated manifests
+      working-directory: gitops-repo
+      run: |
+        git config user.name "GitHub Actions"
+        git config user.email "actions@github.com"
+        git add kustomize/
+        git commit -m "Update images for ${{ github.sha }}" || echo "No changes to commit"
+        git push
+
+    - name: Trigger ArgoCD sync
+      run: |
+        curl -X POST \
+          https://argocd.example.com/api/v1/applications/mai-${{ steps.env.outputs.environment }}/sync \
+          -H "Authorization: Bearer ${{ secrets.ARGOCD_TOKEN }}" \
+          -H "Content-Type: application/json" \
+          -d '{
+            "strategy": "auto",
+            "syncOptions": {
+              "Validate": false
+            }
+          }' || echo "ArgoCD sync triggered (or not configured yet)"
+
+    - name: Post deployment status
+      if: always()
+      uses: 8398a7/action-slack@v3
+      with:
+        status: ${{ job.status }}
+        text: 'Deploy to ${{ steps.env.outputs.environment }} ${{ job.status }}'
+        webhook_url: ${{ secrets.SLACK_WEBHOOK }}
+        fields: repo,message,commit,author
+
+  verify-deployment:
+    runs-on: ubuntu-latest
+    needs: deploy
+    if: success()
+
+    steps:
+    - name: Wait for deployment
+      run: sleep 30
+
+    - name: Health check
+      run: |
+        HEALTH_URL="https://mai-${{ needs.deploy.outputs.environment }}.example.com/health"
+
+        for i in {1..30}; do
+          if curl -f -s "$HEALTH_URL" > /dev/null; then
+            echo "✅ Deployment healthy"
+            exit 0
+          fi
+          echo "Attempt $i: Waiting for deployment..."
+          sleep 10
+        done
+
+        echo "❌ Deployment health check failed"
+        exit 1
+
+    - name: Run smoke tests
+      run: |
+        # Test API endpoints
+        curl -f https://mai-api.example.com/api/v1/maschine/expansions || exit 1
+        echo "✅ API endpoints responding"
+
+    - name: Notify Slack
+      if: success()
+      uses: 8398a7/action-slack@v3
+      with:
+        status: 'custom'
+        custom_payload: |
+          {
+            text: "✅ Deployment to ${{ needs.deploy.outputs.environment }} successful!",
+            blocks: [
+              {
+                type: "section",
+                text: {
+                  type: "mrkdwn",
+                  text: "*Maschine Agent Instrument*\n✅ Deployed to ${{ needs.deploy.outputs.environment }}\n${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}"
+                }
+              }
+            ]
+          }
+        webhook_url: ${{ secrets.SLACK_WEBHOOK }}

@@ -1,0 +1,14 @@
+# Backend
+backend/**          @backend-team
+
+# Frontend  
+frontend/**         @frontend-team
+
+# Documentation
+docs/**             @product-team
+
+# CI/CD
+.github/workflows/  @devops-team
+
+# GitOps
+.gitops/            @devops-team
