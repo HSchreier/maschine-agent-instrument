@@ -3,8 +3,11 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.v1.maschine.patterns import router as patterns_router
 from app.api.v1.hardware import router as hardware_router
+from app.migrations.init_db import init_database
 
 app = FastAPI(title="Maschine Agent Instrument API", version="0.1.0")
+
+init_database()
 
 # Tauri's webview origin is tauri://localhost (prod) / http://localhost:<devPort> (dev).
 app.add_middleware(
