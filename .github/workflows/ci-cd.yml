@@ -17,10 +17,10 @@ jobs:
     name: Lint Code
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608
 
       - name: Setup Node
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@60edb5dd545a775178cb333f96f72e5a60c0df58
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
@@ -39,10 +39,10 @@ jobs:
     name: Type Check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608
 
       - name: Setup Node
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@60edb5dd545a775178cb333f96f72e5a60c0df58
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
@@ -61,10 +61,10 @@ jobs:
     name: Unit Tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608
 
       - name: Setup Node
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@60edb5dd545a775178cb333f96f72e5a60c0df58
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
@@ -79,7 +79,7 @@ jobs:
         run: npm test
 
       - name: Upload coverage
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@c3ddbf1ccf85d2439c1a4c5ed9ba7a73ca23cce5
         with:
           directory: frontend/coverage
 
@@ -94,17 +94,17 @@ jobs:
       fail-fast: false
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608
 
       - name: Setup Node
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@60edb5dd545a775178cb333f96f72e5a60c0df58
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
           cache-dependency-path: 'frontend/package-lock.json'
 
       - name: Setup Rust
-        uses: actions-rs/toolchain@v1
+        uses: actions-rs/toolchain@16499b5e05bf2e26461f0a72c2bccf1ab04edb0a
         with:
           toolchain: stable
           override: true
@@ -118,7 +118,7 @@ jobs:
         run: npm run build
 
       - name: Build Tauri app
-        uses: tauri-apps/tauri-action@v0
+        uses: tauri-apps/tauri-action@6b6e45c3e7d58e39aa1326c74a54bac46f0d7c7f
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
@@ -134,10 +134,10 @@ jobs:
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608
 
       - name: Setup Node
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@60edb5dd545a775178cb333f96f72e5a60c0df58
         with:
           node-version: ${{ env.NODE_VERSION }}
 
@@ -150,7 +150,7 @@ jobs:
         run: npm audit --audit-level=moderate
 
       - name: Run Snyk scan
-        uses: snyk/actions/node@master
+        uses: snyk/actions/node@b2c84f37ff564e7d59fe14f4c0ce883c6a3f0e97
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         continue-on-error: true
@@ -163,7 +163,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: staging
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608
 
       - name: Deploy to staging
         env:
@@ -190,7 +190,7 @@ jobs:
           curl -f https://staging.mai.example.com/health || exit 1
 
       - name: Notify Slack
-        uses: slackapi/slack-github-action@v1.24.0
+        uses: slackapi/slack-github-action@e28cf165d92c77da91ee4f1c1f9a93db6cb11e5f
         with:
           webhook-url: ${{ secrets.SLACK_WEBHOOK }}
           payload: |
@@ -215,7 +215,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608
 
       - name: Deploy to production
         env:
@@ -242,7 +242,7 @@ jobs:
           curl -f https://mai.example.com/health || exit 1
 
       - name: Notify Slack
-        uses: slackapi/slack-github-action@v1.24.0
+        uses: slackapi/slack-github-action@e28cf165d92c77da91ee4f1c1f9a93db6cb11e5f
         with:
           webhook-url: ${{ secrets.SLACK_WEBHOOK }}
           payload: |
@@ -276,7 +276,7 @@ jobs:
           fi
 
       - name: Notify on completion
-        uses: slackapi/slack-github-action@v1.24.0
+        uses: slackapi/slack-github-action@e28cf165d92c77da91ee4f1c1f9a93db6cb11e5f
         with:
           webhook-url: ${{ secrets.SLACK_WEBHOOK }}
           payload: |
