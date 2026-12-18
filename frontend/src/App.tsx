@@ -10,6 +10,7 @@ import { ExpansionBrowser, ProjectGuideViewer } from './components';
 import { SettingsPanel } from './components/SettingsPanel';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer/Footer';
+import { EulaDialog } from './components/EulaDialog/EulaDialog';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import type { Pattern } from './types';
 import './styles/global.css';
@@ -24,6 +25,7 @@ export default function App() {
 
   return (
     <ErrorBoundary>
+      <EulaDialog />
       <div style={{ display: 'flex', flexDirection: 'column', height: '100vh' }}>
         <HeaderNav currentPage={currentPage} onPageChange={setCurrentPage} />
         <div style={{ flex: 1, overflow: 'auto' }}>
