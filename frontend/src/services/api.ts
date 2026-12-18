@@ -16,8 +16,8 @@ import type {
 // Backend URL (local sidecar process)
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://127.0.0.1:8765';
 
-// Request timeout (5 seconds for local sidecar)
-const REQUEST_TIMEOUT = 5000;
+// Request timeout (10 seconds for sidecar startup + network)
+const REQUEST_TIMEOUT = 10000;
 
 /**
  * Wrapper around fetch with timeout and error handling
