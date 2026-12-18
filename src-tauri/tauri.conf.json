@@ -35,6 +35,15 @@
     ],
     "resources": {
       "resources/mai-backend": "mai-backend"
+    },
+    "macOS": {
+      "minimumSystemVersion": "11.0",
+      "signingIdentity": "Developer ID Application",
+      "entitlements": "entitlements.plist",
+      "codeSigningCommand": "codesign",
+      "notarization": {
+        "script": "scripts/notarize.sh"
+      }
     }
   }
 }
