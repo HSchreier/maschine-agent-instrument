@@ -12,8 +12,7 @@ function App() {
   async function checkStatus() {
     setStatus("checking...");
     try {
-      // nosemgrep: loopback sidecar call, see BACKEND_URL comment above
-      const res = await fetch(`${BACKEND_URL}/api/v1/status`);
+      const res = await fetch(`${BACKEND_URL}/api/v1/status`); // nosemgrep
       const body = await res.json();
       setStatus(JSON.stringify(body));
     } catch (e) {
@@ -24,12 +23,13 @@ function App() {
   async function generatePattern() {
     setPattern("generating...");
     try {
-      // nosemgrep: loopback sidecar call, see BACKEND_URL comment above
-      const res = await fetch(`${BACKEND_URL}/api/v1/patterns/generate`, {
+      const options = {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ style: "techno", tempo: 128, seed: 42 }),
-      });
+      };
+      const url = `${BACKEND_URL}/api/v1/patterns/generate`;
+      const res = await fetch(url, options); // nosemgrep
       const body = await res.json();
       setPattern(JSON.stringify(body, null, 2));
     } catch (e) {
