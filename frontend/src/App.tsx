@@ -9,6 +9,7 @@ import { MixerPanel } from './components/MixerPanel/MixerPanel';
 import { ExpansionBrowser, ProjectGuideViewer } from './components';
 import { SettingsPanel } from './components/SettingsPanel';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { Footer } from './components/Footer/Footer';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import type { Pattern } from './types';
 import './styles/global.css';
@@ -25,48 +26,51 @@ export default function App() {
     <ErrorBoundary>
       <div style={{ display: 'flex', flexDirection: 'column', height: '100vh' }}>
         <HeaderNav currentPage={currentPage} onPageChange={setCurrentPage} />
-        {currentPage === 'expansions' ? (
-          <ExpansionBrowser />
-        ) : currentPage === 'guide' ? (
-          <ProjectGuideViewer />
-        ) : currentPage === 'settings' ? (
-          <SettingsPanel />
-        ) : (
-          <MainLayout
-            statusBar={<StatusBar />}
-          leftPane={
-            <GeneratorPanel
-              onPatternGenerated={(p) => {
-                setPattern(p);
-                setGeneratorLoading(false);
-                setGeneratorError(null);
-              }}
-              onError={setGeneratorError}
-            />
-          }
-          centerPane={
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', height: '100%' }}>
-              {generatorError && (
-                <div
-                  style={{
-                    padding: '12px 16px',
-                    backgroundColor: 'rgba(239, 68, 68, 0.1)',
-                    border: '1px solid var(--color-error)',
-                    borderRadius: '6px',
-                    color: 'var(--color-error)',
-                    fontSize: '14px',
-                  }}
-                >
-                  ⚠️ {generatorError}
-                </div>
-              )}
-              <PatternGrid pattern={pattern} isLoading={generatorLoading} />
-              {pattern && <PatternInfo pattern={pattern} />}
-            </div>
-          }
-          rightPane={<MixerPanel isMcpAvailable={false} />}
-        />
-        )}
+        <div style={{ flex: 1, overflow: 'auto' }}>
+          {currentPage === 'expansions' ? (
+            <ExpansionBrowser />
+          ) : currentPage === 'guide' ? (
+            <ProjectGuideViewer />
+          ) : currentPage === 'settings' ? (
+            <SettingsPanel />
+          ) : (
+            <MainLayout
+              statusBar={<StatusBar />}
+            leftPane={
+              <GeneratorPanel
+                onPatternGenerated={(p) => {
+                  setPattern(p);
+                  setGeneratorLoading(false);
+                  setGeneratorError(null);
+                }}
+                onError={setGeneratorError}
+              />
+            }
+            centerPane={
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', height: '100%' }}>
+                {generatorError && (
+                  <div
+                    style={{
+                      padding: '12px 16px',
+                      backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                      border: '1px solid var(--color-error)',
+                      borderRadius: '6px',
+                      color: 'var(--color-error)',
+                      fontSize: '14px',
+                    }}
+                  >
+                    ⚠️ {generatorError}
+                  </div>
+                )}
+                <PatternGrid pattern={pattern} isLoading={generatorLoading} />
+                {pattern && <PatternInfo pattern={pattern} />}
+              </div>
+            }
+            rightPane={<MixerPanel isMcpAvailable={false} />}
+          />
+          )}
+        </div>
+        <Footer />
       </div>
     </ErrorBoundary>
   );
