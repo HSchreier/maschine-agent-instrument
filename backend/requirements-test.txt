@@ -1,7 +1,5 @@
 -r requirements.txt
-pytest==8.3.3
 pytest-cov==6.0.0
-httpx==0.28.0
 mypy==1.13.0
 flake8==7.1.1
 bandit==1.8.0
