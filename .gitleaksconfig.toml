@@ -1,0 +1,66 @@
+[source]
+name = "Maschine Agent Instrument"
+since = "2026-01-01T00:00:00Z"
+max_depth = 1000000
+log_opts = ""
+
+[whitelist]
+branches = []
+commits = []
+files = [
+    "*.lock",
+    "*.md",
+    "*.json",
+    "node_modules/",
+    ".env.example",
+    "docs/",
+]
+paths = [
+    "CHANGELOG.md",
+    "README.md",
+    "LICENSE",
+]
+regexes = []
+
+[rules]
+
+[[rules.Allowlist]]
+description = "Skip npm lock files and test fixtures"
+regex = '''(?i)(package-lock|yarn.lock|\.example)'''
+tags = ["npm"]
+
+[[rules.Custom-API-Key]]
+description = "Generic API Key"
+regex = '''(?i)(api[_-]?key|apikey)['\''\"=\:\s]+(['\''\"]*[a-zA-Z0-9_\-]+['\''\"]*)\b'''
+keywords = ["api", "key", "apikey"]
+tags = ["api", "key"]
+
+[[rules.AWS-Key-Custom]]
+description = "AWS Key (Custom Pattern)"
+regex = '''AKIA[0-9A-Z]{16}'''
+tags = ["aws"]
+
+[[rules.MongoDB-Connection]]
+description = "MongoDB Connection String"
+regex = '''mongodb(\+srv)?://[a-zA-Z0-9_-]+:[a-zA-Z0-9_-]+@'''
+tags = ["mongodb"]
+
+[[rules.JWT-Token]]
+description = "JWT Tokens"
+regex = '''eyJ(eyJhbGc|0|[A-Za-z0-9_-]{10,}={0,2})'''
+tags = ["jwt"]
+
+[[rules.Slack-Token]]
+description = "Slack Token"
+regex = '''xox[baprs]-([0-9]{12})?[0-9]{10,13}'''
+tags = ["slack"]
+
+[[rules.GitHub-Token]]
+description = "GitHub Token"
+regex = '''ghp_[0-9a-zA-Z]{36}|github_pat_[0-9a-zA-Z]{22}_[0-9a-zA-Z]{59}'''
+tags = ["github"]
+
+[[rules.Private-Key]]
+description = "Private Key Pattern"
+regex = '''-----BEGIN (RSA|OPENSSH|EC|PGP) PRIVATE KEY-----'''
+tags = ["keys", "ssh", "gpg"]
