@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react';
 import { checkStatus } from './services/api';
 import { Layout } from './components/Layout';
-import { MaschineGenerator } from './components/MaschineGenerator';
+import { MaschineGenerator, ExpansionBrowser, ProjectGuideViewer } from './components';
+import { useLocalStorage } from './hooks/useLocalStorage';
 import './styles/global.css';
+
+type PageType = 'generator' | 'expansions' | 'guide';
 
 export default function App() {
   const [backendStatus, setBackendStatus] = useState<'connected' | 'error' | 'checking'>('checking');
+  const [currentPage, setCurrentPage] = useLocalStorage<PageType>('current-page', 'generator');
 
   useEffect(() => {
     checkStatus()
@@ -13,8 +17,20 @@ export default function App() {
       .catch(() => setBackendStatus('error'));
   }, []);
 
+  const renderPage = () => {
+    switch (currentPage) {
+      case 'expansions':
+        return <ExpansionBrowser />;
+      case 'guide':
+        return <ProjectGuideViewer />;
+      case 'generator':
+      default:
+        return <MaschineGenerator />;
+    }
+  };
+
   return (
-    <Layout>
+    <Layout currentPage={currentPage} onPageChange={setCurrentPage}>
       {backendStatus === 'error' && (
         <div
           style={{
@@ -47,7 +63,7 @@ export default function App() {
         </div>
       )}
 
-      <MaschineGenerator />
+      {renderPage()}
     </Layout>
   );
 }

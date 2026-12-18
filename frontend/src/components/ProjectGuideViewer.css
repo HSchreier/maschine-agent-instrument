@@ -1,0 +1,238 @@
+.guide {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 800px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.guide-header {
+  text-align: center;
+}
+
+.guide-header h2 {
+  margin: 0 0 8px 0;
+  font-size: 28px;
+  color: var(--color-primary);
+}
+
+.guide-header p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.guide-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 24px;
+  color: var(--color-text-secondary);
+}
+
+.spinner {
+  font-size: 32px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.guide-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 8px;
+  background-color: var(--color-surface-elevated);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-success));
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  min-width: 40px;
+  text-align: right;
+}
+
+.guide-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.step-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.step-header h3 {
+  margin: 0;
+  font-size: 20px;
+  color: var(--color-text-primary);
+  flex: 1;
+}
+
+.step-number {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.step-description {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.step-tips {
+  padding: 12px 16px;
+  background-color: var(--color-surface-elevated);
+  border-left: 3px solid var(--color-primary);
+  border-radius: 4px;
+}
+
+.step-tips h4 {
+  margin: 0 0 8px 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.step-tips ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.step-tips li {
+  margin: 6px 0;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+
+.step-action {
+  align-self: flex-start;
+}
+
+.guide-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nav-steps {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.step-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-dot:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.step-dot.active {
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  border-color: var(--color-primary);
+  transform: scale(1.2);
+}
+
+.step-dot.completed {
+  background-color: var(--color-success);
+  color: var(--color-text-inverse);
+  border-color: var(--color-success);
+}
+
+.step-dot.completed.active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.guide-error {
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+  background-color: rgba(239, 68, 68, 0.1);
+  border: 1px solid var(--color-error);
+  border-radius: 6px;
+  color: var(--color-error);
+  font-size: 13px;
+}
+
+.guide-error span {
+  flex-shrink: 0;
+}
+
+.guide-error p {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .guide {
+    gap: 16px;
+  }
+
+  .guide-content {
+    padding: 16px;
+  }
+
+  .step-header {
+    flex-direction: column;
+  }
+
+  .nav-steps {
+    gap: 6px;
+  }
+
+  .step-dot {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+}

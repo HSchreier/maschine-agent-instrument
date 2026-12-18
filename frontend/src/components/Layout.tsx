@@ -3,9 +3,14 @@ import './Layout.css';
 
 interface LayoutProps {
   children: ReactNode;
+  currentPage?: 'generator' | 'expansions' | 'guide';
+  onPageChange?: (page: 'generator' | 'expansions' | 'guide') => void;
 }
 
-export function Layout({ children }: LayoutProps) {
+export function Layout({ children, currentPage = 'generator', onPageChange }: LayoutProps) {
+  const handleNavClick = (page: 'generator' | 'expansions' | 'guide') => {
+    onPageChange?.(page);
+  };
 
   return (
     <div className="layout">
@@ -13,9 +18,24 @@ export function Layout({ children }: LayoutProps) {
         <div className="header-content">
           <h1 className="header-title">🎛️ MAI</h1>
           <nav className="header-nav">
-            <a href="#" className="nav-link active">Generator</a>
-            <a href="#" className="nav-link">Expansions</a>
-            <a href="#" className="nav-link">Guide</a>
+            <button
+              className={`nav-link ${currentPage === 'generator' ? 'active' : ''}`}
+              onClick={() => handleNavClick('generator')}
+            >
+              Generator
+            </button>
+            <button
+              className={`nav-link ${currentPage === 'expansions' ? 'active' : ''}`}
+              onClick={() => handleNavClick('expansions')}
+            >
+              Expansions
+            </button>
+            <button
+              className={`nav-link ${currentPage === 'guide' ? 'active' : ''}`}
+              onClick={() => handleNavClick('guide')}
+            >
+              Guide
+            </button>
           </nav>
         </div>
       </header>

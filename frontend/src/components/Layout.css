@@ -50,6 +50,10 @@
   border-radius: 4px;
   transition: all var(--transition-normal);
   border-bottom: 2px solid transparent;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
 }
 
 .nav-link:hover {
