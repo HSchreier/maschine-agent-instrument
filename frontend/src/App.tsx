@@ -1,56 +1,56 @@
-import { useState } from "react";
+/**
+ * App: Root component for Maschine Agent Instrument
+ *
+ * This will be replaced with real layout components in Phase 2.
+ * For now, it's a placeholder to verify the build works.
+ */
 
-// Sidecar backend, spawned by the Rust shell on startup - see src-tauri/src/lib.rs.
-// HTTP (not HTTPS) is intentional: this is loopback-only traffic to a process we spawned
-// ourselves, never leaves the machine, and never carries a real network identity to spoof.
-const BACKEND_URL = "http://127.0.0.1:8765";
+import { useEffect, useState } from 'react';
+import { checkStatus } from './services/api';
+import './styles/global.css';
 
-function App() {
-  const [status, setStatus] = useState<string>("not checked");
-  const [pattern, setPattern] = useState<string>("");
+export default function App() {
+  const [status, setStatus] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
-  async function checkStatus() {
-    setStatus("checking...");
-    try {
-      const res = await fetch(`${BACKEND_URL}/api/v1/status`); // nosemgrep
-      const body = await res.json();
-      setStatus(JSON.stringify(body));
-    } catch (e) {
-      setStatus(`error: ${e}`);
-    }
-  }
-
-  async function generatePattern() {
-    setPattern("generating...");
-    try {
-      const options = {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ style: "techno", tempo: 128, seed: 42 }),
-      };
-      const url = `${BACKEND_URL}/api/v1/patterns/generate`;
-      const res = await fetch(url, options); // nosemgrep
-      const body = await res.json();
-      setPattern(JSON.stringify(body, null, 2));
-    } catch (e) {
-      setPattern(`error: ${e}`);
-    }
-  }
+  useEffect(() => {
+    checkStatus()
+      .then(() => setStatus('✅ Backend connected'))
+      .catch(() => setError('❌ Backend not responding'));
+  }, []);
 
   return (
-    <div style={{ padding: 24, fontFamily: "monospace" }}>
-      <h1>Maschine Agent Instrument — sidecar bridge check</h1>
-      <p>This is a temporary proof-of-bridge screen, not the real UI.</p>
+    <div style={{ padding: '24px', fontFamily: 'var(--font-sans)' }}>
+      <h1 style={{ color: 'var(--color-primary)' }}>
+        🎛️ Maschine Agent Instrument
+      </h1>
+      <p style={{ color: 'var(--color-text-secondary)' }}>
+        Phase 1 Foundation: Ready for Phase 2 Components
+      </p>
 
-      <button onClick={checkStatus}>Check backend status</button>
-      <pre>{status}</pre>
+      {status && (
+        <div style={{ color: 'var(--color-success)', margin: '16px 0' }}>
+          {status}
+        </div>
+      )}
 
-      <button onClick={generatePattern}>
-        Generate pattern (techno, seed 42)
-      </button>
-      <pre>{pattern}</pre>
+      {error && (
+        <div style={{ color: 'var(--color-error)', margin: '16px 0' }}>
+          {error}
+        </div>
+      )}
+
+      <p style={{ color: 'var(--color-text-muted)', fontSize: '12px', marginTop: '32px' }}>
+        Real components coming in Phase 2:
+        <br />
+        • MaschineGenerator (pattern generation)
+        <br />
+        • ExpansionBrowser (114 expansions library)
+        <br />
+        • ProjectGuideViewer (6-step walkthrough)
+        <br />
+        • Responsive layouts (desktop, tablet, mobile)
+      </p>
     </div>
   );
 }
-
-export default App;

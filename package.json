@@ -3,6 +3,10 @@
   "private": true,
   "version": "0.1.0",
   "description": "Root-level Tauri CLI runner - actual frontend app lives in frontend/",
+  "engines": {
+    "node": "22.23.5",
+    "bun": ">=1.0.0"
+  },
   "scripts": {
     "tauri": "tauri"
   },

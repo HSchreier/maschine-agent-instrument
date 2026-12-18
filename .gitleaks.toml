@@ -1,0 +1,9 @@
+title = "Gitleaks config for Maschine Agent Instrument"
+description = "Ignore false positives from documentation examples"
+
+# Global allowlist for false positives
+[allowlist]
+  description = "False positives and documentation examples"
+  paths = [
+    "docs/CICD.md"  # Documentation file with examples of bad practices
+  ]

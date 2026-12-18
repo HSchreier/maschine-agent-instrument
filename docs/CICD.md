@@ -582,7 +582,7 @@ query = f"SELECT * FROM users WHERE id={user_input}"  ❌
 <div dangerouslySetInnerHTML={{__html: userInput}} />  ❌
 
 # Hard-coded credentials
-API_KEY = "sk_live_12345"  ❌
+API_KEY = "your_actual_key_here"  ❌
 ```
 
 ### Trivy Scans
