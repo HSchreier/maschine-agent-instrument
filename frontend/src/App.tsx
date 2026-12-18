@@ -1,56 +1,53 @@
-/**
- * App: Root component for Maschine Agent Instrument
- *
- * This will be replaced with real layout components in Phase 2.
- * For now, it's a placeholder to verify the build works.
- */
-
 import { useEffect, useState } from 'react';
 import { checkStatus } from './services/api';
+import { Layout } from './components/Layout';
+import { MaschineGenerator } from './components/MaschineGenerator';
 import './styles/global.css';
 
 export default function App() {
-  const [status, setStatus] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [backendStatus, setBackendStatus] = useState<'connected' | 'error' | 'checking'>('checking');
 
   useEffect(() => {
     checkStatus()
-      .then(() => setStatus('✅ Backend connected'))
-      .catch(() => setError('❌ Backend not responding'));
+      .then(() => setBackendStatus('connected'))
+      .catch(() => setBackendStatus('error'));
   }, []);
 
   return (
-    <div style={{ padding: '24px', fontFamily: 'var(--font-sans)' }}>
-      <h1 style={{ color: 'var(--color-primary)' }}>
-        🎛️ Maschine Agent Instrument
-      </h1>
-      <p style={{ color: 'var(--color-text-secondary)' }}>
-        Phase 1 Foundation: Ready for Phase 2 Components
-      </p>
-
-      {status && (
-        <div style={{ color: 'var(--color-success)', margin: '16px 0' }}>
-          {status}
+    <Layout>
+      {backendStatus === 'error' && (
+        <div
+          style={{
+            padding: '16px 20px',
+            backgroundColor: 'rgba(239, 68, 68, 0.1)',
+            border: '1px solid var(--color-error)',
+            borderRadius: '6px',
+            color: 'var(--color-error)',
+            marginBottom: '24px',
+            fontSize: '14px',
+          }}
+        >
+          ⚠️ Backend connection failed. Some features may not work.
         </div>
       )}
 
-      {error && (
-        <div style={{ color: 'var(--color-error)', margin: '16px 0' }}>
-          {error}
+      {backendStatus === 'connected' && (
+        <div
+          style={{
+            padding: '12px 16px',
+            backgroundColor: 'rgba(34, 197, 94, 0.1)',
+            border: '1px solid var(--color-success)',
+            borderRadius: '6px',
+            color: 'var(--color-success)',
+            marginBottom: '24px',
+            fontSize: '12px',
+          }}
+        >
+          ✅ Backend connected
         </div>
       )}
 
-      <p style={{ color: 'var(--color-text-muted)', fontSize: '12px', marginTop: '32px' }}>
-        Real components coming in Phase 2:
-        <br />
-        • MaschineGenerator (pattern generation)
-        <br />
-        • ExpansionBrowser (114 expansions library)
-        <br />
-        • ProjectGuideViewer (6-step walkthrough)
-        <br />
-        • Responsive layouts (desktop, tablet, mobile)
-      </p>
-    </div>
+      <MaschineGenerator />
+    </Layout>
   );
 }
