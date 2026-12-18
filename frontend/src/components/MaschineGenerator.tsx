@@ -86,12 +86,15 @@ export function MaschineGenerator() {
           <Select
             label="Tempo (BPM)"
             value={state.tempoInput}
-            options={Object.entries(TEMPO_RANGES).map(([, range]) => ({
-              value: String(range.min),
+            options={Object.entries(TEMPO_RANGES).map(([key, range]) => ({
+              value: `${key}-${range.min}`,
               label: range.label,
             }))}
-            onChange={(e) =>
-              setState((s) => ({ ...s, tempoInput: e.target.value }))
+            onChange={(e) => {
+              const selectedKey = e.target.value.split('-')[0];
+              const selectedRange = TEMPO_RANGES[selectedKey as keyof typeof TEMPO_RANGES];
+              setState((s) => ({ ...s, tempoInput: String(selectedRange.min) }))
+            }
             }
           />
         </div>
