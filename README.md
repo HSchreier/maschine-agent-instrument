@@ -18,7 +18,7 @@
 [![bun](https://img.shields.io/badge/bun-package%20manager-fbf0df?logo=bun)](frontend/package.json)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Status](https://img.shields.io/badge/Status-🟡%20In%20Development-orange)](#-status)
+[![Status](https://img.shields.io/badge/Status-✅%20v1.0.0--alpha-brightgreen)](#-status)
 
 **Stop sequencing. Start producing.**
 AI generates a professional drum pattern for your Maschine in seconds — pick a style, pick a

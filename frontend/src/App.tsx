@@ -1,56 +1,60 @@
-import { useState } from "react";
+import React, { useState } from 'react'
+import './App.css'
+import './pages/pages.css'
+import PatternInput from './pages/PatternInput'
+import ExpansionBrowser from './pages/ExpansionBrowser'
+import PatternGrid from './pages/PatternGrid'
 
-// Sidecar backend, spawned by the Rust shell on startup - see src-tauri/src/lib.rs.
-// HTTP (not HTTPS) is intentional: this is loopback-only traffic to a process we spawned
-// ourselves, never leaves the machine, and never carries a real network identity to spoof.
-const BACKEND_URL = "http://127.0.0.1:8765";
+type Page = 'input' | 'expansions' | 'pattern'
 
-function App() {
-  const [status, setStatus] = useState<string>("not checked");
-  const [pattern, setPattern] = useState<string>("");
+export default function App() {
+  const [currentPage, setCurrentPage] = useState<Page>('input')
+  const [expansion, setExpansion] = useState<string>('')
+  const [expansionName, setExpansionName] = useState<string>('')
+  const [prompt, setPrompt] = useState<string>('')
 
-  async function checkStatus() {
-    setStatus("checking...");
-    try {
-      const res = await fetch(`${BACKEND_URL}/api/v1/status`); // nosemgrep
-      const body = await res.json();
-      setStatus(JSON.stringify(body));
-    } catch (e) {
-      setStatus(`error: ${e}`);
-    }
+  const handleSelectExpansion = (expId: string, name?: string) => {
+    setExpansion(expId)
+    setExpansionName(name || expId)
+    setCurrentPage('input')
   }
 
-  async function generatePattern() {
-    setPattern("generating...");
-    try {
-      const options = {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ style: "techno", tempo: 128, seed: 42 }),
-      };
-      const url = `${BACKEND_URL}/api/v1/patterns/generate`;
-      const res = await fetch(url, options); // nosemgrep
-      const body = await res.json();
-      setPattern(JSON.stringify(body, null, 2));
-    } catch (e) {
-      setPattern(`error: ${e}`);
-    }
+  const handleGeneratePattern = (input: string) => {
+    setPrompt(input)
+    setCurrentPage('pattern')
   }
 
   return (
-    <div style={{ padding: 24, fontFamily: "monospace" }}>
-      <h1>Maschine Agent Instrument — sidecar bridge check</h1>
-      <p>This is a temporary proof-of-bridge screen, not the real UI.</p>
+    <div className="app">
+      <header className="app-header">
+        <h1>🎹 Maschine Agent Instrument</h1>
+        <p>AI-powered drum pattern generator</p>
+      </header>
 
-      <button onClick={checkStatus}>Check backend status</button>
-      <pre>{status}</pre>
+      <main className="app-main">
+        {currentPage === 'input' && (
+          <PatternInput
+            expansion={expansion}
+            expansionName={expansionName}
+            onSelectExpansion={() => setCurrentPage('expansions')}
+            onGenerate={handleGeneratePattern}
+          />
+        )}
 
-      <button onClick={generatePattern}>
-        Generate pattern (techno, seed 42)
-      </button>
-      <pre>{pattern}</pre>
+        {currentPage === 'expansions' && (
+          <ExpansionBrowser
+            onSelect={(expId, name) => handleSelectExpansion(expId, name)}
+          />
+        )}
+
+        {currentPage === 'pattern' && (
+          <PatternGrid
+            expansion={expansion}
+            prompt={prompt}
+            onBack={() => setCurrentPage('input')}
+          />
+        )}
+      </main>
     </div>
-  );
+  )
 }
-
-export default App;
