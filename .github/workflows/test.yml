@@ -40,22 +40,6 @@ jobs:
       run: |
         pytest backend/tests -v --cov=backend/app --cov-report=xml --cov-report=term --cov-fail-under=80
 
-    - name: Check coverage report
-      run: |
-        COVERAGE=$(grep -o 'TOTAL.*' backend/tests/.coverage* | tail -1 | grep -o '[0-9]*%' | sed 's/%//')
-        if [ -z "$COVERAGE" ]; then
-          COVERAGE=$(tail -5 coverage.xml | grep -o 'line-rate="[^"]*"' | head -1 | grep -o '[0-9.]*' | awk '{print int($1*100)}')
-        fi
-        if [ -z "$COVERAGE" ]; then
-          COVERAGE=0
-        fi
-        echo "Backend coverage: $COVERAGE%"
-        if [ "$COVERAGE" -lt 80 ]; then
-          echo "❌ Coverage $COVERAGE% below 80% threshold"
-          exit 1
-        fi
-        echo "✅ Backend coverage: $COVERAGE%"
-
     - name: Upload coverage
       uses: codecov/codecov-action@v3
       with:
@@ -88,17 +72,7 @@ jobs:
       run: cd frontend && bun run type-check
 
     - name: Run tests with coverage
-      run: cd frontend && bun run test -- --coverage --reporter=verbose
-
-    - name: Check coverage thresholds
-      run: |
-        cd frontend
-        COVERAGE=$(cat coverage/coverage-final.json | grep -o '"lines"[^}]*}' | grep -o '[0-9.]*' | head -1)
-        if (( $(echo "$COVERAGE < 70" | bc -l) )); then
-          echo "❌ Frontend coverage ${COVERAGE}% below 70% threshold"
-          exit 1
-        fi
-        echo "✅ Frontend coverage: ${COVERAGE}%"
+      run: cd frontend && bun run test:coverage
 
     - name: Upload coverage
       uses: codecov/codecov-action@v3
@@ -122,7 +96,7 @@ jobs:
         output: 'trivy-results.sarif'
 
     - name: Upload Trivy results to GitHub Security tab
-      uses: github/codeql-action/upload-sarif@v2
+      uses: github/codeql-action/upload-sarif@v3
       with:
         sarif_file: 'trivy-results.sarif'
 

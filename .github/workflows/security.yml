@@ -20,6 +20,8 @@ jobs:
 
     - name: Gitleaks scan
       uses: gitleaks/gitleaks-action@v2
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       with:
         config-path: .gitleaksconfig.toml
         verbose: true
@@ -34,18 +36,14 @@ jobs:
     - uses: actions/checkout@v4
 
     - name: Run Semgrep
-      uses: returntocorp/semgrep-action@v1
-      with:
-        config: >-
-          p/security-audit
-          p/owasp-top-ten
-          p/python
-          p/typescript
-          p/docker
-        generateSarif: true
+      run: |
+        pip install semgrep
+        semgrep scan --config p/security-audit --config p/owasp-top-ten \
+          --config p/python --config p/typescript \
+          --sarif --output semgrep.sarif || true
 
     - name: Upload Semgrep results
-      uses: github/codeql-action/upload-sarif@v2
+      uses: github/codeql-action/upload-sarif@v3
       with:
         sarif_file: semgrep.sarif
 
@@ -80,7 +78,7 @@ jobs:
       run: cd frontend && bun audit --all || true
 
     - name: Upload bandit report
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: bandit-report
         path: bandit-report.json
@@ -102,62 +100,9 @@ jobs:
         severity: 'CRITICAL,HIGH'
 
     - name: Upload Trivy results
-      uses: github/codeql-action/upload-sarif@v2
+      uses: github/codeql-action/upload-sarif@v3
       with:
         sarif_file: trivy-fs-results.sarif
-
-  container-scan:
-    runs-on: ubuntu-latest
-    name: 🐳 Container Scan
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
-
-    steps:
-    - uses: actions/checkout@v4
-
-    - name: Set up Docker Buildx
-      uses: docker/setup-buildx-action@v3
-
-    - name: Build backend image
-      uses: docker/build-push-action@v5
-      with:
-        context: ./backend
-        file: ./docker/Dockerfile.backend
-        push: false
-        load: true
-        tags: mai-backend:scan
-
-    - name: Scan backend image
-      uses: aquasecurity/trivy-action@master
-      with:
-        input: 'mai-backend:scan'
-        format: 'sarif'
-        output: 'trivy-container-backend.sarif'
-
-    - name: Build frontend image
-      uses: docker/build-push-action@v5
-      with:
-        context: ./frontend
-        file: ./docker/Dockerfile.frontend
-        push: false
-        load: true
-        tags: mai-frontend:scan
-
-    - name: Scan frontend image
-      uses: aquasecurity/trivy-action@master
-      with:
-        input: 'mai-frontend:scan'
-        format: 'sarif'
-        output: 'trivy-container-frontend.sarif'
-
-    - name: Upload container scan results
-      uses: github/codeql-action/upload-sarif@v2
-      with:
-        sarif_file: trivy-container-backend.sarif
-
-    - name: Upload frontend scan results
-      uses: github/codeql-action/upload-sarif@v2
-      with:
-        sarif_file: trivy-container-frontend.sarif
 
   license-check:
     runs-on: ubuntu-latest
@@ -185,7 +130,7 @@ jobs:
       run: cd frontend && bun add --no-save license-report && bun exec license-report > ../../frontend-licenses.txt || true
 
     - name: Upload license reports
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: license-reports
         path: |

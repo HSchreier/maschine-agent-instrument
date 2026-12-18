@@ -13,7 +13,9 @@
 [![Python 3.11](https://img.shields.io/badge/Python-3.11.9-blue?logo=python)](backend/.python-version)
 [![Rust](https://img.shields.io/badge/Rust-1.100.1-orange?logo=rust)](rust-toolchain.toml)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115-green)](https://fastapi.tiangolo.com/)
-[![Tauri](https://img.shields.io/badge/Tauri-desktop%20shell-24C8DB?logo=tauri)](docs/TECH_DOC.md)
+[![Tauri](https://img.shields.io/badge/Tauri-v2%20scaffolded-24C8DB?logo=tauri)](docs/TECH_DOC.md)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)](frontend/package.json)
+[![bun](https://img.shields.io/badge/bun-package%20manager-fbf0df?logo=bun)](frontend/package.json)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-🟡%20In%20Development-orange)](#-status)
@@ -123,8 +125,9 @@ What actually exists in this repo right now — not the aspirational plan:
 | **Pattern generation** | ✅ Built | 5 styles, deterministic, unit-tested |
 | **CI/CD** | ✅ Built | Tests + full security suite, branch protection on `dev`/`main` — see [`docs/CICD.md`](docs/CICD.md) |
 | **Rust toolchain** | ✅ Set up | Pinned via `rust-toolchain.toml` |
-| **`src-tauri/` desktop shell** | ❌ Not started | Next up |
-| **`frontend/` React UI** | ❌ Not started | Will adapt components from Agentic Instruments — see [`docs/AGENTIC_ONBOARDING.md`](docs/AGENTIC_ONBOARDING.md) |
+| **`src-tauri/` desktop shell** | 🟡 Scaffolded | Compiles clean (`cargo check`); spawns backend sidecar from Rust on startup. Full `tauri dev` window+sidecar launch still being verified end-to-end |
+| **Backend sidecar packaging** | 🟡 Working, not signed | PyInstaller `--onedir`, ad-hoc codesigned, verified serving real requests standalone — see `backend/build_sidecar.sh`. Real Developer ID signing/notarization not done |
+| **`frontend/` React UI** | 🟡 Scaffolded | Vite+React+TS via bun, pinned to port 1420 for Tauri. Current `App.tsx` is a throwaway bridge-check screen, not real UI — real components still to adapt from Agentic Instruments, see [`docs/AGENTIC_ONBOARDING.md`](docs/AGENTIC_ONBOARDING.md) |
 | **114 Expansions, MIDI send, project guide** | ❌ Not started | Planned per `PROJECT.md`, no code yet |
 | **Code signing / notarization** | ❌ Not started | Needed before public distribution |
 
@@ -134,8 +137,9 @@ What actually exists in this repo right now — not the aspirational plan:
 
 | Layer | Technology | Status |
 |---|---|---|
-| **Desktop shell** | Tauri (Rust) | Decided, not scaffolded |
-| **Frontend** | React 18, TypeScript, Vite, bun | Not started |
+| **Desktop shell** | Tauri v2 (Rust 1.100.1) | 🟡 Scaffolded, compiles clean |
+| **Frontend** | React 19, TypeScript, Vite, bun | 🟡 Scaffolded (throwaway bridge-check UI) |
+| **Sidecar packaging** | PyInstaller `--onedir` + ad-hoc codesign | 🟡 Working locally, not signed for distribution |
 | **Backend** | FastAPI, Python 3.11.9 (pyenv-pinned) | ✅ Built |
 | **Validation** | Pydantic | ✅ Built |
 | **Backend testing** | pytest, httpx (`TestClient`) | ✅ Built, 16 tests |
@@ -168,10 +172,24 @@ uvicorn app.main:app --reload --port 8000
 # http://localhost:8000/docs for interactive Swagger UI
 ```
 
-### Desktop shell / frontend
+### Desktop shell (Tauri + frontend)
 
-Not scaffolded yet — see [Current Build Status](#-current-build-status). This section will be
-filled in once `src-tauri/` and `frontend/` exist.
+```bash
+# 1. Build the backend sidecar (PyInstaller, requires backend/venv already set up above)
+cd backend && ./build_sidecar.sh && cd ..
+
+# 2. Install JS deps (root: Tauri CLI, frontend: React app)
+bun install
+cd frontend && bun install && cd ..
+
+# 3. Run the desktop app in dev mode
+bun run tauri dev
+```
+
+This compiles the Rust shell (first run compiles ~350 crates — slow, cached after), starts the
+Vite dev server on `localhost:1420`, opens a native window, and spawns the backend sidecar from
+Rust. The current frontend is a bare-bones screen with two buttons to prove the bridge
+(`/api/v1/status`, `/api/v1/patterns/generate`) — not the real UI yet.
 
 ---
 
@@ -224,9 +242,10 @@ Full detail, exact required-check names, and the local dev/test commands:
 Phase: 🟡 MVP Development — Week 1 (started Dec 18, 2026)
 Target: Q1 2027
 
-Done:      Backend API (2 endpoints), pattern generation, CI/CD, security gates, Rust toolchain
-Next:      src-tauri/ shell, spawn backend as sidecar, verify bridge end-to-end
-Then:      frontend/ (adapt Agentic Instruments components)
+Done:      Backend API (2 endpoints), pattern generation, CI/CD, security gates, Rust toolchain,
+           src-tauri/ + frontend/ scaffolded, sidecar spawns from Rust, PyInstaller packaging works
+Next:      Verify full `tauri dev` window launch end-to-end, then real frontend components
+           (adapt from Agentic Instruments) instead of the throwaway bridge-check screen
 ```
 
 ---
