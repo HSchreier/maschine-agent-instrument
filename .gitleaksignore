@@ -1,0 +1,5 @@
+# Gitleaks ignore file
+# False positives from documentation examples
+
+# CICD.md: Example of hard-coded API key (documentation example, not real)
+937e7adb8fd36a4813e299d8546dd4f939c2e5d8:sk_live_12345
