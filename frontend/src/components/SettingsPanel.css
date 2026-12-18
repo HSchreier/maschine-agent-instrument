@@ -1,0 +1,114 @@
+.settings-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 32px;
+  max-width: 600px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.settings-header {
+  text-align: center;
+}
+
+.settings-header h2 {
+  margin: 0 0 8px 0;
+  font-size: 28px;
+  color: var(--color-primary);
+}
+
+.settings-header p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.settings-section h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.settings-option {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.settings-description {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.settings-description a {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.settings-description a:hover {
+  text-decoration: underline;
+}
+
+.shortcuts-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.shortcuts-table tr {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.shortcuts-table tr:last-child {
+  border-bottom: none;
+}
+
+.shortcut-key {
+  padding: 10px 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-primary);
+  width: 60px;
+}
+
+.shortcut-desc {
+  padding: 10px 0 10px 16px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.about-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.about-content p {
+  margin: 0;
+}
+
+.about-content strong {
+  color: var(--color-text-primary);
+}
+
+@media (max-width: 768px) {
+  .settings-panel {
+    padding: 20px;
+    gap: 24px;
+  }
+
+  .settings-header h2 {
+    font-size: 22px;
+  }
+}

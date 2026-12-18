@@ -7,12 +7,13 @@ import { PatternGrid } from './components/PatternGrid/PatternGrid';
 import { PatternInfo } from './components/PatternInfo/PatternInfo';
 import { MixerPanel } from './components/MixerPanel/MixerPanel';
 import { ExpansionBrowser, ProjectGuideViewer } from './components';
+import { SettingsPanel } from './components/SettingsPanel';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import type { Pattern } from './types';
 import './styles/global.css';
 
-type PageType = 'generator' | 'expansions' | 'guide';
+type PageType = 'generator' | 'expansions' | 'guide' | 'settings';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useLocalStorage<PageType>('current-page', 'generator');
@@ -28,6 +29,8 @@ export default function App() {
           <ExpansionBrowser />
         ) : currentPage === 'guide' ? (
           <ProjectGuideViewer />
+        ) : currentPage === 'settings' ? (
+          <SettingsPanel />
         ) : (
           <MainLayout
             statusBar={<StatusBar />}

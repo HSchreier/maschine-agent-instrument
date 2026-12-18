@@ -1,6 +1,6 @@
 import styles from './HeaderNav.module.css';
 
-type PageType = 'generator' | 'expansions' | 'guide';
+type PageType = 'generator' | 'expansions' | 'guide' | 'settings';
 
 interface HeaderNavProps {
   currentPage: PageType;
@@ -13,6 +13,7 @@ export function HeaderNav({ currentPage, onPageChange }: HeaderNavProps) {
     { id: 'generator', label: 'Generator', icon: '🎛️' },
     { id: 'expansions', label: 'Expansions', icon: '📚' },
     { id: 'guide', label: 'Guide', icon: '📖' },
+    { id: 'settings', label: 'Settings', icon: '⚙️' },
   ];
 
   return (
