@@ -3,8 +3,6 @@
 # Pre-push hook: Runs all CI checks before allowing push to GitHub
 # If any check fails, the push is blocked
 
-set -e
-
 echo "🔍 Running pre-push checks..."
 echo ""
 
@@ -15,6 +13,11 @@ YELLOW='\033[1;33m'
 NC='\033[0m' # No Color
 
 FAILED=0
+
+# Activate backend venv once for all backend commands
+cd backend
+source venv/bin/activate
+cd ..
 
 # 1. Backend Tests
 echo "${YELLOW}1️⃣  Running backend tests...${NC}"
