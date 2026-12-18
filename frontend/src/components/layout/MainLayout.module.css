@@ -1,0 +1,158 @@
+.mainLayout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--color-bg);
+}
+
+.statusBar {
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-bg-secondary);
+}
+
+.layoutContent {
+  display: grid;
+  grid-template-columns: 280px 1fr 300px;
+  gap: var(--spacing-md);
+  flex: 1;
+  overflow: hidden;
+  padding: var(--spacing-md);
+}
+
+.paneLeft,
+.paneCenter,
+.paneRight {
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+}
+
+/* Mobile tabs */
+.mobileTabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-bg-secondary);
+  flex-shrink: 0;
+}
+
+.mobileTab {
+  flex: 1;
+  padding: var(--spacing-md);
+  text-align: center;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  font-weight: var(--font-weight-medium);
+  font-family: var(--font-body);
+}
+
+.mobileTab:hover {
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+.mobileTab.active {
+  border-bottom-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.mobileContent {
+  flex: 1;
+  overflow: hidden;
+}
+
+.pane {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: var(--color-bg-secondary);
+  padding: var(--spacing-md);
+}
+
+/* Responsive breakpoints */
+@media (max-width: 1400px) {
+  .layoutContent {
+    grid-template-columns: 280px 1fr;
+  }
+
+  .paneRight {
+    display: none;
+  }
+}
+
+@media (max-width: 1200px) {
+  .layoutContent {
+    grid-template-columns: 260px 1fr;
+  }
+
+  .paneLeft {
+    padding: var(--spacing-md);
+  }
+}
+
+@media (max-width: 768px) {
+  .mainLayout {
+    overflow: hidden;
+  }
+
+  .layoutContent {
+    display: none;
+  }
+
+  .mobileTabs {
+    display: flex;
+  }
+
+  .mobileContent {
+    display: flex;
+  }
+}
+
+/* Scrollbar styling for panes */
+.paneLeft::-webkit-scrollbar,
+.paneCenter::-webkit-scrollbar,
+.paneRight::-webkit-scrollbar,
+.pane::-webkit-scrollbar {
+  width: 8px;
+}
+
+.paneLeft::-webkit-scrollbar-track,
+.paneCenter::-webkit-scrollbar-track,
+.paneRight::-webkit-scrollbar-track,
+.pane::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+.paneLeft::-webkit-scrollbar-thumb,
+.paneCenter::-webkit-scrollbar-thumb,
+.paneRight::-webkit-scrollbar-thumb,
+.pane::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+.paneLeft::-webkit-scrollbar-thumb:hover,
+.paneCenter::-webkit-scrollbar-thumb:hover,
+.paneRight::-webkit-scrollbar-thumb:hover,
+.pane::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-light);
+}
+
+/* Firefox scrollbar */
+.paneLeft,
+.paneCenter,
+.paneRight,
+.pane {
+  scrollbar-color: var(--color-border) var(--color-bg);
+  scrollbar-width: thin;
+}

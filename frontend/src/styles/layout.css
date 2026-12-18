@@ -1,0 +1,169 @@
+/* Layout System: Three-Pane Grid for MAI Redesign */
+
+/* Main layout container */
+.main-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Status bar (sticky top) */
+.layout-status-bar {
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-bg-secondary);
+}
+
+/* Main content container (3-pane grid) */
+.layout-content {
+  display: grid;
+  grid-template-columns: 280px 1fr 300px;
+  gap: var(--spacing-md);
+  flex: 1;
+  overflow: hidden;
+  padding: var(--spacing-md);
+  background-color: var(--color-bg);
+}
+
+/* Individual panes */
+.layout-pane {
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.layout-pane-left {
+  grid-column: 1;
+  padding: var(--spacing-lg);
+}
+
+.layout-pane-center {
+  grid-column: 2;
+  padding: var(--spacing-lg);
+}
+
+.layout-pane-right {
+  grid-column: 3;
+  padding: var(--spacing-lg);
+}
+
+/* Pane sections with internal spacing */
+.pane-section {
+  margin-bottom: var(--spacing-lg);
+}
+
+.pane-section:last-child {
+  margin-bottom: 0;
+}
+
+.pane-section-title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-md);
+}
+
+/* Responsive: Tablet (1024px) - Hide right pane */
+@media (max-width: 1400px) {
+  .layout-content {
+    grid-template-columns: 280px 1fr;
+  }
+
+  .layout-pane-right {
+    display: none;
+  }
+}
+
+/* Responsive: Tablet (1024px) - Narrower left pane */
+@media (max-width: 1200px) {
+  .layout-content {
+    grid-template-columns: 260px 1fr;
+  }
+
+  .layout-pane-left {
+    padding: var(--spacing-md);
+  }
+}
+
+/* Responsive: Mobile (768px) - Single pane with tabs */
+@media (max-width: 768px) {
+  .layout-content {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0;
+  }
+
+  .layout-pane {
+    border: none;
+    border-radius: 0;
+    display: none;
+  }
+
+  .layout-pane.active {
+    display: block;
+  }
+
+  /* Tab navigation for mobile */
+  .layout-tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--color-border);
+    background-color: var(--color-bg-secondary);
+    padding: 0;
+    margin: 0;
+  }
+
+  .layout-tab {
+    flex: 1;
+    padding: var(--spacing-md);
+    text-align: center;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .layout-tab:hover {
+    color: var(--color-text);
+    background-color: var(--color-bg);
+  }
+
+  .layout-tab.active {
+    border-bottom-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+}
+
+/* Scrollbar styling */
+.layout-pane::-webkit-scrollbar {
+  width: 8px;
+}
+
+.layout-pane::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+.layout-pane::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+.layout-pane::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-light);
+}
+
+/* Firefox scrollbar */
+.layout-pane {
+  scrollbar-color: var(--color-border) var(--color-bg);
+  scrollbar-width: thin;
+}

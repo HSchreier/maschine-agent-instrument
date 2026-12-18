@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { sendPatternToMaschine } from '../services/api';
 import { useHardwarePolling } from '../hooks/useHardwarePolling';
 import type { Pattern } from '../types/index';
@@ -21,7 +21,7 @@ export function SendPatternButton({
   const isDisabled = !pattern || selectedDevice === null || loading;
 
   const handleClick = () => {
-    if (!pattern || deviceId === null) return;
+    if (!pattern || selectedDevice === null) return;
     setShowConfirm(true);
   };
 
@@ -108,7 +108,7 @@ export function SendPatternButton({
       title={
         !pattern
           ? 'Generate a pattern first'
-          : deviceId === null
+          : selectedDevice === null
             ? 'No device connected'
             : 'Send pattern to Maschine'
       }

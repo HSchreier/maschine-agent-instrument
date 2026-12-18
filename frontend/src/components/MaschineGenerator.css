@@ -32,14 +32,31 @@
 
 .generator-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 16px;
+}
+
+@media (max-width: 1024px) {
+  .generator-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 768px) {
   .generator-grid {
     grid-template-columns: 1fr;
   }
+}
+
+.history-info {
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+}
+
+.generator-buttons {
+  flex-wrap: wrap;
 }
 
 .generator-output {

@@ -6,11 +6,15 @@
 /* ========== API & Backend ========== */
 
 export type StyleEnum = 'techno' | 'house' | 'tech_house' | 'minimal' | 'dnb';
+export type TemplateEnum = 'standard' | 'minimal' | 'hip-hop' | 'ambient' | 'experimental';
+export type BassSynthEnum = 'electric' | 'acoustic' | 'synth' | 'wavetable';
 
 export interface Pattern {
   style: StyleEnum;
   tempo: number;
   seed: number;
+  template?: TemplateEnum;
+  bass_synth?: BassSynthEnum;
   instruments: string[];
   grid: number[][];  // 8 rows × 16 columns (8 instruments × 16 steps)
 }
@@ -19,6 +23,8 @@ export interface GenerateRequest {
   style: StyleEnum;
   tempo: number;
   seed?: number;
+  template?: TemplateEnum;
+  bass_synth?: BassSynthEnum;
 }
 
 export interface StatusResponse {

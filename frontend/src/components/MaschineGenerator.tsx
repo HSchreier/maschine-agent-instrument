@@ -4,10 +4,28 @@ import { Button, Input, Select, Stack } from './common';
 import { HardwareBridge } from './HardwareBridge';
 import { SendPatternButton } from './SendPatternButton';
 import { Toast, useToast } from './Toast';
+import { usePatternHistory } from '../hooks/usePatternHistory';
+import { useKeyboardShortcuts } from '../hooks/useKeyboardShortcuts';
+import { useLocalStorage } from '../hooks/useLocalStorage';
 import { TEMPO_RANGES, STYLES } from '../constants';
-import type { StyleEnum } from '../types';
+import type { StyleEnum, TemplateEnum, BassSynthEnum } from '../types';
 import type { Pattern } from '../types/index';
 import './MaschineGenerator.css';
+
+const TEMPLATES: { value: TemplateEnum; label: string }[] = [
+  { value: 'standard', label: 'Standard' },
+  { value: 'minimal', label: 'Minimal' },
+  { value: 'hip-hop', label: 'Hip-Hop' },
+  { value: 'ambient', label: 'Ambient' },
+  { value: 'experimental', label: 'Experimental' },
+];
+
+const BASS_SYNTHS: { value: BassSynthEnum; label: string }[] = [
+  { value: 'electric', label: 'Electric' },
+  { value: 'acoustic', label: 'Acoustic' },
+  { value: 'synth', label: 'Synth' },
+  { value: 'wavetable', label: 'Wavetable' },
+];
 
 interface GeneratorState {
   styleInput: string;
@@ -30,6 +48,10 @@ export function MaschineGenerator() {
     isLoading: false,
   });
 
+  const [template, setTemplate] = useLocalStorage<TemplateEnum>('generator-template', 'standard');
+  const [bassSynth, setBassSynth] = useLocalStorage<BassSynthEnum>('generator-bass-synth', 'electric');
+
+  const patternHistory = usePatternHistory(5);
   const toast = useToast();
 
   const handleGenerate = async () => {
@@ -46,6 +68,8 @@ export function MaschineGenerator() {
         style: state.styleInput as StyleEnum,
         tempo: Number(state.tempoInput),
         seed: seedNum,
+        template,
+        bass_synth: bassSynth,
       });
       setState((s) => ({
         ...s,
@@ -53,6 +77,8 @@ export function MaschineGenerator() {
         patternJson: JSON.stringify(result, null, 2),
         isLoading: false,
       }));
+      // Add to pattern history
+      patternHistory.addPattern(result);
     } catch (err) {
       setState((s) => ({
         ...s,
@@ -61,6 +87,78 @@ export function MaschineGenerator() {
       }));
     }
   };
+
+  const handleUndo = () => {
+    const previous = patternHistory.undo();
+    if (previous) {
+      setState((s) => ({
+        ...s,
+        pattern: {
+          style: previous.style as StyleEnum,
+          tempo: previous.tempo,
+          seed: previous.seed,
+          template: previous.template as TemplateEnum | undefined,
+          bass_synth: previous.bass_synth as BassSynthEnum | undefined,
+          instruments: previous.instruments,
+          grid: previous.grid,
+        },
+        patternJson: JSON.stringify({
+          style: previous.style,
+          tempo: previous.tempo,
+          seed: previous.seed,
+          template: previous.template,
+          bass_synth: previous.bass_synth,
+          instruments: previous.instruments,
+          grid: previous.grid,
+        }, null, 2),
+      }));
+    }
+  };
+
+  const handleReRoll = async () => {
+    if (!state.seedInput.trim()) {
+      setState((s) => ({ ...s, error: 'Seed is required' }));
+      return;
+    }
+
+    // Re-roll uses same seed, style, tempo, template, bass synth
+    setState((s) => ({ ...s, isLoading: true, error: null }));
+
+    try {
+      const seedNum = parseInt(state.seedInput.replace(/\D/g, ''), 10) || 1;
+      const result = await generatePattern({
+        style: state.styleInput as StyleEnum,
+        tempo: Number(state.tempoInput),
+        seed: seedNum,
+        template,
+        bass_synth: bassSynth,
+      });
+      setState((s) => ({
+        ...s,
+        pattern: result,
+        patternJson: JSON.stringify(result, null, 2),
+        isLoading: false,
+      }));
+      // Add to pattern history
+      patternHistory.addPattern(result);
+    } catch (err) {
+      setState((s) => ({
+        ...s,
+        error: `Failed to re-roll pattern: ${err instanceof Error ? err.message : 'Unknown error'}`,
+        isLoading: false,
+      }));
+    }
+  };
+
+  // Setup keyboard shortcuts
+  useKeyboardShortcuts(
+    {
+      'cmd+g': handleGenerate,
+      'cmd+z': handleUndo,
+      'cmd+r': handleReRoll,
+    },
+    true
+  );
 
   const handleExport = () => {
     if (!state.patternJson) return;
@@ -108,6 +206,20 @@ export function MaschineGenerator() {
             }
             }
           />
+
+          <Select
+            label="Template"
+            value={template}
+            options={TEMPLATES}
+            onChange={(e) => setTemplate(e.target.value as TemplateEnum)}
+          />
+
+          <Select
+            label="Bass Synth"
+            value={bassSynth}
+            options={BASS_SYNTHS}
+            onChange={(e) => setBassSynth(e.target.value as BassSynthEnum)}
+          />
         </div>
 
         <Input
@@ -119,7 +231,7 @@ export function MaschineGenerator() {
           helperText="Name for deterministic pattern generation."
         />
 
-        <Stack direction="row" gap="md" justify="center">
+        <Stack direction="row" gap="md" justify="center" className="generator-buttons">
           <Button
             variant="primary"
             size="lg"
@@ -127,7 +239,21 @@ export function MaschineGenerator() {
             isLoading={state.isLoading}
             disabled={!state.seedInput.trim()}
           >
-            🎵 Generate Pattern
+            🎵 Generate (Cmd+G)
+          </Button>
+          <Button
+            variant="secondary"
+            onClick={handleUndo}
+            disabled={!patternHistory.canUndo}
+          >
+            ↶ Undo (Cmd+Z)
+          </Button>
+          <Button
+            variant="secondary"
+            onClick={handleReRoll}
+            disabled={!state.seedInput.trim() || state.isLoading}
+          >
+            🔄 Re-Roll (Cmd+R)
           </Button>
           <Button
             variant="secondary"
@@ -136,6 +262,12 @@ export function MaschineGenerator() {
             Clear
           </Button>
         </Stack>
+
+        {patternHistory.historyCount > 0 && (
+          <div className="history-info">
+            Pattern {patternHistory.currentPosition} of {patternHistory.historyCount}
+          </div>
+        )}
       </Stack>
 
       {state.pattern && (
@@ -151,7 +283,7 @@ export function MaschineGenerator() {
           <pre className="pattern-output">{state.patternJson}</pre>
           <SendPatternButton
             pattern={state.pattern}
-            onSend={(success, msg) => {
+            onSend={(_success, msg) => {
               toast.show(msg);
             }}
           />

@@ -9,6 +9,10 @@
   --color-primary-hover: #d42a0f;     /* Darker red on hover */
   --color-primary-disabled: #a01f0a;  /* Disabled red */
 
+  /* Secondary Accent (for MCP features) */
+  --color-accent-secondary: #60a5fa;  /* Blue for Maschine+ MCP */
+  --color-accent-secondary-hover: #3b82f6;
+
   /* Backgrounds */
   --color-bg: #1A1A1A;                /* Dark background */
   --color-bg-secondary: #2A2A2A;      /* Slightly lighter */
@@ -36,8 +40,13 @@
   /* ========== TYPOGRAPHY ========== */
 
   /* Font Families */
-  --font-mono: 'Courier New', Courier, monospace;
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-display: 'Courier Prime', 'Courier New', Courier, monospace;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-data: 'JetBrains Mono', 'Courier New', Courier, monospace;
+
+  /* Legacy tokens (for backwards compatibility) */
+  --font-mono: var(--font-data);
+  --font-sans: var(--font-body);
 
   /* Font Sizes */
   --font-size-xs: 12px;

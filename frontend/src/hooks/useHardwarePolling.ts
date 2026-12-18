@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
-import { getHardwareDevices, MIDIDevice, ListDevicesResponse } from '../services/api';
+import type { MIDIDevice, ListDevicesResponse } from '../services/api';
+import { getHardwareDevices } from '../services/api';
 import { handleApiError } from '../services/api';
 
 export type HardwareStatus = 'disconnected' | 'searching' | 'connected' | 'error';
@@ -22,7 +23,7 @@ export function useHardwarePolling(): UseHardwarePollingReturn {
   const [selectedDevice, setSelectedDeviceState] = useState<MIDIDevice | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [lastRefresh, setLastRefresh] = useState(0);
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   // Load saved device preference
   useEffect(() => {

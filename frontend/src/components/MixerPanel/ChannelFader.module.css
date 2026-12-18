@@ -1,0 +1,79 @@
+.fader {
+  -webkit-appearance: slider-vertical;
+  width: 100%;
+  height: 120px;
+  writing-mode: bt-lr;
+  appearance: slider-vertical;
+  cursor: pointer;
+
+  /* Track styling */
+  background: linear-gradient(
+    to right,
+    var(--color-bg-tertiary) 0%,
+    var(--color-primary) 50%,
+    var(--color-primary) 100%
+  );
+  background-size: 100% 100%;
+  background-position: left center;
+  background-repeat: no-repeat;
+
+  /* Remove browser defaults */
+  border: none;
+  outline: none;
+
+  /* Webkit styling (Chrome, Safari, Edge) */
+}
+
+.fader::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 8px;
+  background-color: var(--color-text);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.fader::-webkit-slider-thumb:hover {
+  background-color: var(--color-primary);
+  box-shadow: 0 2px 8px rgba(236, 48, 19, 0.3);
+}
+
+.fader::-webkit-slider-thumb:active {
+  box-shadow: 0 2px 12px rgba(236, 48, 19, 0.5);
+}
+
+/* Firefox styling */
+.fader::-moz-range-thumb {
+  width: 24px;
+  height: 8px;
+  background-color: var(--color-text);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.fader::-moz-range-thumb:hover {
+  background-color: var(--color-primary);
+  box-shadow: 0 2px 8px rgba(236, 48, 19, 0.3);
+}
+
+.fader::-moz-range-track {
+  background: transparent;
+  border: none;
+}
+
+.fader::-moz-range-progress {
+  background-color: var(--color-primary);
+}
+
+/* Focus styling */
+.fader:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

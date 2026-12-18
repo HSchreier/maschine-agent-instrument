@@ -171,13 +171,44 @@ export async function refreshHardwareDevices(): Promise<ListDevicesResponse> {
 
 /**
  * Error handler for API calls
+ * Returns user-friendly error message
  */
 export function handleApiError(error: unknown): string {
   if (error instanceof Error) {
     if (error.name === 'AbortError') {
-      return 'Request timed out. Backend may be unresponsive.';
+      return 'Request took too long. Backend may be unresponsive. Try again.';
     }
-    return error.message;
+
+    const message = error.message.toLowerCase();
+
+    // Network errors
+    if (message.includes('fetch') || message.includes('network')) {
+      return 'Network connection lost. Check your connection and try again.';
+    }
+
+    // Connection refused (backend not running)
+    if (message.includes('econnrefused') || message.includes('refused')) {
+      return 'Cannot connect to pattern engine. Is the app running? Try restarting.';
+    }
+
+    // HTTP status errors
+    if (message.includes('http')) {
+      if (message.includes('500') || message.includes('502') || message.includes('503')) {
+        return 'Backend error. Try again or restart the app.';
+      }
+      if (message.includes('404')) {
+        return 'Resource not found.';
+      }
+      if (message.includes('400')) {
+        return 'Invalid request. Check your input.';
+      }
+    }
+
+    // Return original message if it's informative
+    if (message.length > 10) {
+      return error.message;
+    }
   }
-  return 'Unknown error occurred';
+
+  return 'Something went wrong. Please try again.';
 }

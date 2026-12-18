@@ -1,0 +1,43 @@
+.generatorPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  height: 100%;
+}
+
+.panelHeader {
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--color-divider);
+  padding-bottom: var(--spacing-md);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  margin: 0;
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.form {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .generatorPanel {
+    gap: var(--spacing-md);
+  }
+
+  .title {
+    font-size: var(--font-size-base);
+  }
+}

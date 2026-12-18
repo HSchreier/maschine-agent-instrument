@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useHardwarePolling, type HardwareStatus } from '../hooks/useHardwarePolling';
 import type { MIDIDevice } from '../services/api';
 import styles from './HardwareBridge.module.css';
