@@ -84,7 +84,9 @@ function ToastItem({ toast, onDismiss }: ToastItemProps) {
 
 /**
  * Hook for managing toast messages
+ * @deprecated Use `useToast` from hooks instead
  */
+// eslint-disable-next-line react/only-export-components
 export function useToast() {
   const [messages, setMessages] = useState<ToastMessage[]>([]);
 

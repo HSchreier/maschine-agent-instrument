@@ -37,18 +37,6 @@ export function HardwareBridge({ compact = false }: HardwareBridgeProps) {
     }
   };
 
-  const getActionLabel = (s: HardwareStatus) => {
-    switch (s) {
-      case 'disconnected':
-        return devices.length > 0 ? 'Devices ▼' : 'Waiting...';
-      case 'searching':
-        return 'Cancel';
-      case 'connected':
-        return 'Eject';
-      case 'error':
-        return 'Troubleshoot';
-    }
-  };
 
   const handleDeviceSelect = (device: MIDIDevice) => {
     setSelectedDevice(device);

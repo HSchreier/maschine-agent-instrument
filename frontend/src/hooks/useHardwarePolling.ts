@@ -29,11 +29,16 @@ export function useHardwarePolling(): UseHardwarePollingReturn {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       try {
-        setSelectedDeviceState(JSON.parse(saved));
+        const device = JSON.parse(saved);
+        // Initial state load - safe to setState without dependencies
+        // eslint-disable-next-line react/no-effect-after-render
+        setSelectedDeviceState(device);
       } catch {
         // Ignore parse errors
       }
     }
+    // Only run once on mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Poll for devices

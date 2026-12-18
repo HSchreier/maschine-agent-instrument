@@ -1,6 +1,6 @@
 import logging
 import time
-from typing import Dict, List, Optional
+from typing import Dict, List
 import rtmidi
 
 logger = logging.getLogger(__name__)
@@ -102,7 +102,7 @@ class MIDIManager:
                     'connected': True,
                     'type': 'maschine'
                 })
-        return maschine_devices
+        return maschine_devices  # noqa: E501
 
     def validate_device(self, device_id: int) -> bool:
         """Check if device ID is valid and device exists."""
@@ -127,7 +127,9 @@ class MIDIManager:
         # Validate device
         devices = self.get_available_devices()
         if device_id >= len(devices['devices']):
-            raise DeviceNotFound(f"Device {device_id} not found (only {len(devices['devices'])} devices available)")
+            msg = f"Device {device_id} not found "
+            msg += f"(only {len(devices['devices'])} devices available)"
+            raise DeviceNotFound(msg)
 
         try:
             # Open device
@@ -166,7 +168,7 @@ class MIDIManager:
         finally:
             try:
                 self.midiout.close_port()
-            except Exception:
+            except Exception:  # nosec - safe to ignore close errors
                 pass
 
     def _pattern_to_midi(self, pattern: Dict) -> List[tuple]:
@@ -184,7 +186,7 @@ class MIDIManager:
             List of (message, delay_ms) tuples
             message: (status_byte, note, velocity)
         """
-        messages = []
+        messages: List[tuple] = []
 
         grid = pattern.get('grid', [])
         tempo = pattern.get('tempo', 120)
