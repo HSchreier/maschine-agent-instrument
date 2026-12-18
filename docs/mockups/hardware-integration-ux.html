@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hardware Integration UX</title>
+<style>
+:root {
+  --color-bg: #0a0a0a;
+  --color-surface: #1a1a1a;
+  --color-surface-light: #2a2a2a;
+  --color-text: #ffffff;
+  --color-text-secondary: #b0b0b0;
+
+  --status-disconnected: #9CA3AF;
+  --status-searching: #FBBF24;
+  --status-connected: #22C55E;
+  --status-error: #EF4444;
+
+  --maschine-red: #EC3013;
+  --maschine-red-dark: #cc2910;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  padding: 20px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 24px;
+  margin-bottom: 30px;
+  color: var(--color-text);
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.demo-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-surface-light);
+  border-radius: 8px;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.demo-card h2 {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-text-secondary);
+  margin-bottom: 16px;
+}
+
+/* Status Bar Styles */
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 200ms ease;
+  margin-bottom: 12px;
+}
+
+.status-bar.disconnected {
+  background-color: rgba(156, 163, 175, 0.1);
+  border: 1px solid rgba(156, 163, 175, 0.3);
+  color: #9CA3AF;
+}
+
+.status-bar.searching {
+  background-color: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  color: #FBBF24;
+}
+
+.status-bar.connected {
+  background-color: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #22C55E;
+}
+
+.status-bar.error {
+  background-color: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #EF4444;
+}
+
+.status-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-icon {
+  font-size: 16px;
+}
+
+.spinner {
+  display: inline-block;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.status-action {
+  font-size: 12px;
+  padding: 4px 8px;
+  background-color: var(--color-surface-light);
+  border: 1px solid var(--color-text-secondary);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.status-action:hover {
+  background-color: var(--color-text);
+  color: var(--color-surface);
+}
+
+/* Send Button Styles */
+.send-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 6px;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 200ms ease;
+  margin-bottom: 12px;
+}
+
+.send-button.disabled {
+  background-color: var(--color-surface-light);
+  color: var(--color-text-secondary);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.send-button.enabled {
+  background-color: var(--status-connected);
+  color: white;
+}
+
+.send-button.enabled:hover {
+  background-color: #16a34a;
+}
+
+.send-button.loading {
+  background-color: var(--status-searching);
+  color: white;
+}
+
+/* Device Selector */
+.device-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background-color: var(--color-surface-light);
+  border: 1px solid var(--color-text-secondary);
+  border-radius: 4px;
+  color: var(--color-text);
+  font-size: 12px;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+.device-selector select {
+  background-color: transparent;
+  border: none;
+  color: var(--color-text);
+  font-size: 12px;
+  cursor: pointer;
+  flex: 1;
+}
+
+.device-selector select option {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* Toast Notifications */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-surface-light);
+  border-left: 4px solid;
+  padding: 12px 16px;
+  border-radius: 4px;
+  font-size: 12px;
+  max-width: 300px;
+  animation: slideIn 300ms ease;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.toast.success {
+  border-left-color: #22C55E;
+}
+
+.toast.error {
+  border-left-color: #EF4444;
+}
+
+.toast.warning {
+  border-left-color: #FBBF24;
+}
+
+/* Flow Diagram */
+.flow-diagram {
+  background-color: var(--color-surface-light);
+  border: 1px solid var(--color-surface-light);
+  border-radius: 6px;
+  padding: 16px;
+  font-size: 11px;
+  font-family: 'Monaco', 'Courier New', monospace;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-x: auto;
+  margin-bottom: 12px;
+}
+
+.flow-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-top: 12px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .demo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Transitions for state changes */
+.preview-state {
+  margin-bottom: 16px;
+}
+
+.state-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🎛️ Hardware Integration UX Mockup</h1>
+
+  <div class="demo-grid">
+    <!-- Status Bar States -->
+    <div class="demo-card">
+      <h2>Status Bar - States</h2>
+
+      <div class="preview-state">
+        <div class="state-label">Disconnected</div>
+        <div class="status-bar disconnected">
+          <div class="status-content">
+            <span class="status-icon">⭕</span>
+            <span>No Maschine Found</span>
+          </div>
+          <div class="status-action">Devices ▼</div>
+        </div>
+      </div>
+
+      <div class="preview-state">
+        <div class="state-label">Searching</div>
+        <div class="status-bar searching">
+          <div class="status-content">
+            <span class="status-icon spinner">⟳</span>
+            <span>Searching for Maschine...</span>
+          </div>
+          <div class="status-action">Cancel</div>
+        </div>
+      </div>
+
+      <div class="preview-state">
+        <div class="state-label">Connected</div>
+        <div class="status-bar connected">
+          <div class="status-content">
+            <span class="status-icon">✅</span>
+            <span>Maschine MIDI Out</span>
+          </div>
+          <div class="status-action">Eject</div>
+        </div>
+      </div>
+
+      <div class="preview-state">
+        <div class="state-label">Error</div>
+        <div class="status-bar error">
+          <div class="status-content">
+            <span class="status-icon">❌</span>
+            <span>Connection Failed</span>
+          </div>
+          <div class="status-action">Troubleshoot</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Send Button States -->
+    <div class="demo-card">
+      <h2>Send Button - States</h2>
+
+      <div class="preview-state">
+        <div class="state-label">Disabled (No Device)</div>
+        <button class="send-button disabled">
+          <span>🎛️</span>
+          <span>Send to Maschine</span>
+        </button>
+        <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 4px;">
+          No device found
+        </div>
+      </div>
+
+      <div class="preview-state">
+        <div class="state-label">Enabled (Ready)</div>
+        <button class="send-button enabled">
+          <span>🎛️</span>
+          <span>Send to Maschine</span>
+        </button>
+        <div style="font-size: 11px; color: var(--status-connected); margin-top: 4px;">
+          Ready to send
+        </div>
+      </div>
+
+      <div class="preview-state">
+        <div class="state-label">Loading (Sending)</div>
+        <button class="send-button loading">
+          <span class="spinner">⟳</span>
+          <span>Sending...</span>
+        </button>
+        <div style="font-size: 11px; color: var(--status-searching); margin-top: 4px;">
+          42/128 notes sent
+        </div>
+      </div>
+
+      <div class="preview-state">
+        <div class="state-label">Success (Just Sent)</div>
+        <button class="send-button enabled" style="background-color: var(--status-connected); opacity: 0.8;">
+          <span>✅</span>
+          <span>Sent!</span>
+        </button>
+        <div style="font-size: 11px; color: var(--status-connected); margin-top: 4px;">
+          Pattern loaded on Maschine
+        </div>
+      </div>
+    </div>
+
+    <!-- Device Selector -->
+    <div class="demo-card">
+      <h2>Device Selector</h2>
+
+      <div class="preview-state">
+        <div class="state-label">Single Device</div>
+        <div class="device-selector">
+          <span>✅</span>
+          <span>Maschine MIDI Out</span>
+          <span style="margin-left: auto; cursor: pointer;">×</span>
+        </div>
+        <div style="font-size: 10px; color: var(--color-text-secondary); margin-top: 4px;">
+          Auto-detected
+        </div>
+      </div>
+
+      <div class="preview-state">
+        <div class="state-label">Multiple Devices</div>
+        <div class="device-selector">
+          <span>🔀</span>
+          <select>
+            <option>✅ Maschine MIDI Out</option>
+            <option>○ Maschine+ MIDI In</option>
+            <option>○ Virtual MIDI (testing)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="demo-card">
+      <h2>Toast Notifications</h2>
+
+      <div class="preview-state">
+        <div class="state-label">Success</div>
+        <div class="toast success" style="position: static; bottom: auto; right: auto; margin-bottom: 8px;">
+          <div style="font-weight: 600; margin-bottom: 4px;">✅ Pattern sent successfully!</div>
+          <div style="color: var(--color-text-secondary);">Pattern "Techno (42)" loaded on Maschine</div>
+        </div>
+      </div>
+
+      <div class="preview-state">
+        <div class="state-label">Error</div>
+        <div class="toast error" style="position: static; bottom: auto; right: auto; margin-bottom: 8px;">
+          <div style="font-weight: 600; margin-bottom: 4px;">❌ Failed to send pattern</div>
+          <div style="color: var(--color-text-secondary);">Check USB cable & restart Maschine</div>
+        </div>
+      </div>
+
+      <div class="preview-state">
+        <div class="state-label">Warning</div>
+        <div class="toast warning" style="position: static; bottom: auto; right: auto;">
+          <div style="font-weight: 600; margin-bottom: 4px;">⚠️ Maschine disconnected</div>
+          <div style="color: var(--color-text-secondary);">Check USB connection</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- User Flows -->
+    <div class="demo-card">
+      <h2>Flow 1: First Launch</h2>
+      <div class="flow-diagram">START: App launches
+   ↓
+[1s] "Searching for Maschine..."
+   ↓
+[5s] "No Maschine found"
+   ↓
+User plugs in Maschine
+   ↓
+[5s] Device detected
+   ↓
+AUTO-CONNECT
+   ↓
+"Send to Maschine" enabled
+   ↓
+END: Ready for use</div>
+    </div>
+
+    <div class="demo-card">
+      <h2>Flow 2: Device Connected</h2>
+      <div class="flow-diagram">START: App launches
+   ↓
+[0.5s] "Connected"
+   ↓
+Show "Send to Maschine"
+   ↓
+User generates pattern
+   ↓
+User clicks button
+   ↓
+[1-2s] "Sending..."
+   ↓
+✅ Toast: "Sent!"
+   ↓
+END: Pattern loaded</div>
+    </div>
+
+    <div class="demo-card">
+      <h2>Flow 3: Disconnect Mid-Use</h2>
+      <div class="flow-diagram">Connected state
+   ↓
+User unplugs USB
+   ↓
+[5s] Detection fires
+   ↓
+State → Disconnected
+   ↓
+"Send" button → DISABLED
+   ↓
+Toast: Device disconnected
+   ↓
+User plugs back in
+   ↓
+AUTO-RECONNECT
+   ↓
+END: Connected again</div>
+    </div>
+
+    <div class="demo-card">
+      <h2>Color Palette & Status</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; font-size: 11px;">
+        <div>
+          <div style="width: 100%; height: 24px; background-color: #9CA3AF; border-radius: 3px; margin-bottom: 4px;"></div>
+          <div>Disconnected</div>
+          <div style="color: var(--color-text-secondary);">Gray #9CA3AF</div>
+        </div>
+        <div>
+          <div style="width: 100%; height: 24px; background-color: #FBBF24; border-radius: 3px; margin-bottom: 4px;"></div>
+          <div>Searching</div>
+          <div style="color: var(--color-text-secondary);">Yellow #FBBF24</div>
+        </div>
+        <div>
+          <div style="width: 100%; height: 24px; background-color: #22C55E; border-radius: 3px; margin-bottom: 4px;"></div>
+          <div>Connected</div>
+          <div style="color: var(--color-text-secondary);">Green #22C55E</div>
+        </div>
+        <div>
+          <div style="width: 100%; height: 24px; background-color: #EF4444; border-radius: 3px; margin-bottom: 4px;"></div>
+          <div>Error</div>
+          <div style="color: var(--color-text-secondary);">Red #EF4444</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 40px; padding: 20px; background-color: var(--color-surface); border-left: 4px solid var(--maschine-red); border-radius: 4px;">
+    <h2 style="margin-bottom: 12px; font-size: 14px;">📋 Implementation Checklist (MVP)</h2>
+    <ul style="font-size: 12px; line-height: 1.8; list-position: inside;">
+      <li>✅ Status indicator (connected/disconnected/error)</li>
+      <li>✅ Device dropdown selector</li>
+      <li>✅ Send button (enabled/disabled states)</li>
+      <li>✅ Basic toast notifications</li>
+      <li>⬜ Troubleshooting modal</li>
+      <li>⬜ Advanced animations (spinner, progress bar)</li>
+      <li>⬜ Keyboard shortcuts (Alt+M)</li>
+      <li>⬜ WCAG AA accessibility audit</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

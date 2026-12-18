@@ -1,15 +1,20 @@
 import { useState } from 'react';
 import { generatePattern } from '../services/api';
 import { Button, Input, Select, Stack } from './common';
+import { HardwareBridge } from './HardwareBridge';
+import { SendPatternButton } from './SendPatternButton';
+import { Toast, useToast } from './Toast';
 import { TEMPO_RANGES, STYLES } from '../constants';
 import type { StyleEnum } from '../types';
+import type { Pattern } from '../types/index';
 import './MaschineGenerator.css';
 
 interface GeneratorState {
   styleInput: string;
   tempoInput: string;
   seedInput: string;
-  pattern: string | null;
+  pattern: Pattern | null;
+  patternJson: string | null;
   error: string | null;
   isLoading: boolean;
 }
@@ -20,9 +25,12 @@ export function MaschineGenerator() {
     tempoInput: '120',
     seedInput: '',
     pattern: null,
+    patternJson: null,
     error: null,
     isLoading: false,
   });
+
+  const toast = useToast();
 
   const handleGenerate = async () => {
     if (!state.seedInput.trim()) {
@@ -41,7 +49,8 @@ export function MaschineGenerator() {
       });
       setState((s) => ({
         ...s,
-        pattern: JSON.stringify(result, null, 2),
+        pattern: result,
+        patternJson: JSON.stringify(result, null, 2),
         isLoading: false,
       }));
     } catch (err) {
@@ -54,10 +63,10 @@ export function MaschineGenerator() {
   };
 
   const handleExport = () => {
-    if (!state.pattern) return;
+    if (!state.patternJson) return;
 
     const element = document.createElement('a');
-    element.setAttribute('href', `data:text/plain;charset=utf-8,${encodeURIComponent(state.pattern)}`);
+    element.setAttribute('href', `data:text/plain;charset=utf-8,${encodeURIComponent(state.patternJson)}`);
     element.setAttribute('download', `maschine-pattern-${state.seedInput}.json`);
     element.style.display = 'none';
     document.body.appendChild(element);
@@ -67,6 +76,8 @@ export function MaschineGenerator() {
 
   return (
     <div className="generator">
+      <HardwareBridge />
+
       <div className="generator-header">
         <h2>🎛️ Pattern Generator</h2>
         <p>Create 8×16 drum patterns with style and seed</p>
@@ -120,7 +131,7 @@ export function MaschineGenerator() {
           </Button>
           <Button
             variant="secondary"
-            onClick={() => setState((s) => ({ ...s, pattern: null, error: null }))}
+            onClick={() => setState((s) => ({ ...s, pattern: null, patternJson: null, error: null }))}
           >
             Clear
           </Button>
@@ -131,11 +142,19 @@ export function MaschineGenerator() {
         <div className="generator-output">
           <div className="output-header">
             <h3>Generated Pattern</h3>
-            <Button variant="tertiary" size="sm" onClick={handleExport}>
-              ⬇️ Export JSON
-            </Button>
+            <Stack direction="row" gap="md">
+              <Button variant="tertiary" size="sm" onClick={handleExport}>
+                ⬇️ Export JSON
+              </Button>
+            </Stack>
           </div>
-          <pre className="pattern-output">{state.pattern}</pre>
+          <pre className="pattern-output">{state.patternJson}</pre>
+          <SendPatternButton
+            pattern={state.pattern}
+            onSend={(success, msg) => {
+              toast.show(msg);
+            }}
+          />
         </div>
       )}
 
@@ -148,6 +167,8 @@ export function MaschineGenerator() {
           </div>
         </div>
       )}
+
+      <Toast messages={toast.messages} onDismiss={toast.dismiss} />
     </div>
   );
 }

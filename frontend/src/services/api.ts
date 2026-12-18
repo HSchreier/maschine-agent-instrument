@@ -120,15 +120,54 @@ export async function generateGuide(request: GenerateGuideRequest): Promise<Guid
 }
 
 /**
- * API: Send Pattern to Maschine (Phase 2)
- * Not yet implemented
+ * API: Get available MIDI devices (Phase 4)
  */
-// export async function sendPattern(pattern: Pattern, deviceType: string): Promise<{ status: string }> {
-//   return fetchWithTimeout<{ status: string }>(`${BACKEND_URL}/api/v1/patterns/send`, {
-//     method: 'POST',
-//     body: JSON.stringify({ pattern, device: deviceType }),
-//   });
-// }
+export interface MIDIDevice {
+  id: number;
+  name: string;
+  vendor: string;
+  connected: boolean;
+  type: string;
+}
+
+export interface ListDevicesResponse {
+  devices: MIDIDevice[];
+  last_refresh: number;
+}
+
+export async function getHardwareDevices(): Promise<ListDevicesResponse> {
+  return fetchWithTimeout<ListDevicesResponse>(`${BACKEND_URL}/api/v1/hardware/devices`);
+}
+
+/**
+ * API: Send pattern to Maschine device (Phase 4)
+ */
+export interface SendPatternResponse {
+  status: string;
+  device: number;
+  timestamp: number;
+  message_count: number;
+  error?: string;
+}
+
+export async function sendPatternToMaschine(
+  deviceId: number,
+  pattern: Pattern
+): Promise<SendPatternResponse> {
+  return fetchWithTimeout<SendPatternResponse>(`${BACKEND_URL}/api/v1/hardware/send`, {
+    method: 'POST',
+    body: JSON.stringify({ device_id: deviceId, pattern }),
+  });
+}
+
+/**
+ * API: Refresh hardware device list
+ */
+export async function refreshHardwareDevices(): Promise<ListDevicesResponse> {
+  return fetchWithTimeout<ListDevicesResponse>(`${BACKEND_URL}/api/v1/hardware/refresh`, {
+    method: 'POST',
+  });
+}
 
 /**
  * Error handler for API calls
