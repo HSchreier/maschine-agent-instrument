@@ -4,75 +4,115 @@
 
 [![Tests](https://github.com/HSchreier/maschine-agent-instrument/actions/workflows/test.yml/badge.svg?branch=dev)](https://github.com/HSchreier/maschine-agent-instrument/actions/workflows/test.yml)
 [![Security](https://github.com/HSchreier/maschine-agent-instrument/actions/workflows/security.yml/badge.svg?branch=dev)](https://github.com/HSchreier/maschine-agent-instrument/actions/workflows/security.yml)
-[![Build](https://github.com/HSchreier/maschine-agent-instrument/actions/workflows/build-and-push.yml/badge.svg?branch=dev)](https://github.com/HSchreier/maschine-agent-instrument/actions/workflows/build-and-push.yml)
-[![Deploy](https://github.com/HSchreier/maschine-agent-instrument/actions/workflows/deploy.yml/badge.svg?branch=dev)](https://github.com/HSchreier/maschine-agent-instrument/actions/workflows/deploy.yml)
 
-[![codecov](https://codecov.io/gh/HSchreier/maschine-agent-instrument/branch/dev/graph/badge.svg)](https://codecov.io/gh/HSchreier/maschine-agent-instrument)
-[![Backend Coverage](https://img.shields.io/badge/Backend%20Coverage-%3E80%25-brightgreen)](docs/COVERAGE.md)
-[![Frontend Coverage](https://img.shields.io/badge/Frontend%20Coverage-%3E70%25-brightgreen)](docs/COVERAGE.md)
+[![Backend Coverage](https://img.shields.io/badge/Backend%20Tests-16%20passing-brightgreen)](docs/TECH_DOC.md)
+[![Gitleaks](https://img.shields.io/badge/Gitleaks-Pass-brightgreen)](docs/CICD.md)
+[![Semgrep](https://img.shields.io/badge/Semgrep-SAST-blue)](docs/CICD.md)
+[![Trivy](https://img.shields.io/badge/Trivy-Scan-brightgreen)](docs/CICD.md)
 
-[![Gitleaks](https://img.shields.io/badge/Gitleaks-Pass-brightgreen)](docs/SECURITY.md)
-[![Semgrep](https://img.shields.io/badge/Semgrep-SAST-blue)](docs/SECURITY.md)
-[![Trivy](https://img.shields.io/badge/Trivy-Scan-brightgreen)](docs/SECURITY.md)
-
-[![Python 3.11](https://img.shields.io/badge/Python-3.11-blue?logo=python)](https://www.python.org/downloads/release/python-3110/)
-[![Node 22](https://img.shields.io/badge/Node-22-green?logo=node.js)](https://nodejs.org/)
-[![React 18](https://img.shields.io/badge/React-18-blue?logo=react)](https://react.dev/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.104-green)](https://fastapi.tiangolo.com/)
+[![Python 3.11](https://img.shields.io/badge/Python-3.11.9-blue?logo=python)](backend/.python-version)
+[![Rust](https://img.shields.io/badge/Rust-1.100.1-orange?logo=rust)](rust-toolchain.toml)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115-green)](https://fastapi.tiangolo.com/)
+[![Tauri](https://img.shields.io/badge/Tauri-v2%20scaffolded-24C8DB?logo=tauri)](docs/TECH_DOC.md)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)](frontend/package.json)
+[![bun](https://img.shields.io/badge/bun-package%20manager-fbf0df?logo=bun)](frontend/package.json)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v1.0--MVP-brightblue)](https://github.com/HSchreier/maschine-agent-instrument/releases)
 [![Status](https://img.shields.io/badge/Status-🟡%20In%20Development-orange)](#-status)
 
-**AI-powered drum pattern generator for Native Instruments Maschine**  
-*Make professional beats 60% faster with intelligent expansion selection & guided workflows*
+**Stop sequencing. Start producing.**
+AI generates a professional drum pattern for your Maschine in seconds — pick a style, pick a
+tempo, done. Ships as a native desktop app: double-click, no Docker, no browser tab, no server.
 
-[🎯 What](#-what) • [❓ Why](#-why) • [⚙️ How](#️-how) • [🛠️ Tech Stack](#-tech-stack) • [🚀 Quick Start](#-quick-start) • [📚 Docs](#-documentation)
+[🎨 See It In Action](#-see-it-in-action) • [🎯 What](#-what) • [❓ Why](#-why) • [⚙️ How](#️-how) • [🛠️ Tech Stack](#-tech-stack) • [🚀 Quick Start](#-quick-start)
 
 </div>
 
 ---
 
+## 🎨 See It In Action
+
+**Design mockups of the planned UI** — not the current throwaway bridge-check screen (see
+[Current Build Status](#-current-build-status) for exactly what's implemented vs. designed).
+
+### 🖥️ Desktop — Maschine Assistant
+
+Sequencer + pattern controls on the left, a collapsible 3-step Maschine workflow (expansion →
+configure → export) pinned to the right. Dark mode by default, Maschine-red accents.
+
+![Desktop view of the Maschine Assistant generator](docs/screenshots/desktop.png)
+
+### 📚 Expansion Browser
+
+Search and filter all 114 Maschine Expansions by genre and mood, with status badges
+(installed/owned/available) and pagination.
+
+![Expansion browser showing a grid of Maschine Expansion cards](docs/screenshots/expansions.png)
+
+### 📖 Project Guide Viewer
+
+The 6-step walkthrough modal — numbered progress, settings reference, copy-to-clipboard,
+previous/next navigation.
+
+![Project guide modal showing step 1 of 6](docs/screenshots/guide.png)
+
+<table>
+<tr>
+<td width="60%">
+
+### 📱 Tablet Layout
+
+Same functionality, tab-based navigation instead of a sidebar — built for 768–1024px.
+
+![Tablet layout with tab navigation](docs/screenshots/tablet.png)
+
+</td>
+<td width="40%">
+
+### 📲 Mobile Layout
+
+Accordion sections, footer tab bar, 44px+ touch targets — full feature parity on a phone screen.
+
+![Mobile layout with accordion sections](docs/screenshots/mobile.png)
+
+</td>
+</tr>
+</table>
+
+*Design system: Maschine Red (`#EC3013`) on near-black, Courier New for hardware-style labels,
+light/dark theme support throughout. See [`docs/AGENTIC_ONBOARDING.md`](docs/AGENTIC_ONBOARDING.md)
+for where this design language comes from.*
+
+---
+
 ## 🎯 What
 
-**Maschine Agent Instrument** is an AI-powered web application that generates professional drum patterns for Native Instruments Maschine in seconds. Instead of spending hours manually sequencing, users describe their desired beat, and MAI creates it instantly—with intelligent recommendations for which Maschine expansion to use.
+**Maschine Agent Instrument** generates professional drum patterns for Native Instruments Maschine
+in seconds, as a **native desktop app** (macOS/Windows/Linux installer — not a hosted web app).
+Pick a style and tempo, hit generate, and send a studio-ready beat straight to your Maschine —
+no manual step programming, no hour lost to trial and error.
 
-### Key Features
+- 🎚️ **From blank grid to finished beat in under 5 minutes** — not the usual hour
+- 🧠 **AI picks the kit, you pick the vibe** — recommendations from 114 official Expansions
+- 🔁 **Every pattern is reproducible** — the same seed always regenerates the exact same beat
+- 💻 **One installer, zero setup** — no Docker, no terminal, no account to create
 
-✨ **Pattern Generation**
-- 🤖 AI generates drum patterns in 5 styles: Techno, House, Tech House, Minimal, D&B
-- 🎚️ Adjustable tempo (20–300 BPM) with style-specific ranges
+### Planned Features (see [Current Build Status](#-current-build-status) for what's actually done today)
+
+✨ **Pattern Generation** — *implemented*
+- 🤖 5 styles: Techno, House, Tech House, Minimal, D&B
+- 🎚️ Tempo 20–300 BPM
 - 🎹 8×16 universal pattern format (8 instruments × 16 steps)
-- 🔄 Deterministic generation (same seed = same pattern for reproducibility)
-- ↩️ Full undo/redo stack (20 steps)
+- 🔄 Deterministic generation (same seed = same pattern, exactly reproducible)
 
-📚 **114 Maschine Expansions Library**
-- 🏷️ Organized by genre, mood, and production style
-- 🔍 Searchable & filterable browser
-- ⭐ Favorites system (save your preferred kits)
-- 📊 Smart recommendations based on pattern style
-- 🎯 Direct expansion loading into Maschine
+📚 **114 Maschine Expansions Library** — *planned, not built*
+- Searchable/filterable browser, favorites, smart recommendations by style
 
-🎛️ **Hardware Integration**
-- 📡 MIDI export (send patterns to Maschine Desktop)
-- 🔗 Maschine+ MCP support (Phase 2: full automation)
-- 🎵 16-pad drum grid visualization
-- ⚡ Real-time preview with mini-grid
+🎛️ **Hardware Integration** — *planned, not built*
+- MIDI export to Maschine Desktop, Maschine+ MCP automation (Phase 2), 16-pad grid visualization
 
-📖 **Guided Workflow**
-- 6-step project guide for beginners
-- 1️⃣ Select expansion
-- 2️⃣ Choose pattern style
-- 3️⃣ Set tempo & template
-- 4️⃣ Generate pattern
-- 5️⃣ Fine-tune velocities
-- 6️⃣ Send to Maschine
-
-🌐 **Cross-Platform**
-- 💻 Works on Mac, Windows, Linux
-- 📱 Responsive UI (desktop, tablet, mobile)
-- 🔌 No plugins needed (pure web tech)
-- ☁️ Cloud-based (or self-hosted)
+📖 **Guided Workflow** — *planned, not built*
+- 6-step project guide: expansion → style → tempo → generate → fine-tune → send
 
 ---
 
@@ -80,711 +120,220 @@
 
 ### The Problem
 
-**Maschine users waste time on tedious workflows:**
-
-| Workflow | Time | Pain Points |
-|----------|------|------------|
-| **Manual Sequencing** | 30–60 min | Repetitive clicking, no inspiration |
-| **Sound Selection** | 10–20 min | 114 expansions to browse, overwhelming |
-| **Trial & Error** | 15–30 min | Try sounds, undo, try again |
-| **Tempo & Mapping** | 5–10 min | Adjust for each kit, manual MIDI |
-| **Total** | **1–2 hours** | Should be 10 minutes |
+Manual Maschine workflows (sound selection, sequencing, trial-and-error, MIDI mapping) take
+**1–2 hours** for what should be a 10-minute task.
 
 ### The Solution
 
-**MAI reduces beat creation by 90%:**
-
-| Step | Before | With MAI |
-|------|--------|----------|
-| **Concept** | "I want dark techno" | "I want dark techno" ✅ 1 min |
-| **Sound Search** | Browse 114 kits | AI recommends 3 kits ✅ 1 min |
-| **Pattern Gen** | Manual sequence | AI generates 8 patterns ✅ 10 sec |
-| **Refinement** | Tweak 10+ params | Edit 2–3 velocities ✅ 2 min |
-| **Send to Device** | Manual MIDI setup | One-click send ✅ 10 sec |
-| **Total** | **1–2 hours** | **~5 minutes** |
-
-### Market Opportunity
-
-- 🎛️ **50,000+ Maschine users** (Maschine Desktop + Maschine+)
-- 🎵 **100% adoption** in pro studios (saves time = saves money)
-- 💰 **Freemium model:** Free MVP + premium features (Phase 2)
-- 📈 **Network effect:** Users share patterns, build community
+MAI aims to cut that to **~5 minutes**: describe the vibe, get AI-recommended kits + an
+AI-generated pattern, refine a few velocities, one-click send to the device.
 
 ### Business Goals
 
-1. **Reduce beat creation time** from 1–2 hours → 10 minutes (90% faster)
-2. **Increase Maschine expansion adoption** (users explore more kits)
-3. **Build portfolio product** (showcase AI capabilities to music industry)
-4. **Establish brand** in music production AI space
-5. **Create reusable architecture** for other DAWs (Ableton, Reaper, Logic)
+1. Reduce beat creation time from 1–2 hours → 10 minutes
+2. Increase Maschine expansion adoption (users explore more kits)
+3. Build a portfolio product showcasing AI + hardware integration
+4. Create a reusable architecture other DAW integrations could follow
 
 ---
 
 ## ⚙️ How
 
-### Architecture Overview
+### Architecture (current decision — see [`docs/TECH_DOC.md`](docs/TECH_DOC.md) for the full writeup)
+
+MAI ships as a **Tauri desktop app**: a Rust shell owns the window and spawns the Python/FastAPI
+backend as a local sidecar process. The React frontend renders in the OS's native webview, not a
+browser tab. The backend never binds beyond `127.0.0.1` and is never exposed to the network.
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                    USER (Web Browser)                        │
-│  Chrome, Safari, Firefox (responsive UI - desktop/mobile)   │
-└────────────────┬─────────────────────────────────────────────┘
-                 │ HTTP/WebSocket
-                 ▼
-┌─────────────────────────────────────────────────────────────┐
-│                   FRONTEND (React 18)                        │
-│  ┌─────────────────────────────────────────────────────────┐│
-│  │ Views                                                     ││
-│  │ ├─ GenerateView (pattern editor with knobs/grid)        ││
-│  │ ├─ ExpansionBrowser (114 kits, search/filter)           ││
-│  │ ├─ LibraryView (saved patterns, favorites)              ││
-│  │ └─ ChatView (natural language pattern generation)       ││
-│  ├─ State Management (Zustand store)                       ││
-│  │  ├─ Pattern state (8 instruments × 16 steps)           ││
-│  │  ├─ Device state (connected Maschine info)             ││
-│  │  ├─ Library state (favorites, recent patterns)         ││
-│  │  └─ UI state (toasts, dialogs, tabs)                   ││
-│  └─ Components                                             ││
-│     ├─ Hardware UI (Knob, LED, LCD, StepPad, Grid)        ││
-│     └─ Forms (TempoControl, StyleSelector, etc.)          ││
-└────────────┬────────────────────────────────────────────────┘
-             │ REST API (JSON)
-             ▼
-┌─────────────────────────────────────────────────────────────┐
-│                   BACKEND (FastAPI)                          │
-│  ┌─────────────────────────────────────────────────────────┐│
-│  │ 7 REST Endpoints                                         ││
-│  │ 1. GET  /api/v1/expansions         (114 kits)           ││
-│  │ 2. POST /api/v1/patterns/generate  (AI generation)      ││
-│  │ 3. POST /api/v1/patterns/send      (MIDI to Maschine)   ││
-│  │ 4. GET  /api/v1/library/presets    (saved patterns)     ││
-│  │ 5. POST /api/v1/library/presets    (save new)           ││
-│  │ 6. POST /api/v1/guide/generate     (6-step guide)       ││
-│  │ 7. GET  /api/v1/status             (health check)       ││
-│  ├─ Services                                               ││
-│  │ ├─ PatternGenerationService (RNG, MIDI events)         ││
-│  │ ├─ MaschineService (MIDI conversion, MCP)              ││
-│  │ ├─ ExpansionService (114 kits DB)                      ││
-│  │ └─ GuideService (6-step workflow generation)           ││
-│  └─ Models                                                 ││
-│     ├─ Pattern (8×16 grid with velocities)                ││
-│     ├─ Expansion (114 Maschine kits)                      ││
-│     └─ MIDIEvent (note on/off, timing)                    ││
-└────────────┬────────────────────────────────────────────────┘
-             │ MIDI / MCP
-             ▼
-┌─────────────────────────────────────────────────────────────┐
-│              MASCHINE (Hardware or Maschine+)                │
-│  ┌─────────────────────────────────────────────────────────┐│
-│  │ Maschine Desktop (v3.7.3+)         │ Maschine+ (MCP)    ││
-│  │ ├─ MIDI Input (channel 10)         │ ├─ 100+ tools     ││
-│  │ ├─ 16 Drum Pads                    │ ├─ Automation     ││
-│  │ ├─ Standalone or in DAW            │ └─ Full Control   ││
-│  │ └─ Expansion loading               │                    ││
-│  └─────────────────────────────────────────────────────────┘│
-└─────────────────────────────────────────────────────────────┘
-
-                    DATABASE
-                       │
-              ┌────────┴────────┐
-              ▼                 ▼
-        PostgreSQL         Redis Cache
-        ├─ 114 Expansions  ├─ User sessions
-        ├─ Saved patterns  └─ Pattern cache
-        └─ User profiles
+┌───────────────────────────────────────────┐
+│              Tauri Desktop App               │
+│  ┌─────────────────┐   ┌──────────────────┐│
+│  │  React Frontend   │──▶│  FastAPI Backend  ││
+│  │  (native webview)  │   │  (local sidecar)  ││
+│  └─────────────────┘   └──────────────────┘│
+│  Rust shell: owns window, manages sidecar     │
+└───────────────────────────────────────────┘
+              │ MIDI (planned)
+              ▼
+     Native Instruments Maschine
 ```
 
-### Data Flow: User Generates a Pattern
+**This replaces an earlier browser + Docker + Kubernetes/ArgoCD plan.** Target users are
+non-technical musicians; a signed installer is more "it just works" than Docker Desktop + a kept-
+open browser tab. Full tradeoffs and the decision record are in `docs/TECH_DOC.md`.
 
-```
-1. USER SELECTS STYLE
-   User clicks "Techno" button
-   → Frontend updates Zustand store
-   → Tempo range updated (120-140 BPM)
-   
-2. USER ADJUSTS TEMPO
-   User drags tempo knob to 128 BPM
-   → Frontend updates pattern state
-   → LCD display shows "128"
-   
-3. USER CLICKS GENERATE
-   User clicks "Generate" button
-   → Frontend calls: POST /api/v1/patterns/generate
-     Payload: { style: "techno", tempo: 128, seed: random }
-   
-4. BACKEND GENERATES PATTERN
-   PatternGenerationService runs:
-   ├─ Initialize RNG with seed
-   ├─ Select style template (Techno = kick on 1,5,9,13 + hats)
-   ├─ Generate 8 instruments × 16 steps:
-   │  ├─ Kick: Downbeats + syncopation
-   │  ├─ Snare: Backbeats + slight swing
-   │  ├─ Hats: 16th notes with velocity variation
-   │  ├─ Tom: Fills on steps 12-15
-   │  ├─ Perc/Shaker: Texture, velocity 60-80
-   │  ├─ Bass: Monophonic root notes
-   │  └─ FX: Sparse accents
-   ├─ Convert to MIDI events (note on/off, velocity, timing)
-   └─ Return: { pattern: 8x16 grid, events: [...], metadata: {...} }
+**Still web technology underneath** — React/TypeScript frontend, Python/FastAPI backend speaking
+JSON over HTTP. What changed is packaging and distribution, not the stack.
 
-5. FRONTEND RECEIVES PATTERN
-   Frontend receives 50-100 MIDI events
-   ├─ Parse grid: 8 instruments, 16 steps
-   ├─ Update Zustand store
-   ├─ Render SequencerGrid with velocities
-   ├─ Render MiniGrid preview
-   └─ Show toast: "Pattern generated!"
+### Pattern Generation (implemented today)
 
-6. USER PREVIEWS MINI-GRID
-   Real-time playhead animation shows pattern flow
-   
-7. USER CLICKS STEP TO ADJUST
-   User clicks step (Kick row, step 7) to cycle velocity:
-   ├─ Off (0) → 120 (forte) → 70 (mezzo) → Off (cycle)
-   ├─ Update pattern state
-   ├─ Update grid UI
-   
-8. USER SELECTS EXPANSION
-   User clicks "Expansions" tab
-   ├─ Frontend calls: GET /api/v1/expansions
-   ├─ Shows 114 kits filtered by genre/mood
-   ├─ User searches "dark" → 12 results
-   ├─ User clicks "Monark Synth" expansion
-   
-9. USER SENDS TO MASCHINE
-   User clicks "Send to Maschine" button
-   ├─ Frontend calls: POST /api/v1/patterns/send
-     Payload: { pattern: {...}, expansion_id: 42, device: "Maschine MK3" }
-   ├─ Backend converts 8×16 pattern → Maschine MIDI:
-   │  ├─ Map 8 instruments to 16 pads
-   │  ├─ Set MIDI channel 10 (drums)
-   │  ├─ Create note events (pitch = pad number)
-   ├─ Send MIDI to Maschine over USB
-   ├─ Return: { status: "sent", device: "Maschine MK3", timestamp: "..." }
-   
-10. MASCHINE RECEIVES PATTERN
-    ├─ MIDI data arrives on channel 10
-    ├─ Pads light up showing pattern
-    ├─ User can play, edit, save project
-```
+Each style defines, per instrument, which of the 16 steps are eligible to play. A seeded RNG
+(`random.Random(seed)`) decides, per eligible step, whether it plays (70% chance) and at what
+velocity (`70/90/110/120`). Same `(style, seed)` always reproduces the same grid. Full detail,
+including the exact step-eligibility tables: [`docs/TECH_DOC.md`](docs/TECH_DOC.md) and
+[`backend/app/services/pattern_gen.py`](backend/app/services/pattern_gen.py).
 
-### Pattern Generation Algorithm
+---
 
-```python
-def generate_pattern(style: str, tempo: int, seed: int) -> Pattern:
-    """Generate 8×16 drum pattern deterministically"""
-    
-    rng = SeededRNG(seed)  # Same seed = same pattern
-    
-    pattern = Pattern(8, 16)  # 8 instruments, 16 steps
-    
-    # Define style template
-    styles = {
-        "techno": {
-            "kick": [1, 5, 9, 13],  # Steps where kick plays
-            "snare": [5, 13],
-            "hat": [1, 3, 5, 7, 9, 11, 13, 15],  # 16th notes
-            "tempo_range": (120, 140),
-        },
-        # ... 4 more styles ...
-    }
-    
-    template = styles[style]
-    
-    # Generate each instrument
-    for instrument_idx in range(8):
-        for step_idx in range(16):
-            if step_idx in template[instrument_names[instrument_idx]]:
-                # 70% play this note, 30% skip (variation)
-                if rng.random() < 0.7:
-                    # Set velocity (0-127)
-                    # Downbeats louder (100-127)
-                    # Syncopation quieter (60-90)
-                    velocity = rng.choice([70, 90, 110, 120])
-                    pattern[instrument_idx][step_idx] = velocity
-                else:
-                    pattern[instrument_idx][step_idx] = 0  # Off
-    
-    return pattern
-```
+## 🏗️ Current Build Status
 
-### Tech Stack
+What actually exists in this repo right now — not the aspirational plan:
 
-#### **Frontend** 🎨
+| Component | Status | Notes |
+|---|---|---|
+| **Backend API** | ✅ Built | FastAPI, 2 endpoints, 16 passing tests — see [`docs/API_SPEC.md`](docs/API_SPEC.md) |
+| **Pattern generation** | ✅ Built | 5 styles, deterministic, unit-tested |
+| **CI/CD** | ✅ Built | Tests + full security suite, branch protection on `dev`/`main` — see [`docs/CICD.md`](docs/CICD.md) |
+| **Rust toolchain** | ✅ Set up | Pinned via `rust-toolchain.toml` |
+| **`src-tauri/` desktop shell** | 🟡 Scaffolded | Compiles clean (`cargo check`); spawns backend sidecar from Rust on startup. Full `tauri dev` window+sidecar launch still being verified end-to-end |
+| **Backend sidecar packaging** | 🟡 Working, not signed | PyInstaller `--onedir`, ad-hoc codesigned, verified serving real requests standalone — see `backend/build_sidecar.sh`. Real Developer ID signing/notarization not done |
+| **`frontend/` React UI** | 🟡 Scaffolded | Vite+React+TS via bun, pinned to port 1420 for Tauri. Current `App.tsx` is a throwaway bridge-check screen, not real UI — real components still to adapt from Agentic Instruments, see [`docs/AGENTIC_ONBOARDING.md`](docs/AGENTIC_ONBOARDING.md) |
+| **114 Expansions, MIDI send, project guide** | ❌ Not started | Planned per `PROJECT.md`, no code yet |
+| **Code signing / notarization** | ❌ Not started | Needed before public distribution |
 
-| Layer | Technology | Purpose |
-|-------|-----------|---------|
-| **Build** | Vite | Lightning-fast dev server + bundling |
-| **Framework** | React 18 | UI components, hooks, context |
-| **Language** | TypeScript | Type safety (100% coverage) |
-| **State** | Zustand | Lightweight state management |
-| **Styling** | TailwindCSS | Utility-first CSS framework |
-| **UI Kit** | Lucide React | 300+ icons |
-| **Testing** | Vitest | Unit tests (Jest-compatible) |
-| **Linting** | ESLint + Prettier | Code quality + formatting |
-| **Runtime** | bun | Fast Node.js-compatible runtime |
+---
 
-**Components Built:**
-- GenerateView (pattern editor)
-- ExpansionBrowser (114 kits)
-- LibraryView (saved patterns)
-- ProjectGuideViewer (6-step walkthrough)
-- Hardware UI (Knob, LED, LCD, StepPad, Grid)
+## 🛠️ Tech Stack
 
-#### **Backend** 🐍
+| Layer | Technology | Status |
+|---|---|---|
+| **Desktop shell** | Tauri v2 (Rust 1.100.1) | 🟡 Scaffolded, compiles clean |
+| **Frontend** | React 19, TypeScript, Vite, bun | 🟡 Scaffolded (throwaway bridge-check UI) |
+| **Sidecar packaging** | PyInstaller `--onedir` + ad-hoc codesign | 🟡 Working locally, not signed for distribution |
+| **Backend** | FastAPI, Python 3.11.9 (pyenv-pinned) | ✅ Built |
+| **Validation** | Pydantic | ✅ Built |
+| **Backend testing** | pytest, httpx (`TestClient`) | ✅ Built, 16 tests |
+| **Backend quality** | flake8, mypy, bandit | ✅ Clean |
+| **CI/CD** | GitHub Actions | ✅ Built (`test.yml`, `security.yml`) |
+| **Security scanning** | Gitleaks, Semgrep, Trivy, license check | ✅ Built, gating merges to `dev` |
 
-| Layer | Technology | Purpose |
-|-------|-----------|---------|
-| **Framework** | FastAPI | Modern Python web framework (async) |
-| **Language** | Python 3.11 | Type hints, async/await |
-| **Database** | PostgreSQL | 114 expansions, user patterns |
-| **ORM** | SQLAlchemy | Database models + queries |
-| **Validation** | Pydantic | Data validation + serialization |
-| **Testing** | pytest | Unit + integration tests |
-| **Linting** | flake8 + mypy | Code quality + type checking |
-| **Security** | Bandit | Python security analysis |
-
-**Services:**
-- PatternGenerationService (AI + RNG)
-- MaschineService (MIDI conversion, MCP)
-- ExpansionService (114 kits DB)
-- GuideService (6-step workflow)
-
-#### **DevOps** 🚀
-
-| Layer | Technology | Purpose |
-|-------|-----------|---------|
-| **Containerization** | Docker | Multi-platform images |
-| **Orchestration** | Kubernetes | Scaling, service discovery |
-| **GitOps** | ArgoCD | Declarative deployments |
-| **Config Management** | Kustomize | K8s manifest templating |
-| **CI/CD** | GitHub Actions | Test, build, deploy |
-| **Security Scanning** | Trivy + Semgrep | CVE + SAST analysis |
-| **Secret Detection** | Gitleaks | Prevent credential leaks |
-| **Registry** | GHCR (GitHub Container Registry) | Store Docker images |
-
-#### **Infrastructure** ☁️
-
-| Component | Tech | Purpose |
-|-----------|------|---------|
-| **Reverse Proxy** | Nginx | Load balancing, TLS |
-| **Cache** | Redis | Session storage, rate limiting |
-| **Monitoring** | Prometheus | Metrics collection |
-| **Logging** | ELK Stack | Centralized logs |
-| **Domain** | Custom | mail.example.com |
-| **TLS** | Let's Encrypt | HTTPS certificates |
-
-### Database Schema (PostgreSQL)
-
-```sql
--- 114 Maschine Expansions
-CREATE TABLE expansions (
-    id SERIAL PRIMARY KEY,
-    name VARCHAR(255) NOT NULL,
-    genre VARCHAR(50),
-    mood VARCHAR(50),
-    tempo_min INT,
-    tempo_max INT,
-    kit_data JSONB,  -- Pad assignments, sounds, etc.
-    created_at TIMESTAMP
-);
-
--- User-generated Patterns
-CREATE TABLE patterns (
-    id UUID PRIMARY KEY,
-    user_id INT,  -- Phase 2: authentication
-    name VARCHAR(255),
-    style VARCHAR(50),  -- Techno, House, etc.
-    tempo INT,
-    grid JSONB,  -- 8×16 matrix with velocities
-    expansion_id INT REFERENCES expansions(id),
-    created_at TIMESTAMP,
-    updated_at TIMESTAMP
-);
-
--- Pattern History (undo/redo)
-CREATE TABLE pattern_revisions (
-    id UUID PRIMARY KEY,
-    pattern_id UUID REFERENCES patterns(id),
-    grid JSONB,
-    created_at TIMESTAMP,
-    sequence INT  -- For undo/redo stack
-);
-
--- User Favorites (Phase 2)
-CREATE TABLE favorites (
-    id SERIAL PRIMARY KEY,
-    user_id INT,
-    expansion_id INT REFERENCES expansions(id),
-    created_at TIMESTAMP
-);
-```
+No database yet — pattern generation is stateless (no persistence needed for the current
+feature set). No Docker/Kubernetes/ArgoCD — superseded by the desktop pivot (see
+[`docs/TECH_DOC.md`](docs/TECH_DOC.md)).
 
 ---
 
 ## 🚀 Quick Start
 
-### Prerequisites
+### Backend (works today)
 
-- **Python 3.11** (pyenv recommended)
-- **Node 22 or bun** (nvm recommended)
-- **Docker** (optional, for containerized dev)
-- **PostgreSQL 15** (or use Docker Compose)
-
-### Local Setup (5 minutes)
-
-#### 1. Clone Repository
 ```bash
 git clone https://github.com/HSchreier/maschine-agent-instrument.git
-cd maschine-agent-instrument
-```
+cd maschine-agent-instrument/backend
 
-#### 2. Backend Setup
-```bash
-# Python 3.11
-pyenv local 3.11.0
-
-# Virtual environment
-cd backend
+pyenv local 3.11.9        # already pinned via .python-version
 python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+source venv/bin/activate   # Windows: venv\Scripts\activate
 
-# Install dependencies
-pip install -r requirements.txt
-pip install -r requirements-test.txt  # For testing
+pip install -r requirements-test.txt
+pytest -v                  # 16 tests should pass
 
-# Environment variables
-cp .env.example .env
-# Edit .env: DATABASE_URL, etc.
-
-# Database
-python -m alembic upgrade head  # Run migrations
-
-# Start server
 uvicorn app.main:app --reload --port 8000
-# Server at http://localhost:8000
-# Docs at http://localhost:8000/docs
+# http://localhost:8000/docs for interactive Swagger UI
 ```
 
-#### 3. Frontend Setup
+### Desktop shell (Tauri + frontend)
+
 ```bash
-# Node 22 or bun
-nvm use 22  # or: curl -fsSL https://bun.sh/install | bash
+# 1. Build the backend sidecar (PyInstaller, requires backend/venv already set up above)
+cd backend && ./build_sidecar.sh && cd ..
 
-cd ../frontend
-
-# bun (recommended)
+# 2. Install JS deps (root: Tauri CLI, frontend: React app)
 bun install
-bun run dev
-# or npm
-npm install
-npm run dev
+cd frontend && bun install && cd ..
 
-# Dev server at http://localhost:5173
+# 3. Run the desktop app in dev mode
+bun run tauri dev
 ```
 
-#### 4. Open Browser
-```
-http://localhost:5173
-```
-
-You should see:
-- 🎛️ Generate tab (pattern editor)
-- 📚 Expansions tab (114 kits)
-- 📖 Guide tab (6-step walkthrough)
-- 💬 Chat tab (future: Claude integration)
-
-### Docker Compose (Alternative)
-
-```bash
-docker-compose up -d
-
-# Logs
-docker-compose logs -f backend frontend
-
-# Stop
-docker-compose down
-```
-
-Containers:
-- `localhost:5173` — Frontend (React)
-- `localhost:8000` — Backend (FastAPI)
-- `localhost:5432` — PostgreSQL
+This compiles the Rust shell (first run compiles ~350 crates — slow, cached after), starts the
+Vite dev server on `localhost:1420`, opens a native window, and spawns the backend sidecar from
+Rust. The current frontend is a bare-bones screen with two buttons to prove the bridge
+(`/api/v1/status`, `/api/v1/patterns/generate`) — not the real UI yet.
 
 ---
 
 ## 🔄 CI/CD Pipeline
 
-**Branch Strategy:**
+**Branch strategy:**
 
 ```
-main/           → Release branch (empty on start)
-  Deployment: Manual approval only
-  
-dev/            → Development (Agentic Instruments fork)
-  Deployment: Auto-deploy to staging
-
-feature/*       → Feature branches
-  Deployment: None until dev merge
+main/     → Empty, release-only. Protected: PR + review required, no force-push.
+dev/      → Active development (Agentic Instruments fork + MAI work). Protected + admin-enforced:
+            requires status-check, ✅ Security Status, 🔐 Gitleaks - Secret Scanning, 1 PR review.
+feature/* → Branch per unit of work, PR into dev.
 ```
 
-**GitHub Actions Workflows:**
+**Workflows:**
 
 | Workflow | Trigger | Purpose |
-|----------|---------|---------|
-| **test.yml** | PR, push | Unit tests (80% backend, 70% frontend) |
-| **security.yml** | PR, push, daily | Gitleaks, Semgrep, Trivy |
-| **build-and-push.yml** | Push to dev/main | Docker images → ghcr.io |
-| **deploy.yml** | Successful build | GitOps → Kubernetes |
+|---|---|---|
+| `test.yml` | PR, push | Backend tests (pytest), API contract tests, frontend tests (once it exists) |
+| `security.yml` | PR, push, daily | Gitleaks, Semgrep, Trivy (fs + container), Bandit, license check |
 
-**Coverage Gates:**
-- Backend: 80%+ (pytest)
-- Frontend: 70%+ (vitest)
-- Gitleaks: Zero secrets (blocks merge)
-
-See [docs/CICD.md](docs/CICD.md) for full details.
-
----
-
-## 📊 Project Structure
-
-```
-maschine-agent-instrument/
-│
-├── backend/                          # FastAPI server
-│   ├── app/
-│   │   ├── main.py                  # FastAPI app setup
-│   │   ├── api/
-│   │   │   └── v1/
-│   │   │       └── maschine/        # 7 REST endpoints
-│   │   ├── services/                # Business logic
-│   │   │   ├── pattern_gen.py       # Pattern generation
-│   │   │   ├── maschine.py          # MIDI conversion
-│   │   │   ├── expansions.py        # 114 kits DB
-│   │   │   └── guide.py             # 6-step guide
-│   │   ├── models/                  # Pydantic models
-│   │   ├── db/                      # Database (SQLAlchemy)
-│   │   └── config.py                # Settings
-│   ├── tests/
-│   │   ├── test_api_contracts.py   # API endpoint tests
-│   │   ├── test_pattern_gen.py     # Pattern logic
-│   │   ├── test_midi_conversion.py # Maschine MIDI
-│   │   └── conftest.py             # pytest fixtures
-│   ├── requirements.txt             # Production deps
-│   ├── requirements-test.txt        # Dev + test deps
-│   └── Dockerfile                   # Container image
-│
-├── frontend/                         # React web UI
-│   ├── src/
-│   │   ├── App.tsx                  # Root component
-│   │   ├── main.tsx                 # Entry point
-│   │   ├── index.css                # Global styles
-│   │   ├── views/
-│   │   │   ├── GenerateView.tsx     # Pattern editor
-│   │   │   ├── ExpansionBrowser.tsx # 114 kits
-│   │   │   ├── LibraryView.tsx      # Saved patterns
-│   │   │   └── ChatView.tsx         # Claude integration
-│   │   ├── components/
-│   │   │   ├── maschine/            # Maschine-specific
-│   │   │   │   ├── MaschineGenerator.tsx
-│   │   │   │   ├── ExpansionSelector.tsx
-│   │   │   │   ├── ProjectGuideViewer.tsx
-│   │   │   │   └── SequencerGrid.tsx
-│   │   │   ├── ui/                  # Reusable UI
-│   │   │   │   ├── Button.tsx
-│   │   │   │   ├── Dialog.tsx
-│   │   │   │   ├── Toast.tsx
-│   │   │   │   └── Tag.tsx
-│   │   │   ├── hw/                  # Hardware simulation
-│   │   │   │   ├── Knob.tsx         # Draggable knob
-│   │   │   │   ├── Led.tsx          # LED indicator
-│   │   │   │   ├── StepPad.tsx      # Drum pad
-│   │   │   │   └── MiniGrid.tsx     # Compact preview
-│   │   │   └── app/
-│   │   │       └── Header.tsx       # App chrome
-│   │   ├── state/
-│   │   │   └── store.ts             # Zustand store (100+ actions)
-│   │   └── lib/
-│   │       ├── pattern.ts           # Pattern generation
-│   │       ├── midi.ts              # MIDI conversion
-│   │       ├── query.ts             # API queries
-│   │       └── adapters/            # Device adapters
-│   │           └── maschine_mcp.ts  # Maschine MCP
-│   ├── __tests__/
-│   │   ├── components/
-│   │   ├── state/
-│   │   └── lib/
-│   ├── package.json
-│   ├── tsconfig.json
-│   ├── vitest.config.ts
-│   ├── tailwind.config.ts
-│   ├── Dockerfile                   # Container image
-│   └── dist/                        # Built output
-│
-├── docs/                             # Documentation
-│   ├── CICD.md                      # CI/CD pipeline guide
-│   ├── ARCHITECTURE.md              # System design
-│   ├── API_SPEC.md                  # 7 endpoints
-│   ├── TECH_DOC.md                  # Implementation details
-│   ├── SECURITY.md                  # Security policies
-│   ├── COVERAGE.md                  # Test coverage reports
-│   ├── maschine-specialist/         # Maschine-specific docs
-│   │   ├── DESIGN_TOKENS.md
-│   │   ├── MASCHINE_UI_ANALYSIS.md
-│   │   └── COMPONENT_SPECS.md
-│   └── design/
-│       ├── mockups/                 # UI mockups
-│       └── design-system.md
-│
-├── .github/workflows/                # GitHub Actions
-│   ├── test.yml                     # Tests + linting
-│   ├── security.yml                 # Security scans
-│   ├── build-and-push.yml          # Docker build
-│   └── deploy.yml                   # GitOps deployment
-│
-├── docker/
-│   ├── Dockerfile.backend
-│   ├── Dockerfile.frontend
-│   └── docker-compose.yml
-│
-├── .gitops/
-│   └── kustomization.yaml           # K8s manifests
-│
-├── .gitleaksconfig.toml             # Secret scanning config
-├── .gitignore
-├── LICENSE                          # MIT
-├── README.md                        # This file
-└── PROJECT.md                       # Project charter
-```
+Full detail, exact required-check names, and the local dev/test commands:
+[`docs/CICD.md`](docs/CICD.md).
 
 ---
 
 ## 📚 Documentation
 
 | Document | Purpose |
-|----------|---------|
-| [docs/CICD.md](docs/CICD.md) | 🔄 Complete CI/CD pipeline guide (450+ lines) |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | 🏗️ System design & data flow |
-| [docs/API_SPEC.md](docs/API_SPEC.md) | 📡 7 REST endpoints with examples |
-| [docs/TECH_DOC.md](docs/TECH_DOC.md) | 🛠️ Implementation details |
-| [docs/SECURITY.md](docs/SECURITY.md) | 🔒 Security policies & testing |
-| [docs/COVERAGE.md](docs/COVERAGE.md) | 📊 Test coverage reports |
-| [docs/maschine-specialist/](docs/maschine-specialist/) | 🎛️ Maschine-specific design |
-| [PROJECT.md](PROJECT.md) | 📋 Project charter & roadmap |
-
----
-
-## ✨ Features
-
-### MVP (v1.0 — Q1 2027)
-
-- ✅ Web UI (React 18, responsive)
-- ✅ FastAPI backend (7 endpoints)
-- ✅ 114 Maschine Expansions library
-- ✅ Pattern generation (5 styles)
-- ✅ MIDI export (Maschine Desktop)
-- ✅ 6-step project guide
-- ✅ Undo/redo stack
-- ✅ Responsive design (desktop/tablet/mobile)
-- ✅ CI/CD pipeline (full testing + security)
-- ✅ Docker containerization
-
-### Phase 2 (Future)
-
-- 🔮 Audio preview playback
-- 🔮 User accounts & authentication
-- 🔮 Maschine+ MCP integration (full automation)
-- 🔮 Advanced effects tuning
-- 🔮 Arrangement builder (intro/hook/outro)
-- 🔮 Preset sharing & community
-
-### Phase 3+
-
-- 🔮 Mobile apps (iOS, Android)
-- 🔮 Support for other DAWs (Ableton, Reaper, Logic)
-- 🔮 Multi-user collaboration
-- 🔮 Real-time playback sync
-
----
-
-## 🎯 Success Criteria
-
-**MVP Launch Checklist:**
-
-- [ ] All 7 API endpoints working (100% uptime)
-- [ ] MIDI export tested on real Maschine devices
-- [ ] 50+ backend unit tests (80%+ coverage)
-- [ ] 20+ frontend integration tests (70%+ coverage)
-- [ ] Zero security vulnerabilities (Gitleaks + Semgrep)
-- [ ] A11y audit: WCAG AA compliant
-- [ ] Performance: Generation < 2s, API < 500ms
-- [ ] Docs complete & reviewed
-- [ ] CI/CD passing all checks
+|---|---|
+| [`docs/TECH_DOC.md`](docs/TECH_DOC.md) | Source of truth: architecture, repo structure, what's built vs. planned |
+| [`docs/API_SPEC.md`](docs/API_SPEC.md) | Source of truth: exact backend API contract |
+| [`docs/CICD.md`](docs/CICD.md) | CI/CD pipeline, branch protection, local dev commands |
+| [`docs/AGENTIC_ONBOARDING.md`](docs/AGENTIC_ONBOARDING.md) | Project heritage (Agentic Instruments) + onboarding for new contributors/agents |
+| [`PROJECT.md`](PROJECT.md) | Original project charter — aspirational scope/timeline, not current status |
 
 ---
 
 ## 👥 Team
 
-| Role | Name | Email |
-|------|------|-------|
-| **Project Lead** | Helmut Schreier | helmut@privatefunction.net |
-| **Backend Lead** | TBD | — |
-| **Frontend Lead** | TBD | — |
-| **DevOps Lead** | TBD | — |
-| **QA Lead** | TBD | — |
+| Role | Name |
+|---|---|
+| **Project Lead** | Helmut Schreier (helmut@privatefunction.net) |
 
 ---
 
 ## 📈 Status
 
 ```
-Phase: 🟡 MVP Development
-Timeline: 4 weeks (Week 1 starting Dec 18, 2026)
-Target Release: Q1 2027 (March 31, 2027)
+Phase: 🟡 MVP Development — Week 1 (started Dec 18, 2026)
+Target: Q1 2027
 
-Week 1: Foundation (Backend DB + Frontend components)
-Week 2: Core API (All 7 endpoints)
-Week 3: UI + Integration (Full frontend, wire to API)
-Week 4: Polish + Launch (Testing, docs, CI/CD)
+Done:      Backend API (2 endpoints), pattern generation, CI/CD, security gates, Rust toolchain,
+           src-tauri/ + frontend/ scaffolded, sidecar spawns from Rust, PyInstaller packaging works
+Next:      Verify full `tauri dev` window launch end-to-end, then real frontend components
+           (adapt from Agentic Instruments) instead of the throwaway bridge-check screen
 ```
 
 ---
 
-## 📞 Contact & Support
+## 📞 Contact
 
-**Questions?** Open an issue on [GitHub](https://github.com/HSchreier/maschine-agent-instrument/issues)
-
-**Want to contribute?** See [CONTRIBUTING.md](CONTRIBUTING.md)
-
-**Found a security issue?** Email security@example.com (do not post publicly)
+Questions or contributions: open an issue on
+[GitHub](https://github.com/HSchreier/maschine-agent-instrument/issues), or see
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
 ## 📄 License
 
-MIT License — See [LICENSE](LICENSE) for details
-
-```
-Copyright (c) 2026 Helmut Schreier
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction...
-```
-
----
+MIT — see [LICENSE](LICENSE).
 
 ## 🙏 Acknowledgments
 
-- **Native Instruments** — Maschine platform, MCP toolkit, 114 Expansions
-- **Agentic Instruments** — Universal pattern format, device adapter architecture
-- **Community** — Feedback, testing, bug reports
+- **Native Instruments** — Maschine platform, MCP toolkit, 114 Expansions catalog concept
+- **Agentic Instruments** (`midi-playground`) — universal 8×16 pattern format, device adapter
+  architecture, UI/UX design system this project adapts from
 
 ---
 
 <div align="center">
 
-**Made with ❤️ by [Helmut Schreier](https://privatefunction.net)**
+**Made by [Helmut Schreier](https://privatefunction.net)**
 
 [⬆ Back to top](#-maschine-agent-instrument-mai-v10)
 

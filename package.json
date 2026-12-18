@@ -1,0 +1,12 @@
+{
+  "name": "maschine-agent-instrument",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Root-level Tauri CLI runner - actual frontend app lives in frontend/",
+  "scripts": {
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1"
+  }
+}

@@ -67,3 +67,16 @@ Thumbs.db
 
 # Docker
 docker-compose.override.yml
+
+# Rust / Tauri
+target/
+src-tauri/target/
+src-tauri/binaries/*
+!src-tauri/binaries/.gitkeep
+src-tauri/resources/mai-backend/
+
+# PyInstaller build output
+backend/build/
+backend/dist/
+backend/*.spec
+.claude/
