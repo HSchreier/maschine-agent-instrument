@@ -20,12 +20,68 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-🟡%20In%20Development-orange)](#-status)
 
-**AI-powered drum pattern generator for Native Instruments Maschine**
-*A native desktop app — no browser tab, no Docker, no server to run.*
+**Stop sequencing. Start producing.**
+AI generates a professional drum pattern for your Maschine in seconds — pick a style, pick a
+tempo, done. Ships as a native desktop app: double-click, no Docker, no browser tab, no server.
 
-[🎯 What](#-what) • [❓ Why](#-why) • [⚙️ How](#️-how) • [🛠️ Tech Stack](#-tech-stack) • [🚀 Quick Start](#-quick-start) • [📚 Docs](#-documentation)
+[🎨 See It In Action](#-see-it-in-action) • [🎯 What](#-what) • [❓ Why](#-why) • [⚙️ How](#️-how) • [🛠️ Tech Stack](#-tech-stack) • [🚀 Quick Start](#-quick-start)
 
 </div>
+
+---
+
+## 🎨 See It In Action
+
+**Design mockups of the planned UI** — not the current throwaway bridge-check screen (see
+[Current Build Status](#-current-build-status) for exactly what's implemented vs. designed).
+
+### 🖥️ Desktop — Maschine Assistant
+
+Sequencer + pattern controls on the left, a collapsible 3-step Maschine workflow (expansion →
+configure → export) pinned to the right. Dark mode by default, Maschine-red accents.
+
+![Desktop view of the Maschine Assistant generator](docs/screenshots/desktop.png)
+
+### 📚 Expansion Browser
+
+Search and filter all 114 Maschine Expansions by genre and mood, with status badges
+(installed/owned/available) and pagination.
+
+![Expansion browser showing a grid of Maschine Expansion cards](docs/screenshots/expansions.png)
+
+### 📖 Project Guide Viewer
+
+The 6-step walkthrough modal — numbered progress, settings reference, copy-to-clipboard,
+previous/next navigation.
+
+![Project guide modal showing step 1 of 6](docs/screenshots/guide.png)
+
+<table>
+<tr>
+<td width="60%">
+
+### 📱 Tablet Layout
+
+Same functionality, tab-based navigation instead of a sidebar — built for 768–1024px.
+
+![Tablet layout with tab navigation](docs/screenshots/tablet.png)
+
+</td>
+<td width="40%">
+
+### 📲 Mobile Layout
+
+Accordion sections, footer tab bar, 44px+ touch targets — full feature parity on a phone screen.
+
+![Mobile layout with accordion sections](docs/screenshots/mobile.png)
+
+</td>
+</tr>
+</table>
+
+*Design system: Maschine Red (`#EC3013`) on near-black, Courier New for hardware-style labels,
+light/dark theme support throughout. See [`docs/AGENTIC_ONBOARDING.md`](docs/AGENTIC_ONBOARDING.md)
+for where this design language comes from.*
 
 ---
 
@@ -33,8 +89,13 @@
 
 **Maschine Agent Instrument** generates professional drum patterns for Native Instruments Maschine
 in seconds, as a **native desktop app** (macOS/Windows/Linux installer — not a hosted web app).
-Instead of manually sequencing for an hour, pick a style and tempo and MAI generates a reproducible
-8×16 pattern instantly.
+Pick a style and tempo, hit generate, and send a studio-ready beat straight to your Maschine —
+no manual step programming, no hour lost to trial and error.
+
+- 🎚️ **From blank grid to finished beat in under 5 minutes** — not the usual hour
+- 🧠 **AI picks the kit, you pick the vibe** — recommendations from 114 official Expansions
+- 🔁 **Every pattern is reproducible** — the same seed always regenerates the exact same beat
+- 💻 **One installer, zero setup** — no Docker, no terminal, no account to create
 
 ### Planned Features (see [Current Build Status](#-current-build-status) for what's actually done today)
 

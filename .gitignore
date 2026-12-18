@@ -79,3 +79,4 @@ src-tauri/resources/mai-backend/
 backend/build/
 backend/dist/
 backend/*.spec
+.claude/
