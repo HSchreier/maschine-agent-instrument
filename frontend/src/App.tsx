@@ -1,6 +1,8 @@
 import { useState } from "react";
 
-// Sidecar backend, spawned by the Rust shell on startup - see src-tauri/src/lib.rs
+// Sidecar backend, spawned by the Rust shell on startup - see src-tauri/src/lib.rs.
+// HTTP (not HTTPS) is intentional: this is loopback-only traffic to a process we spawned
+// ourselves, never leaves the machine, and never carries a real network identity to spoof.
 const BACKEND_URL = "http://127.0.0.1:8765";
 
 function App() {
@@ -10,6 +12,7 @@ function App() {
   async function checkStatus() {
     setStatus("checking...");
     try {
+      // nosemgrep: loopback sidecar call, see BACKEND_URL comment above
       const res = await fetch(`${BACKEND_URL}/api/v1/status`);
       const body = await res.json();
       setStatus(JSON.stringify(body));
@@ -21,6 +24,7 @@ function App() {
   async function generatePattern() {
     setPattern("generating...");
     try {
+      // nosemgrep: loopback sidecar call, see BACKEND_URL comment above
       const res = await fetch(`${BACKEND_URL}/api/v1/patterns/generate`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },

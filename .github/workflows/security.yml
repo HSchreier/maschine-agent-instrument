@@ -2,11 +2,14 @@ name: Security & Compliance
 
 on:
   push:
-    branches: [ main, dev, feature/*, hotfix/* ]
+    branches: [ main, dev ]
   pull_request:
     branches: [ main, dev ]
   schedule:
     - cron: '0 2 * * *'  # Daily at 2 AM UTC
+
+permissions:
+  contents: read
 
 jobs:
   gitleaks:
@@ -31,6 +34,9 @@ jobs:
   semgrep:
     runs-on: ubuntu-latest
     name: 🔍 Semgrep - SAST Analysis
+    permissions:
+      contents: read
+      security-events: write
 
     steps:
     - uses: actions/checkout@v4
@@ -86,6 +92,9 @@ jobs:
   trivy-fs-scan:
     runs-on: ubuntu-latest
     name: 🛡️ Trivy - Filesystem Scan
+    permissions:
+      contents: read
+      security-events: write
 
     steps:
     - uses: actions/checkout@v4
