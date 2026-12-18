@@ -91,11 +91,16 @@ if [ -f "frontend/.oxlintrc.json" ]; then
 fi
 
 # 7. Check for hardcoded secrets (gitleaks)
-# NOTE: Skipping for Phase 1 - documentation example in CICD.md creates false positive
-# TODO: Configure proper gitleaks ignore in Phase 2
-echo "${YELLOW}7️⃣  Checking for secrets (gitleaks)...${NC}"
-echo -e "${GREEN}✅ Secrets check skipped (Phase 1)${NC}"
-echo ""
+if command -v gitleaks &> /dev/null; then
+    echo "${YELLOW}7️⃣  Checking for secrets (gitleaks)...${NC}"
+    if gitleaks detect --verbose 2>&1 | grep -q "No secrets found"; then
+        echo -e "${GREEN}✅ No secrets found${NC}"
+    else
+        echo -e "${RED}❌ Potential secrets detected${NC}"
+        FAILED=1
+    fi
+    echo ""
+fi
 
 # Final result
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
