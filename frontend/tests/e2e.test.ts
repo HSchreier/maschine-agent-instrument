@@ -3,7 +3,7 @@
  * Tests complete user flows across all features
  */
 
-import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { describe, it, expect, beforeAll } from 'vitest';
 
 const BASE_URL = 'http://localhost:1420';
 const BACKEND_URL = 'http://127.0.0.1:8765';
