@@ -30,7 +30,6 @@ jobs:
         verbose: true
         redact: true
         log-opts: '--all'
-      continue-on-error: true
 
   semgrep:
     runs-on: ubuntu-latest
