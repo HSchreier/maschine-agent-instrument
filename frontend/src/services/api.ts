@@ -53,10 +53,19 @@ async function fetchWithTimeout<T>(
 }
 
 /**
- * API: Health Check
+ * API: Health Check (with retry logic for startup)
  */
-export async function checkStatus(): Promise<StatusResponse> {
-  return fetchWithTimeout<StatusResponse>(`${BACKEND_URL}/api/v1/status`);
+export async function checkStatus(retries = 3): Promise<StatusResponse> {
+  for (let i = 0; i < retries; i++) {
+    try {
+      return await fetchWithTimeout<StatusResponse>(`${BACKEND_URL}/api/v1/status`);
+    } catch (err) {
+      if (i === retries - 1) throw err;
+      // Wait before retry (exponential backoff)
+      await new Promise((r) => setTimeout(r, Math.pow(2, i) * 500));
+    }
+  }
+  throw new Error('Failed to connect to backend');
 }
 
 /**
