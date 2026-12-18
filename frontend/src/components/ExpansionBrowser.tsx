@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { getExpansions } from '../services/api';
 import { Input } from './common';
 import { useLocalStorage } from '../hooks/useLocalStorage';
@@ -14,15 +14,7 @@ export function ExpansionBrowser() {
   const [error, setError] = useState<string | null>(null);
   const [favorites, setFavorites] = useLocalStorage<string[]>('expansion-favorites', []);
 
-  useEffect(() => {
-    loadExpansions();
-  }, []);
-
-  useEffect(() => {
-    filterExpansions();
-  }, [expansions, searchQuery, selectedGenre]);
-
-  const loadExpansions = async () => {
+  const loadExpansions = useCallback(async () => {
     setIsLoading(true);
     try {
       const response = await getExpansions({ limit: 114 });
@@ -33,9 +25,9 @@ export function ExpansionBrowser() {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, []);
 
-  const filterExpansions = () => {
+  const filterExpansions = useCallback(() => {
     let result = expansions;
 
     if (searchQuery.trim()) {
@@ -50,7 +42,15 @@ export function ExpansionBrowser() {
     }
 
     setFiltered(result);
-  };
+  }, [expansions, searchQuery, selectedGenre]);
+
+  useEffect(() => {
+    loadExpansions();
+  }, [loadExpansions]);
+
+  useEffect(() => {
+    filterExpansions();
+  }, [filterExpansions]);
 
   const toggleFavorite = (id: string) => {
     setFavorites((prev) =>

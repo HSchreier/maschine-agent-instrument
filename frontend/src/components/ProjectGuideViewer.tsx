@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Button, Stack } from './common';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import type { GuideStep } from '../types';
@@ -9,6 +9,63 @@ interface StepDisplay extends GuideStep {
   description?: string;
 }
 
+const generatePlaceholderSteps = (): StepDisplay[] => [
+  {
+    step_number: 1,
+    title: 'Create Your First Pattern',
+    content: 'Start by using the Pattern Generator to create your first drum pattern.',
+    action: 'Go to Generator',
+    details: { style: 'techno', tempo: '128' },
+    description: 'Start by using the Pattern Generator to create your first drum pattern.',
+    tips: ['Choose a style (Techno, House, etc.)', 'Set your desired BPM', 'Enter a unique seed name'],
+  },
+  {
+    step_number: 2,
+    title: 'Explore Expansions',
+    content: 'Browse the library of 114+ Maschine expansions to find sounds you love.',
+    action: 'Browse Library',
+    details: { type: 'expansions' },
+    description: 'Browse the library of 114+ Maschine expansions to find sounds you love.',
+    tips: ['Search by genre or mood', 'Add favorites for quick access', 'Check installation status'],
+  },
+  {
+    step_number: 3,
+    title: 'Understand the Grid',
+    content: 'Learn how the 8×16 drum grid works in pattern generation.',
+    action: 'View Grid Guide',
+    details: { rows: '8', columns: '16' },
+    description: 'Learn how the 8×16 drum grid works in pattern generation.',
+    tips: ['8 rows = 8 drum sounds', '16 columns = 16 steps per bar', 'Each cell = on/off note'],
+  },
+  {
+    step_number: 4,
+    title: 'Customize Your Sound',
+    content: 'Adjust patterns using different instruments and expansion sounds.',
+    action: 'View Instruments',
+    details: { instruments: '50+' },
+    description: 'Adjust patterns using different instruments and expansion sounds.',
+    tips: ['Browse 50+ built-in instruments', 'Layer with expansion sounds', 'Preview before exporting'],
+  },
+  {
+    step_number: 5,
+    title: 'Export & Save',
+    content: 'Save your patterns as JSON files for use in other projects.',
+    action: 'Download Pattern',
+    details: { format: 'json' },
+    description: 'Save your patterns as JSON files for use in other projects.',
+    tips: ['Export maintains seed for reproduction', 'Share patterns with other users', 'Version your work'],
+  },
+  {
+    step_number: 6,
+    title: 'Create Projects',
+    content: 'Build complete drum tracks by combining multiple patterns.',
+    action: 'Create Project',
+    details: { mode: 'advanced' },
+    description: 'Build complete drum tracks by combining multiple patterns.',
+    tips: ['Chain patterns together', 'Set pattern transitions', 'Build entire arrangements'],
+  },
+];
+
 export function ProjectGuideViewer() {
   const [steps, setSteps] = useState<StepDisplay[]>([]);
   const [currentStep, setCurrentStep] = useLocalStorage<number>('guide-step', 0);
@@ -16,11 +73,7 @@ export function ProjectGuideViewer() {
   const [error, setError] = useState<string | null>(null);
   const [completed, setCompleted] = useLocalStorage<boolean[]>('guide-completed', []);
 
-  useEffect(() => {
-    loadGuide();
-  }, []);
-
-  const loadGuide = async () => {
+  const loadGuide = useCallback(async () => {
     setIsLoading(true);
     try {
       const steps = generatePlaceholderSteps();
@@ -34,64 +87,11 @@ export function ProjectGuideViewer() {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [completed, setCompleted]);
 
-  const generatePlaceholderSteps = (): StepDisplay[] => [
-    {
-      step_number: 1,
-      title: 'Create Your First Pattern',
-      content: 'Start by using the Pattern Generator to create your first drum pattern.',
-      action: 'Go to Generator',
-      details: { style: 'techno', tempo: '128' },
-      description: 'Start by using the Pattern Generator to create your first drum pattern.',
-      tips: ['Choose a style (Techno, House, etc.)', 'Set your desired BPM', 'Enter a unique seed name'],
-    },
-    {
-      step_number: 2,
-      title: 'Explore Expansions',
-      content: 'Browse the library of 114+ Maschine expansions to find sounds you love.',
-      action: 'Browse Library',
-      details: { type: 'expansions' },
-      description: 'Browse the library of 114+ Maschine expansions to find sounds you love.',
-      tips: ['Search by genre or mood', 'Add favorites for quick access', 'Check installation status'],
-    },
-    {
-      step_number: 3,
-      title: 'Understand the Grid',
-      content: 'Learn how the 8×16 drum grid works in pattern generation.',
-      action: 'View Grid Guide',
-      details: { rows: '8', columns: '16' },
-      description: 'Learn how the 8×16 drum grid works in pattern generation.',
-      tips: ['8 rows = 8 drum sounds', '16 columns = 16 steps per bar', 'Each cell = on/off note'],
-    },
-    {
-      step_number: 4,
-      title: 'Customize Your Sound',
-      content: 'Adjust patterns using different instruments and expansion sounds.',
-      action: 'View Instruments',
-      details: { instruments: '50+' },
-      description: 'Adjust patterns using different instruments and expansion sounds.',
-      tips: ['Browse 50+ built-in instruments', 'Layer with expansion sounds', 'Preview before exporting'],
-    },
-    {
-      step_number: 5,
-      title: 'Export & Save',
-      content: 'Save your patterns as JSON files for use in other projects.',
-      action: 'Download Pattern',
-      details: { format: 'json' },
-      description: 'Save your patterns as JSON files for use in other projects.',
-      tips: ['Export maintains seed for reproduction', 'Share patterns with other users', 'Version your work'],
-    },
-    {
-      step_number: 6,
-      title: 'Create Projects',
-      content: 'Build complete drum tracks by combining multiple patterns.',
-      action: 'Create Project',
-      details: { mode: 'advanced' },
-      description: 'Build complete drum tracks by combining multiple patterns.',
-      tips: ['Chain patterns together', 'Set pattern transitions', 'Build entire arrangements'],
-    },
-  ];
+  useEffect(() => {
+    loadGuide();
+  }, [loadGuide]);
 
   const toggleCompleted = (index: number) => {
     setCompleted((prev) => {
