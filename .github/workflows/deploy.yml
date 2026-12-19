@@ -1,6 +1,6 @@
 name: Deploy with GitOps
 
-on:
+# on:
   push:
     branches: [ main ]
     paths:
