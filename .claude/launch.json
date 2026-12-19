@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "frontend", "run", "dev"],
+      "port": 1420,
+      "url": "http://localhost:1420",
+      "autoPort": false
+    },
+    {
+      "name": "frontend-preview",
+      "url": "http://localhost:1420"
+    }
+  ]
+}

@@ -194,6 +194,30 @@ All metrics exceed targets by 2–25×:
 
 ## 🏗️ Tech Stack & Infrastructure
 
+### **Frontend Stack**
+![React](https://img.shields.io/badge/React-19.3-blue?logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-7.0-blue?logo=typescript)
+![Vite](https://img.shields.io/badge/Vite-8.4-brightgreen?logo=vite)
+![Vitest](https://img.shields.io/badge/Vitest-5.1-brightgreen?logo=vitest)
+![CSS Modules](https://img.shields.io/badge/CSS-Modules-blueviolet?logo=css3)
+![Tauri](https://img.shields.io/badge/Tauri-2.13-orange?logo=tauri)
+
+### **Backend Stack**
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115-green?logo=fastapi)
+![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)
+![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-2.0-red?logo=sqlalchemy)
+![Pydantic](https://img.shields.io/badge/Pydantic-2.10-orange?logo=pydantic)
+![Pytest](https://img.shields.io/badge/Pytest-8.3-brightgreen?logo=pytest)
+![MIDI](https://img.shields.io/badge/MIDI-mido-purple)
+
+### **Desktop Stack**
+![Tauri](https://img.shields.io/badge/Tauri-2.13-orange?logo=tauri)
+![Rust](https://img.shields.io/badge/Rust-1.92-orange?logo=rust)
+![macOS](https://img.shields.io/badge/macOS-11%2B-black?logo=apple)
+![WebView2](https://img.shields.io/badge/WebView-WKWebView-blue)
+
+### **Full Tech Stack Overview**
+
 ![Tech Stack](docs/TECH_STACK_BANNER.svg)
 
 **→ [🚀 View Interactive CI/CD Status Dashboard](docs/CICD_BADGES.html)**
