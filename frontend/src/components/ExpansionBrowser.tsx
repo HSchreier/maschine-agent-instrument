@@ -1,18 +1,23 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { getExpansions } from '../services/api';
 import { Input } from './common';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import type { Expansion } from '../types';
 import './ExpansionBrowser.css';
 
+const CARDS_PER_PAGE = 20;
+
 export function ExpansionBrowser() {
   const [expansions, setExpansions] = useState<Expansion[]>([]);
   const [filtered, setFiltered] = useState<Expansion[]>([]);
+  const [displayedCards, setDisplayedCards] = useState<Expansion[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedGenre, setSelectedGenre] = useState('all');
   const [isLoading, setIsLoading] = useState(true);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [favorites, setFavorites] = useLocalStorage<string[]>('expansion-favorites', []);
+  const observerTarget = useRef<HTMLDivElement>(null);
 
   const loadExpansions = useCallback(async () => {
     setIsLoading(true);
@@ -42,7 +47,19 @@ export function ExpansionBrowser() {
     }
 
     setFiltered(result);
+    setDisplayedCards(result.slice(0, CARDS_PER_PAGE));
   }, [expansions, searchQuery, selectedGenre]);
+
+  const loadMore = useCallback(() => {
+    if (isLoadingMore || displayedCards.length >= filtered.length) return;
+
+    setIsLoadingMore(true);
+    setTimeout(() => {
+      const newCount = displayedCards.length + CARDS_PER_PAGE;
+      setDisplayedCards(filtered.slice(0, newCount));
+      setIsLoadingMore(false);
+    }, 300);
+  }, [displayedCards.length, filtered, isLoadingMore]);
 
   useEffect(() => {
     loadExpansions();
@@ -51,6 +68,23 @@ export function ExpansionBrowser() {
   useEffect(() => {
     filterExpansions();
   }, [filterExpansions]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && !isLoadingMore) {
+          loadMore();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (observerTarget.current) {
+      observer.observe(observerTarget.current);
+    }
+
+    return () => observer.disconnect();
+  }, [loadMore, isLoadingMore]);
 
   const toggleFavorite = (id: string) => {
     setFavorites((prev) =>
@@ -116,10 +150,10 @@ export function ExpansionBrowser() {
       ) : (
         <>
           <div className="browser-count">
-            Showing {filtered.length} of {expansions.length}
+            Showing {displayedCards.length} of {filtered.length} expansions
           </div>
           <div className="expansions-grid">
-            {filtered.map((expansion) => (
+            {displayedCards.map((expansion) => (
               <div key={expansion.id} className="expansion-card">
                 <div className="expansion-image">
                   {expansion.image_url ? (
@@ -165,6 +199,20 @@ export function ExpansionBrowser() {
               </div>
             ))}
           </div>
+
+          {displayedCards.length < filtered.length && (
+            <div className="browser-load-indicator">
+              {isLoadingMore ? (
+                <>
+                  <span className="spinner">⏳</span>
+                  <p>Loading more expansions...</p>
+                </>
+              ) : (
+                <p>Scroll for more expansions</p>
+              )}
+              <div ref={observerTarget} style={{ height: '1px' }} />
+            </div>
+          )}
         </>
       )}
     </div>

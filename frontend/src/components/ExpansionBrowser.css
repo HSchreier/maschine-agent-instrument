@@ -288,6 +288,26 @@
   }
 }
 
+.browser-load-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 24px;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.browser-load-indicator .spinner {
+  font-size: 24px;
+  animation: spin 1s linear infinite;
+}
+
+.browser-load-indicator p {
+  margin: 0;
+  font-size: 14px;
+}
+
 @media (max-width: 480px) {
   .expansions-grid {
     grid-template-columns: repeat(2, 1fr);
