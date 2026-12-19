@@ -288,16 +288,12 @@ This is a hardware architecture limitation, not a limitation of our app:
 
 ---
 
-## 📸 Screenshots
+## 📸 App in Action
 
-### Desktop Application
+**→ [🎚️ View Interactive App Showcase](docs/APP_SHOWCASE_BANNER.html)**
+
+### Quick Preview
 ![Desktop Screenshot](docs/screenshots/desktop.png)
-
-### Expansions Browser
-![Expansions Browser](docs/screenshots/expansions.png)
-
-### Project Guide
-![Project Guide](docs/screenshots/guide.png)
 
 ---
 
@@ -317,6 +313,8 @@ This is a hardware architecture limitation, not a limitation of our app:
 ## 🏗️ Tech Stack & Infrastructure
 
 ![Tech Stack](docs/TECH_STACK_BANNER.svg)
+
+**→ [🚀 View Interactive CI/CD Status Dashboard](docs/CICD_BADGES.html)**
 
 ![CI/CD Pipeline](docs/CICD_PIPELINE_BANNER.svg)
 

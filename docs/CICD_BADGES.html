@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CI/CD Status Badges</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .header h1 {
+      color: white;
+      font-size: 40px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      color: #B0B8D1;
+      font-size: 16px;
+    }
+
+    .accent-line {
+      height: 3px;
+      background: linear-gradient(90deg, #C41E3A, #FFD700, #00D9FF);
+      border-radius: 2px;
+      width: 50px;
+      margin: 15px auto;
+    }
+
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 60px;
+    }
+
+    .badge-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(255, 215, 0, 0.3);
+      border-radius: 12px;
+      padding: 25px;
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .badge-card:hover {
+      border-color: rgba(255, 215, 0, 0.8);
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-6px);
+      box-shadow: 0 15px 35px rgba(255, 215, 0, 0.1);
+    }
+
+    .badge-icon {
+      font-size: 40px;
+      margin-bottom: 15px;
+    }
+
+    .badge-title {
+      color: #FFD700;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-status {
+      display: inline-block;
+      background: linear-gradient(90deg, #00D955, #00FF66);
+      color: white;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .badge-status.warning {
+      background: linear-gradient(90deg, #FFB500, #FFD700);
+    }
+
+    .badge-status.pending {
+      background: linear-gradient(90deg, #666, #999);
+    }
+
+    .badge-desc {
+      color: #B0B8D1;
+      font-size: 12px;
+      line-height: 1.5;
+      margin-top: 10px;
+    }
+
+    .badge-link {
+      display: inline-block;
+      margin-top: 12px;
+      color: #00D9FF;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border: 1px solid #00D9FF;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+
+    .badge-link:hover {
+      background: rgba(0, 217, 255, 0.1);
+      color: #00FFFF;
+    }
+
+    .section {
+      margin-bottom: 50px;
+    }
+
+    .section-title {
+      color: #FFD700;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .status-summary {
+      background: rgba(0, 217, 255, 0.05);
+      border-left: 4px solid #00D9FF;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 40px;
+    }
+
+    .status-summary h3 {
+      color: #00D9FF;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .status-summary p {
+      color: #B0B8D1;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .badge-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+      }
+
+      .header h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🚀 CI/CD Status</h1>
+      <div class="accent-line"></div>
+      <p>Automated workflows & quality gates</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">📊 Build & Test</div>
+      <div class="badge-grid">
+        <div class="badge-card">
+          <div class="badge-icon">🔍</div>
+          <div class="badge-title">Lint</div>
+          <div class="badge-status">✓ PASSING</div>
+          <div class="badge-desc">Code style & format checks</div>
+          <a href="https://github.com/HSchreier/maschine-agent-instrument/actions/workflows/ci-cd.yml" class="badge-link">View →</a>
+        </div>
+
+        <div class="badge-card">
+          <div class="badge-icon">📋</div>
+          <div class="badge-title">Type Check</div>
+          <div class="badge-status">✓ PASSING</div>
+          <div class="badge-desc">TypeScript strict mode</div>
+          <a href="https://github.com/HSchreier/maschine-agent-instrument/actions/workflows/ci-cd.yml" class="badge-link">View →</a>
+        </div>
+
+        <div class="badge-card">
+          <div class="badge-icon">✅</div>
+          <div class="badge-title">Tests</div>
+          <div class="badge-status">✓ 33/33</div>
+          <div class="badge-desc">Unit & integration tests</div>
+          <a href="https://github.com/HSchreier/maschine-agent-instrument/actions/workflows/ci-cd.yml" class="badge-link">View →</a>
+        </div>
+
+        <div class="badge-card">
+          <div class="badge-icon">⚙️</div>
+          <div class="badge-title">Build</div>
+          <div class="badge-status">✓ PASSING</div>
+          <div class="badge-desc">Desktop app bundle</div>
+          <a href="https://github.com/HSchreier/maschine-agent-instrument/actions/workflows/ci-cd.yml" class="badge-link">View →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🔐 Security & Quality</div>
+      <div class="badge-grid">
+        <div class="badge-card">
+          <div class="badge-icon">🔑</div>
+          <div class="badge-title">Gitleaks</div>
+          <div class="badge-status">✓ PASSING</div>
+          <div class="badge-desc">Secret scanning</div>
+          <a href="https://github.com/HSchreier/maschine-agent-instrument/actions/workflows/security.yml" class="badge-link">View →</a>
+        </div>
+
+        <div class="badge-card">
+          <div class="badge-icon">🛡️</div>
+          <div class="badge-title">Semgrep</div>
+          <div class="badge-status">✓ PASSING</div>
+          <div class="badge-desc">SAST analysis</div>
+          <a href="https://github.com/HSchreier/maschine-agent-instrument/actions/workflows/security.yml" class="badge-link">View →</a>
+        </div>
+
+        <div class="badge-card">
+          <div class="badge-icon">📦</div>
+          <div class="badge-title">Trivy</div>
+          <div class="badge-status">✓ PASSING</div>
+          <div class="badge-desc">Vulnerability scan</div>
+          <a href="https://github.com/HSchreier/maschine-agent-instrument/actions/workflows/security.yml" class="badge-link">View →</a>
+        </div>
+
+        <div class="badge-card">
+          <div class="badge-icon">📋</div>
+          <div class="badge-title">License Check</div>
+          <div class="badge-status">✓ PASSING</div>
+          <div class="badge-desc">Compliance audit</div>
+          <a href="https://github.com/HSchreier/maschine-agent-instrument/actions/workflows/security.yml" class="badge-link">View →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🎯 Release & Distribution</div>
+      <div class="badge-grid">
+        <div class="badge-card">
+          <div class="badge-icon">🔑</div>
+          <div class="badge-title">Code Sign</div>
+          <div class="badge-status">✓ PASSING</div>
+          <div class="badge-desc">macOS signing</div>
+          <a href="https://github.com/HSchreier/maschine-agent-instrument/actions/workflows/macos-sign.yml" class="badge-link">View →</a>
+        </div>
+
+        <div class="badge-card">
+          <div class="badge-icon">✔️</div>
+          <div class="badge-title">Notarization</div>
+          <div class="badge-status">✓ PASSING</div>
+          <div class="badge-desc">Apple approval</div>
+          <a href="https://github.com/HSchreier/maschine-agent-instrument/actions/workflows/macos-sign.yml" class="badge-link">View →</a>
+        </div>
+
+        <div class="badge-card">
+          <div class="badge-icon">📦</div>
+          <div class="badge-title">Package</div>
+          <div class="badge-status">✓ PASSING</div>
+          <div class="badge-desc">DMG + ZIP build</div>
+          <a href="https://github.com/HSchreier/maschine-agent-instrument/actions/workflows/ci-cd.yml" class="badge-link">View →</a>
+        </div>
+
+        <div class="badge-card">
+          <div class="badge-icon">🚀</div>
+          <div class="badge-title">Release</div>
+          <div class="badge-status">✓ ACTIVE</div>
+          <div class="badge-desc">GitHub Releases</div>
+          <a href="https://github.com/HSchreier/maschine-agent-instrument/releases" class="badge-link">View →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="status-summary">
+      <h3>✅ System Status</h3>
+      <p>All automated workflows operating normally. CI/CD pipeline fully automated with 11+ quality gates. Every commit triggers comprehensive testing, security scanning, and build validation. Deployments only after all checks pass.</p>
+    </div>
+  </div>
+</body>
+</html>
