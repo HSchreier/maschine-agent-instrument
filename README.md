@@ -9,7 +9,7 @@
 [![Security](https://img.shields.io/badge/Security-PASSING-brightgreen)](.github/workflows/security.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-[**Download v0.2.0**](https://github.com/HSchreier/maschine-agent-instrument/releases/tag/v0.2.0) • [**Quick Start**](QUICKSTART.md) • [**Docs**](#-documentation) • [**Issues**](https://github.com/HSchreier/maschine-agent-instrument/issues)
+[**Download v0.1.0 Beta**](https://github.com/HSchreier/maschine-agent-instrument/releases/tag/v0.1.0-beta) • [**Docs**](#-documentation) • [**Issues**](https://github.com/HSchreier/maschine-agent-instrument/issues)
 
 </div>
 
@@ -40,20 +40,13 @@ Manual Maschine workflows—kit selection, sequencing, iteration—consume **1�
 
 ## 🚀 Quick Start
 
-**→ [Read the full Quick Start Guide](QUICKSTART.md)**
-
 ### **1. Download & Install** (Easiest)
 
 ```bash
-# 1. Download from:
-# https://github.com/HSchreier/maschine-agent-instrument/releases/tag/v0.2.0
-#
-# Choose either:
-#   - Maschine.Agent.Instrument.zip (22.5 MB)
-#   - Maschine.Agent.Instrument_0.1.0_x64.dmg (21.7 MB)
+# 1. Download the DMG (~21 MB) from:
+# https://github.com/HSchreier/maschine-agent-instrument/releases/tag/v0.1.0-beta
 
-# 2a. If ZIP: Extract and double-click the app
-# 2b. If DMG: Open DMG and drag app to Applications folder
+# 2. Open DMG and drag app to Applications folder
 
 # 3. Launch from Applications folder
 # (First run: Right-click → Open on first launch)
