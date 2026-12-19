@@ -79,7 +79,7 @@ jobs:
         run: npm test
 
       - name: Upload coverage
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@c3ddbf1ccf85d2439c1a4c5ed9ba7a73ca23cce5
         with:
           directory: frontend/coverage
 
@@ -104,7 +104,7 @@ jobs:
           cache-dependency-path: 'frontend/package-lock.json'
 
       - name: Setup Rust
-        uses: actions-rs/toolchain@v4
+        uses: actions-rs/toolchain@16499b5e05bf2e26461f0a72c2bccf1ab04edb0a
         with:
           toolchain: stable
           override: true
@@ -118,7 +118,7 @@ jobs:
         run: npm run build
 
       - name: Build Tauri app
-        uses: tauri-apps/tauri-action@v4
+        uses: tauri-apps/tauri-action@6b6e45c3e7d58e39aa1326c74a54bac46f0d7c7f
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
@@ -190,105 +190,105 @@ jobs:
           curl -f https://staging.mai.example.com/health || exit 1
 
       - name: Notify Slack
-#         uses: slackapi/slack-github-action@v1.24
-#         with:
-#           webhook-url: ${{ secrets.SLACK_WEBHOOK }}
-#           payload: |
-#             {
-#               "text": "✅ MAI staging deployment successful",
-#               "blocks": [
-#                 {
-#                   "type": "section",
-#                   "text": {
-#                     "type": "mrkdwn",
-#                     "text": "✅ Staging deployment successful\n*Branch:* dev\n*Commit:* ${{ github.sha }}"
-#                   }
-#                 }
-#               ]
-#             }
-# 
-#   # Stage 7: Deploy to Production (on tags)
-#   deploy-production:
-#     name: Deploy to Production
-#     needs: build
-#     if: startsWith(github.ref, 'refs/tags/v')
-#     runs-on: ubuntu-latest
-#     environment: production
-#     steps:
-#       - uses: actions/checkout@v4
-# 
-#       - name: Deploy to production
-#         env:
-#           PROD_HOST: ${{ secrets.PROD_HOST }}
-#           PROD_USER: ${{ secrets.PROD_USER }}
-#           PROD_SSH_KEY: ${{ secrets.PROD_SSH_KEY }}
-#         run: |
-#           mkdir -p ~/.ssh
-#           echo "$PROD_SSH_KEY" > ~/.ssh/id_rsa
-#           chmod 600 ~/.ssh/id_rsa
-#           ssh-keyscan -H $PROD_HOST >> ~/.ssh/known_hosts
-# 
-#           ssh -i ~/.ssh/id_rsa $PROD_USER@$PROD_HOST << 'DEPLOY'
-#             cd /opt/mai
-#             git fetch origin
-#             git checkout origin/main
-#             npm ci --omit=dev
-#             npm run build
-#             pm2 restart mai-backend mai-frontend
-#           DEPLOY
-# 
-#       - name: Health check
-#         run: |
-#           curl -f https://mai.example.com/health || exit 1
-# 
-#       - name: Notify Slack
-#         uses: slackapi/slack-github-action@v1.24
-#         with:
-#           webhook-url: ${{ secrets.SLACK_WEBHOOK }}
-#           payload: |
-#             {
-#               "text": "✅ MAI production deployment successful",
-#               "blocks": [
-#                 {
-#                   "type": "section",
-#                   "text": {
-#                     "type": "mrkdwn",
-#                     "text": "✅ Production deployment successful\n*Version:* ${{ github.ref }}\n*Commit:* ${{ github.sha }}"
-#                   }
-#                 }
-#               ]
-#             }
-# 
-#   # Final: Notify completion
-#   notify:
-#     name: Notify Completion
-#     needs: [lint, type-check, test, build]
-#     if: always()
-#     runs-on: ubuntu-latest
-#     steps:
-#       - name: Determine status
-#         id: status
-#         run: |
-#           if [[ "${{ needs.lint.result }}" == "success" && "${{ needs.type-check.result }}" == "success" && "${{ needs.test.result }}" == "success" && "${{ needs.build.result }}" == "success" ]]; then
-#             echo "status=✅ All checks passed" >> $GITHUB_OUTPUT
-#           else
-#             echo "status=❌ Some checks failed" >> $GITHUB_OUTPUT
-#           fi
-# 
-#       - name: Notify on completion
-#         uses: slackapi/slack-github-action@v1.24
-#         with:
-#           webhook-url: ${{ secrets.SLACK_WEBHOOK }}
-#           payload: |
-#             {
-#               "text": "${{ steps.status.outputs.status }}",
-#               "blocks": [
-#                 {
-#                   "type": "section",
-#                   "text": {
-#                     "type": "mrkdwn",
-#                     "text": "${{ steps.status.outputs.status }}\n*Branch:* ${{ github.ref }}\n*Author:* ${{ github.actor }}"
-#                   }
-#                 }
-#               ]
-#             }
+        uses: slackapi/slack-github-action@v1.24
+        with:
+          webhook-url: ${{ secrets.SLACK_WEBHOOK }}
+          payload: |
+            {
+              "text": "✅ MAI staging deployment successful",
+              "blocks": [
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "✅ Staging deployment successful\n*Branch:* dev\n*Commit:* ${{ github.sha }}"
+                  }
+                }
+              ]
+            }
+
+  # Stage 7: Deploy to Production (on tags)
+  deploy-production:
+    name: Deploy to Production
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy to production
+        env:
+          PROD_HOST: ${{ secrets.PROD_HOST }}
+          PROD_USER: ${{ secrets.PROD_USER }}
+          PROD_SSH_KEY: ${{ secrets.PROD_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$PROD_SSH_KEY" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H $PROD_HOST >> ~/.ssh/known_hosts
+
+          ssh -i ~/.ssh/id_rsa $PROD_USER@$PROD_HOST << 'DEPLOY'
+            cd /opt/mai
+            git fetch origin
+            git checkout origin/main
+            npm ci --omit=dev
+            npm run build
+            pm2 restart mai-backend mai-frontend
+          DEPLOY
+
+      - name: Health check
+        run: |
+          curl -f https://mai.example.com/health || exit 1
+
+      - name: Notify Slack
+        uses: slackapi/slack-github-action@v1.24
+        with:
+          webhook-url: ${{ secrets.SLACK_WEBHOOK }}
+          payload: |
+            {
+              "text": "✅ MAI production deployment successful",
+              "blocks": [
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "✅ Production deployment successful\n*Version:* ${{ github.ref }}\n*Commit:* ${{ github.sha }}"
+                  }
+                }
+              ]
+            }
+
+  # Final: Notify completion
+  notify:
+    name: Notify Completion
+    needs: [lint, type-check, test, build]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Determine status
+        id: status
+        run: |
+          if [[ "${{ needs.lint.result }}" == "success" && "${{ needs.type-check.result }}" == "success" && "${{ needs.test.result }}" == "success" && "${{ needs.build.result }}" == "success" ]]; then
+            echo "status=✅ All checks passed" >> $GITHUB_OUTPUT
+          else
+            echo "status=❌ Some checks failed" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Notify on completion
+        uses: slackapi/slack-github-action@v1.24
+        with:
+          webhook-url: ${{ secrets.SLACK_WEBHOOK }}
+          payload: |
+            {
+              "text": "${{ steps.status.outputs.status }}",
+              "blocks": [
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "${{ steps.status.outputs.status }}\n*Branch:* ${{ github.ref }}\n*Author:* ${{ github.actor }}"
+                  }
+                }
+              ]
+            }
