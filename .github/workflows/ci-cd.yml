@@ -17,10 +17,10 @@ jobs:
     name: Lint Code
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608
+      - uses: actions/checkout@v4
 
       - name: Setup Node
-        uses: actions/setup-node@60edb5dd545a775178cb333f96f72e5a60c0df58
+        uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
@@ -39,10 +39,10 @@ jobs:
     name: Type Check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608
+      - uses: actions/checkout@v4
 
       - name: Setup Node
-        uses: actions/setup-node@60edb5dd545a775178cb333f96f72e5a60c0df58
+        uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
@@ -61,10 +61,10 @@ jobs:
     name: Unit Tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608
+      - uses: actions/checkout@v4
 
       - name: Setup Node
-        uses: actions/setup-node@60edb5dd545a775178cb333f96f72e5a60c0df58
+        uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
@@ -94,10 +94,10 @@ jobs:
       fail-fast: false
 
     steps:
-      - uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608
+      - uses: actions/checkout@v4
 
       - name: Setup Node
-        uses: actions/setup-node@60edb5dd545a775178cb333f96f72e5a60c0df58
+        uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
@@ -134,10 +134,10 @@ jobs:
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
-      - uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608
+      - uses: actions/checkout@v4
 
       - name: Setup Node
-        uses: actions/setup-node@60edb5dd545a775178cb333f96f72e5a60c0df58
+        uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
 
@@ -163,7 +163,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: staging
     steps:
-      - uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608
+      - uses: actions/checkout@v4
 
       - name: Deploy to staging
         env:
@@ -190,7 +190,7 @@ jobs:
           curl -f https://staging.mai.example.com/health || exit 1
 
       - name: Notify Slack
-        uses: slackapi/slack-github-action@e28cf165d92c77da91ee4f1c1f9a93db6cb11e5f
+        uses: slackapi/slack-github-action@v1.4
         with:
           webhook-url: ${{ secrets.SLACK_WEBHOOK }}
           payload: |
@@ -215,7 +215,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608
+      - uses: actions/checkout@v4
 
       - name: Deploy to production
         env:
@@ -242,7 +242,7 @@ jobs:
           curl -f https://mai.example.com/health || exit 1
 
       - name: Notify Slack
-        uses: slackapi/slack-github-action@e28cf165d92c77da91ee4f1c1f9a93db6cb11e5f
+        uses: slackapi/slack-github-action@v1.4
         with:
           webhook-url: ${{ secrets.SLACK_WEBHOOK }}
           payload: |
@@ -276,7 +276,7 @@ jobs:
           fi
 
       - name: Notify on completion
-        uses: slackapi/slack-github-action@e28cf165d92c77da91ee4f1c1f9a93db6cb11e5f
+        uses: slackapi/slack-github-action@v1.4
         with:
           webhook-url: ${{ secrets.SLACK_WEBHOOK }}
           payload: |
