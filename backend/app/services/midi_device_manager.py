@@ -143,16 +143,13 @@ class MIDIManager:
         for i, port in enumerate(ports):
             # Use shared filter function for consistency
             if is_maschine_device(port):
-                port_lower = port.lower()
-                # Prefer MIDI Out ports, but include both for compatibility
-                if 'in' not in port_lower or 'out' in port_lower:
-                    maschine_devices.append({
-                        'id': i,
-                        'name': port,
-                        'vendor': 'Native Instruments',
-                        'connected': True,
-                        'type': 'maschine'
-                    })
+                maschine_devices.append({
+                    'id': i,
+                    'name': port,
+                    'vendor': 'Native Instruments',
+                    'connected': True,
+                    'type': 'maschine'
+                })
         return maschine_devices  # noqa: E501
 
     def validate_device(self, device_id: int) -> bool:
