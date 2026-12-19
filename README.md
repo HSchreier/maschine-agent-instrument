@@ -1,15 +1,17 @@
 # Maschine Agent Instrument
 
+![Banner](docs/BANNER.svg)
+
 <div align="center">
 
 **Professional drum pattern generation for Native Instruments Maschine — now as a native macOS app.**
 
 [![Tests](https://github.com/HSchreier/maschine-agent-instrument/actions/workflows/test.yml/badge.svg?branch=dev)](https://github.com/HSchreier/maschine-agent-instrument/actions)
-[![Backend Tests](https://img.shields.io/badge/Backend%20Tests-20%2F20%20passing-brightgreen)](TEST_REPORT.md)
+[![Backend Tests](https://img.shields.io/badge/Backend%20Tests-33%2F33%20passing-brightgreen)](docs/PERFORMANCE.md)
 [![Security](https://img.shields.io/badge/Security-PASSING-brightgreen)](.github/workflows/security.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-[**Download v0.2.0**](https://github.com/HSchreier/maschine-agent-instrument/releases/tag/v0.2.0) • [**Quick Start**](QUICKSTART.md) • [**Docs**](#-documentation) • [**Issues**](https://github.com/HSchreier/maschine-agent-instrument/issues)
+[**Download v0.1.0**](https://github.com/HSchreier/maschine-agent-instrument/releases/tag/v0.1.0-beta) • [**Quick Start**](QUICKSTART.md) • [**Docs**](#-documentation) • [**Issues**](https://github.com/HSchreier/maschine-agent-instrument/issues)
 
 </div>
 
@@ -32,7 +34,7 @@ Manual Maschine workflows—kit selection, sequencing, iteration—consume **1�
 | 🎚️ **5 Pattern Styles** | Techno, House, Tech House, Minimal, D&B — all configurable 20–300 BPM |
 | 📚 **114 Expansions** | Browse, search, and filter the complete official Maschine library |
 | 📖 **Interactive Guides** | 6-step walkthroughs tailored to your style and kit choice |
-| 💾 **Save/Load MIDI** | Export patterns as MIDI files, load them back, use in any DAW |
+| 💾 **Save/Load MIDI** | Export as .mid files for any DAW or import MIDI back into app |
 | 💻 **Native App** | Double-click to launch. No terminal. No Docker. No browser tabs. |
 | 🔐 **Privacy First** | No tracking. No data collection. GDPR compliant. All local. |
 | ⚡ **Fast** | Pattern generation in <400ms. Library queries in <150ms. |
@@ -47,7 +49,7 @@ Manual Maschine workflows—kit selection, sequencing, iteration—consume **1�
 
 ```bash
 # 1. Download from:
-# https://github.com/HSchreier/maschine-agent-instrument/releases/tag/v0.2.0
+# https://github.com/HSchreier/maschine-agent-instrument/releases/tag/v0.1.0-beta
 #
 # Choose either:
 #   - Maschine.Agent.Instrument.zip (22.5 MB)
@@ -78,19 +80,33 @@ npm run tauri build
 
 ---
 
+## 🔴 IMPORTANT: Maschine Hardware Compatibility
+
+**This app works standalone (pattern generation, preview, MIDI export) but requires Maschine software running to send patterns to MK3 hardware.**
+
+| Hardware | Status | Notes |
+|----------|--------|-------|
+| **Maschine MK3** | ⚠️ Limited | MK3 uses proprietary CABL protocol (USB-only, NI software lock-in). Generate patterns in app, export as MIDI, then use Maschine software to load. |
+| **Maschine+** | ✅ Full MIDI | Standalone controller, full MIDI support planned for Phase 2. |
+| **External DAWs** | ✅ Full | Export patterns as MIDI files and import into any DAW (Ableton, Logic, FL Studio, etc.). |
+
+**→ [Full Technical Details](docs/MIDI_INTEGRATION_SPEC.md)**
+
+---
+
 ## 📊 Status: Beta v0.1.0
 
 | Component | Status | Details |
 |-----------|--------|---------|
-| **Core Features** | ✅ 100% | 5 styles, 114 expansions, guides, UI |
-| **Testing** | ✅ 100% | 72+ tests all passing |
+| **Core Features** | ✅ 100% | 5 styles, 114 expansions, guides, preview player |
+| **Export/Import** | ✅ 100% | JSON, MIDI (.mid), and text formats working |
+| **Testing** | ✅ 100% | 33+ tests all passing (backend + export) |
 | **Native App** | ✅ 100% | Built, signed, ready to distribute |
-| **Documentation** | ✅ 100% | Installation, API, architecture guides |
-| **Hardware** | 🔄 Phase 2 | MIDI APIs ready; real Maschine testing pending |
+| **Documentation** | ✅ 100% | Complete user & developer guides |
+| **MIDI Hardware** | ✅ Save/Load | Export patterns as .mid files for external workflow |
+| **Direct Hardware Send** | 🔄 Phase 2 | MIDI protocols ready; Maschine+ SDK pending |
 | **Windows/Linux** | 🔄 Phase 2 | macOS only for MVP |
 | **ARM/M1** | 🔄 Phase 2 | Intel x86_64 only for MVP |
-
-**[Full status breakdown →](MVP_STATUS.md)**
 
 ---
 
@@ -99,10 +115,10 @@ npm run tauri build
 1. ✅ **Install** — Follow quick start above
 2. ✅ **Generate** — Try all 5 pattern styles
 3. ✅ **Browse** — Explore 114 Expansions
-4. ✅ **Guide** — Read 6-step project walkthroughs
+4. ✅ **Preview & Export** — Test pattern player and MIDI export
 5. ✅ **Feedback** — [Report bugs or ideas](https://github.com/HSchreier/maschine-agent-instrument/issues)
 
-**[What to test →](RELEASE_NOTES.md#-what-to-test)**
+**[Installation Guide →](INSTALL.md)** | **[Quick Start →](QUICKSTART.md)**
 
 ---
 
@@ -158,9 +174,9 @@ npm run tauri build
 
 | Resource | Purpose |
 |----------|---------|
-| **[Documentation Index](docs/DOCUMENTATION_INDEX.md)** | Complete navigation hub by topic & audience |
-| **[Release Notes](RELEASE_NOTES.md)** | Features, known issues, roadmap |
-| **[Installation Guide](INSTALL.md)** | 3 install methods, troubleshooting |
+| **[Installation Guide](INSTALL.md)** | Download, install, troubleshooting |
+| **[Architecture](docs/ARCHITECTURE.md)** | System design, file structure, tech stack |
+| **[MIDI Integration](docs/MIDI_INTEGRATION_SPEC.md)** | Hardware compatibility, workflows, technical details |
 
 ---
 
@@ -304,13 +320,14 @@ This is a hardware architecture limitation, not a limitation of our app:
 - ✅ Full test coverage
 
 ### **Phase 4: Realistic MIDI Integration** 🔄 (Current)
-- 🔄 USB hardware detection (5s polling)
-- 🔄 MIDI pattern playback (notes 36-51 mapping)
-- 🔄 Local pattern player preview (Web Audio synthesis)
-- 🔄 Pattern export (JSON/MIDI/text formats)
-- ⚠️ **User-manual expansion selection** (not automated)
+- ✅ Pattern export to MIDI (.mid files)
+- ✅ Pattern import from MIDI files
+- ✅ Local pattern player preview (Web Audio synthesis)
+- ✅ Pattern export (JSON/MIDI/text formats)
+- 🔄 Direct MK3 hardware control (blocked by CABL protocol)
+- ⚠️ **User-manual workflow** - Export MIDI, then use Maschine software
 
-**[Phase 4 Details →](docs/PHASE_4_REVISED_APPROACH.md)** | **[Implementation Plan →](REFACTORING_CHECKLIST.md)**
+**[Phase 4 Details →](docs/MIDI_INTEGRATION_SPEC.md)** | **[Architecture →](docs/ARCHITECTURE.md)**
 
 ### **Phase 2: Hardware & Platforms** (Future)
 - 🔄 Real Maschine hardware testing & validation
