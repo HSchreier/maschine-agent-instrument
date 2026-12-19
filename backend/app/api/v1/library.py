@@ -12,7 +12,7 @@ def list_presets(
     search: str | None = Query(None, description="Search term for name or description"),
     genre: str | None = Query(None, description="Filter by genre"),
     mood: str | None = Query(None, description="Filter by mood"),
-    limit: int = Query(20, ge=1, le=100, description="Number of results to return"),
+    limit: int = Query(20, ge=1, le=200, description="Number of results to return"),
     offset: int = Query(0, ge=0, description="Offset for pagination"),
     db: Session = Depends(get_db),
 ) -> LibraryPresetsResponse:
