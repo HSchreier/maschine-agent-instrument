@@ -168,7 +168,7 @@ export default function App() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            paddingRight: 16,
+            paddingRight: 60,
           }}
         >
           <div style={{ flex: 1 }}>

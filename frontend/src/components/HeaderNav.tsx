@@ -11,7 +11,6 @@ export function HeaderNav({ currentPage, onPageChange }: HeaderNavProps) {
   const pages: Array<{ id: PageType; label: string; icon: string }> = [
     { id: "generator", label: "Generator", icon: "🎛️" },
     { id: "expansions", label: "Expansions", icon: "📚" },
-    { id: "guide", label: "Guide", icon: "📖" },
     { id: "settings", label: "Settings", icon: "⚙️" },
   ];
 
