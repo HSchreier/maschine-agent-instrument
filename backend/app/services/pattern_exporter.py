@@ -84,9 +84,13 @@ class PatternExporter:
     @staticmethod
     def to_midi(pattern: Dict[str, Any]) -> bytes:
         """
-        Export pattern as MIDI file.
+        Export pattern as MIDI file compatible with Maschine.
 
-        Uses simple MIDI format: Type 0 (single track), no tempo track.
+        - Uses MIDI channel 10 (0x9) for drum sounds (GM standard)
+        - Absolute cumulative timing for proper sequencing
+        - 16 steps per bar with 96 ticks per beat (quarter note)
+        - Each step = 24 ticks (1/16 note)
+        - Notes held for 50% of step duration
 
         Args:
             pattern: Pattern dict with grid, tempo, style
@@ -95,16 +99,13 @@ class PatternExporter:
             MIDI file bytes
         """
         try:
-            # Try to import mido (MIDI library)
-            try:
-                from mido import MidiFile, MidiTrack, Message, MetaMessage
-                from io import BytesIO
-            except ImportError:
-                logger.warning("mido not installed, returning basic MIDI data")
-                # Fallback: return JSON as placeholder
-                return PatternExporter.to_json(pattern).encode('utf-8')
+            from mido import MidiFile, MidiTrack, Message, MetaMessage
+            from io import BytesIO
+        except ImportError:
+            logger.error("mido not installed, cannot export MIDI")
+            raise
 
-            # Create MIDI file
+        try:
             mid = MidiFile()
             mid.type = 0  # Single track
             mid.ticks_per_beat = 96
@@ -112,41 +113,70 @@ class PatternExporter:
             track = MidiTrack()
             mid.tracks.append(track)
 
-            # Add tempo (microseconds per beat)
+            # Set tempo
             tempo = pattern.get("tempo", 120)
             microseconds_per_beat = int(60_000_000 / tempo)
             track.append(MetaMessage('set_tempo', tempo=microseconds_per_beat))
 
-            # Pattern timing
             grid = pattern.get("grid", [])
-            if grid:
-                # Calculate step duration in MIDI ticks
-                # Assumption: 16 steps per 4 beats
-                step_duration = int(96 * 4 / 16)  # ticks per step
+            if not grid or len(grid) == 0:
+                # Empty pattern - add end of track
+                track.append(MetaMessage('end_of_track', time=0))
+                buffer = BytesIO()
+                mid.save(file=buffer)
+                return buffer.getvalue()
 
-                # Add notes from pattern grid
-                for step in range(16):
-                    for instrument_idx, row in enumerate(grid):
-                        if step < len(row):
-                            velocity = row[step]
-                            if velocity > 0:
-                                # Note on
-                                note_num = PatternExporter.MIDI_NOTE_MAP[instrument_idx % 8]
-                                track.append(Message(
-                                    'note_on',
-                                    note=note_num,
-                                    velocity=int(velocity),
-                                    time=0
-                                ))
+            # Calculate timing: 16 steps per 4 beats
+            # 96 ticks/beat * 4 beats / 16 steps = 24 ticks per step
+            ticks_per_step = int(96 * 4 / 16)  # 24 ticks
+            note_hold_ticks = int(ticks_per_step * 0.5)  # 50% of step = 12 ticks
 
-                                # Note off (after 75% of step)
-                                hold_time = int(step_duration * 0.75)
-                                track.append(Message(
-                                    'note_off',
-                                    note=note_num,
-                                    velocity=0,
-                                    time=hold_time
-                                ))
+            # Build note events with absolute timing
+            events = []  # List of (absolute_time, message)
+
+            for step in range(16):
+                step_start_time = step * ticks_per_step
+
+                for instrument_idx, row in enumerate(grid):
+                    if step >= len(row):
+                        continue
+
+                    velocity = row[step]
+                    if velocity <= 0:
+                        continue
+
+                    # Map to MIDI note (8 instruments)
+                    note_num = PatternExporter.MIDI_NOTE_MAP[instrument_idx % 8]
+                    velocity_int = int(max(1, min(127, velocity)))
+
+                    # Note on at step start (channel 9 = drum channel)
+                    events.append((
+                        step_start_time,
+                        Message('note_on', note=note_num, velocity=velocity_int, channel=9)
+                    ))
+
+                    # Note off after hold time
+                    note_off_time = step_start_time + note_hold_ticks
+                    events.append((
+                        note_off_time,
+                        Message('note_off', note=note_num, velocity=0, channel=9)
+                    ))
+
+            # Sort events by absolute time
+            events.sort(key=lambda x: x[0])
+
+            # Convert to relative timing and add to track
+            current_time = 0
+            for abs_time, message in events:
+                relative_time = abs_time - current_time
+                message.time = relative_time
+                track.append(message)
+                current_time = abs_time
+
+            # Add end of track marker at pattern end
+            pattern_end_time = 16 * ticks_per_step
+            end_of_track_time = pattern_end_time - current_time
+            track.append(MetaMessage('end_of_track', time=end_of_track_time))
 
             # Save to bytes
             buffer = BytesIO()
