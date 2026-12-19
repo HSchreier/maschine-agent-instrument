@@ -62,12 +62,7 @@
   transition: all 0.2s;
 }
 
-.statusBadge[data-state="idle"],
-.statusBadge[data-state="error"] {
-  background-color: rgba(236, 48, 19, 0.1);
-  color: #EC3013;
-}
-
+.statusBadge[data-state="error"],
 .statusBadge[data-state="thinking"] {
   background-color: rgba(236, 48, 19, 0.1);
   color: #EC3013;
@@ -84,9 +79,8 @@
   border-radius: 50%;
 }
 
-.statusBadge[data-state="idle"] .statusDot,
-.statusBadge[data-state="thinking"] .statusDot,
-.statusBadge[data-state="error"] .statusDot {
+.statusBadge[data-state="error"] .statusDot,
+.statusBadge[data-state="thinking"] .statusDot {
   background-color: #EC3013;
   animation: pulse 2s infinite;
 }

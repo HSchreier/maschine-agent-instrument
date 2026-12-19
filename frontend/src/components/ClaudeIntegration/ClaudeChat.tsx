@@ -1,9 +1,9 @@
 import type { RefObject } from 'react';
 import styles from './ClaudeChat.module.css';
-import type { Message } from './ClaudeControlPanel';
+import type { ChatMessage } from '../../hooks/useClaudeChat';
 
 interface ClaudeChatProps {
-  messages: Message[];
+  messages: ChatMessage[];
   isLoading: boolean;
   conversationRef: RefObject<HTMLDivElement | null>;
 }

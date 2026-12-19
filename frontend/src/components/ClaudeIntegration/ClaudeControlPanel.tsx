@@ -1,16 +1,10 @@
-import { useState, useRef, useEffect } from 'react';
+import { useRef, useEffect } from 'react';
 import styles from './ClaudeControlPanel.module.css';
 import { ClaudeChat } from './ClaudeChat';
 import { ClaudeInput } from './ClaudeInput';
+import { useClaudeChat } from '../../hooks/useClaudeChat';
 
-export interface Message {
-  id: string;
-  role: 'user' | 'claude';
-  content: string;
-  timestamp: number;
-}
-
-export type ConnectionState = 'idle' | 'thinking' | 'connected' | 'error';
+export type ConnectionState = 'thinking' | 'connected' | 'error';
 
 interface ClaudeControlPanelProps {
   isOpen: boolean;
@@ -18,16 +12,7 @@ interface ClaudeControlPanelProps {
 }
 
 export function ClaudeControlPanel({ isOpen, onClose }: ClaudeControlPanelProps) {
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: '1',
-      role: 'claude',
-      content: '👋 Hi! I\'m Claude. Tell me what pattern you want to create, and I\'ll help you generate it in Maschine.',
-      timestamp: Date.now(),
-    },
-  ]);
-  const [connectionState, setConnectionState] = useState<ConnectionState>('idle');
-  const [isLoading, setIsLoading] = useState(false);
+  const { messages, isLoading, error, sendMessage } = useClaudeChat();
   const panelRef = useRef<HTMLDivElement | null>(null);
   const conversationRef = useRef<HTMLDivElement | null>(null);
 
@@ -50,30 +35,10 @@ export function ClaudeControlPanel({ isOpen, onClose }: ClaudeControlPanelProps)
     }
   }, [isOpen, onClose]);
 
-  const handleSendMessage = async (prompt: string) => {
-    // Add user message
-    const userMessage: Message = {
-      id: Date.now().toString(),
-      role: 'user',
-      content: prompt,
-      timestamp: Date.now(),
-    };
-    setMessages(prev => [...prev, userMessage]);
-    setConnectionState('thinking');
-    setIsLoading(true);
+  const connectionState: ConnectionState = error ? 'error' : isLoading ? 'thinking' : 'connected';
 
-    // Simulate Claude response (Phase 5D will wire actual backend)
-    setTimeout(() => {
-      const claudeMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        role: 'claude',
-        content: 'Perfect! I\'ve generated a pattern that matches your request. It\'s ready to send to your Maschine whenever you are.',
-        timestamp: Date.now(),
-      };
-      setMessages(prev => [...prev, claudeMessage]);
-      setConnectionState('connected');
-      setIsLoading(false);
-    }, 1500);
+  const handleSendMessage = async (prompt: string) => {
+    await sendMessage(prompt);
   };
 
   return (
@@ -96,7 +61,6 @@ export function ClaudeControlPanel({ isOpen, onClose }: ClaudeControlPanelProps)
           <div className={styles.statusBadge} data-state={connectionState}>
             <div className={styles.statusDot} />
             <span>
-              {connectionState === 'idle' && 'Disconnected'}
               {connectionState === 'thinking' && 'Thinking…'}
               {connectionState === 'connected' && 'Connected'}
               {connectionState === 'error' && 'Error'}
