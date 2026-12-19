@@ -1,6 +1,5 @@
 name: Build and Release macOS App
 
-# DISABLED - Not needed for desktop app
 # on:
   push:
     tags:

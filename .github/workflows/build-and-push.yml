@@ -1,6 +1,5 @@
 name: Build & Push Docker Images
 
-# DISABLED - Not needed for desktop app
 # on:
   push:
     branches: [ main, dev ]

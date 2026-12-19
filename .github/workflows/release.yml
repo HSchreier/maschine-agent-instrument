@@ -1,6 +1,5 @@
 name: Release
 
-# DISABLED - Not needed for desktop app
 # on:
   push:
     tags:

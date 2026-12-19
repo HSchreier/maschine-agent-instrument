@@ -1,7 +1,6 @@
 name: Test & Lint
 
-# DISABLED - Not needed for desktop app
-# on:
+on:
   push:
     branches: [ main, dev ]
   pull_request:
