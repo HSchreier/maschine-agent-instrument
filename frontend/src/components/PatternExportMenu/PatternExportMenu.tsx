@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { usePatternExport } from '../../hooks/usePatternExport';
 import type { Pattern } from '../../types';
 import styles from './PatternExportMenu.module.css';
 
 interface PatternExportMenuProps {
-  pattern: Pattern | null;
+  pattern: (Pattern & { name?: string }) | null;
   onExport?: (format: string) => void;
 }
 

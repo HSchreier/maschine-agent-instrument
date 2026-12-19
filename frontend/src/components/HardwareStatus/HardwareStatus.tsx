@@ -1,4 +1,3 @@
-import React from 'react';
 import { useHardwareStatus } from '../../hooks/useHardwareStatus';
 import styles from './HardwareStatus.module.css';
 
