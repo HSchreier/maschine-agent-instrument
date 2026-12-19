@@ -1,0 +1,118 @@
+<svg viewBox="0 0 1200 350" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradientCICD" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0e27;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1a1f3a;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accentGradientCICD" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#C41E3A;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00D9FF;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="350" fill="url(#bgGradientCICD)"/>
+  <rect width="1200" height="6" fill="url(#accentGradientCICD)"/>
+
+  <!-- Title -->
+  <text x="30" y="50" font-family="system-ui, sans-serif" font-size="32" font-weight="700" fill="#FFFFFF">
+    🚀 CI/CD Pipeline
+  </text>
+
+  <!-- GitHub Actions Badge -->
+  <g transform="translate(950, 15)">
+    <rect width="220" height="40" rx="6" fill="#FFD700" opacity="0.1" stroke="#FFD700" stroke-width="1.5"/>
+    <text x="110" y="28" font-family="monospace" font-size="12" font-weight="600" fill="#FFD700" text-anchor="middle">
+      GitHub Actions
+    </text>
+  </g>
+
+  <!-- Pipeline stages -->
+  <text x="30" y="100" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#FFD700" letter-spacing="1">
+    AUTOMATED WORKFLOWS
+  </text>
+
+  <!-- Workflow boxes -->
+  <g>
+    <!-- Lint -->
+    <rect x="30" y="120" width="140" height="80" rx="4" fill="#1a2749" stroke="#00D9FF" stroke-width="1" opacity="0.6"/>
+    <text x="100" y="145" font-family="system-ui" font-size="13" font-weight="600" fill="#00D9FF" text-anchor="middle">🔍 Lint</text>
+    <text x="100" y="165" font-family="monospace" font-size="10" fill="#B0B8D1" text-anchor="middle">Oxlint</text>
+    <text x="100" y="180" font-family="monospace" font-size="10" fill="#B0B8D1" text-anchor="middle">Prettier</text>
+    <text x="100" y="195" font-family="monospace" font-size="10" fill="#B0B8D1" text-anchor="middle">TypeScript</text>
+  </g>
+
+  <g>
+    <!-- Type Check -->
+    <rect x="190" y="120" width="140" height="80" rx="4" fill="#1a2749" stroke="#FFD700" stroke-width="1" opacity="0.6"/>
+    <text x="260" y="145" font-family="system-ui" font-size="13" font-weight="600" fill="#FFD700" text-anchor="middle">📋 Type Check</text>
+    <text x="260" y="165" font-family="monospace" font-size="10" fill="#B0B8D1" text-anchor="middle">TypeScript</text>
+    <text x="260" y="180" font-family="monospace" font-size="10" fill="#B0B8D1" text-anchor="middle">strict mode</text>
+    <text x="260" y="195" font-family="monospace" font-size="10" fill="#B0B8D1" text-anchor="middle">build check</text>
+  </g>
+
+  <g>
+    <!-- Test -->
+    <rect x="350" y="120" width="140" height="80" rx="4" fill="#1a2749" stroke="#C41E3A" stroke-width="1" opacity="0.6"/>
+    <text x="420" y="145" font-family="system-ui" font-size="13" font-weight="600" fill="#C41E3A" text-anchor="middle">✅ Test</text>
+    <text x="420" y="165" font-family="monospace" font-size="10" fill="#B0B8D1" text-anchor="middle">Vitest</text>
+    <text x="420" y="180" font-family="monospace" font-size="10" fill="#B0B8D1" text-anchor="middle">pytest</text>
+    <text x="420" y="195" font-family="monospace" font-size="10" fill="#B0B8D1" text-anchor="middle">33+ tests</text>
+  </g>
+
+  <g>
+    <!-- Security -->
+    <rect x="510" y="120" width="140" height="80" rx="4" fill="#1a2749" stroke="#00D9FF" stroke-width="1" opacity="0.6"/>
+    <text x="580" y="145" font-family="system-ui" font-size="13" font-weight="600" fill="#00D9FF" text-anchor="middle">🔐 Security</text>
+    <text x="580" y="165" font-family="monospace" font-size="10" fill="#B0B8D1" text-anchor="middle">Semgrep</text>
+    <text x="580" y="180" font-family="monospace" font-size="10" fill="#B0B8D1" text-anchor="middle">Trivy</text>
+    <text x="580" y="195" font-family="monospace" font-size="10" fill="#B0B8D1" text-anchor="middle">Gitleaks</text>
+  </g>
+
+  <g>
+    <!-- Build -->
+    <rect x="670" y="120" width="140" height="80" rx="4" fill="#1a2749" stroke="#FFD700" stroke-width="1" opacity="0.6"/>
+    <text x="740" y="145" font-family="system-ui" font-size="13" font-weight="600" fill="#FFD700" text-anchor="middle">⚙️ Build</text>
+    <text x="740" y="165" font-family="monospace" font-size="10" fill="#B0B8D1" text-anchor="middle">npm build</text>
+    <text x="740" y="180" font-family="monospace" font-size="10" fill="#B0B8D1" text-anchor="middle">cargo build</text>
+    <text x="740" y="195" font-family="monospace" font-size="10" fill="#B0B8D1" text-anchor="middle">Tauri bundle</text>
+  </g>
+
+  <g>
+    <!-- Sign -->
+    <rect x="830" y="120" width="140" height="80" rx="4" fill="#1a2749" stroke="#C41E3A" stroke-width="1" opacity="0.6"/>
+    <text x="900" y="145" font-family="system-ui" font-size="13" font-weight="600" fill="#C41E3A" text-anchor="middle">🔑 Sign</text>
+    <text x="900" y="165" font-family="monospace" font-size="10" fill="#B0B8D1" text-anchor="middle">Code signing</text>
+    <text x="900" y="180" font-family="monospace" font-size="10" fill="#B0B8D1" text-anchor="middle">Notarize</text>
+    <text x="900" y="195" font-family="monospace" font-size="10" fill="#B0B8D1" text-anchor="middle">DMG package</text>
+  </g>
+
+  <g>
+    <!-- Release -->
+    <rect x="990" y="120" width="140" height="80" rx="4" fill="#1a2749" stroke="#00D9FF" stroke-width="1" opacity="0.6"/>
+    <text x="1060" y="145" font-family="system-ui" font-size="13" font-weight="600" fill="#00D9FF" text-anchor="middle">📦 Release</text>
+    <text x="1060" y="165" font-family="monospace" font-size="10" fill="#B0B8D1" text-anchor="middle">GitHub Release</text>
+    <text x="1060" y="180" font-family="monospace" font-size="10" fill="#B0B8D1" text-anchor="middle">ZIP + DMG</text>
+    <text x="1060" y="195" font-family="monospace" font-size="10" fill="#B0B8D1" text-anchor="middle">v0.1.0+</text>
+  </g>
+
+  <!-- Triggers -->
+  <text x="30" y="240" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#FFD700" letter-spacing="1">
+    TRIGGERS
+  </text>
+  <text x="30" y="265" font-family="monospace" font-size="12" fill="#B0B8D1">
+    ✓ Push to dev  ✓ Push to main  ✓ Pull Requests → main  ✓ Manual workflow dispatch
+  </text>
+
+  <!-- Status -->
+  <text x="30" y="310" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#FFD700" letter-spacing="1">
+    COVERAGE
+  </text>
+  <text x="30" y="335" font-family="monospace" font-size="12" fill="#B0B8D1">
+    ✓ Frontend: Vitest  ✓ Backend: 100% (33 tests)  ✓ E2E: Playwright  ✓ Security: 5 scanners
+  </text>
+
+  <!-- Bottom accent -->
+  <rect y="344" width="1200" height="6" fill="url(#accentGradientCICD)"/>
+</svg>

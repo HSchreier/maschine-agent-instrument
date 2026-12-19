@@ -288,6 +288,15 @@ This is a hardware architecture limitation, not a limitation of our app:
 
 ---
 
+## 📸 App in Action
+
+**→ [🎚️ View Interactive App Showcase](docs/APP_SHOWCASE_BANNER.html)**
+
+### Quick Preview
+![Desktop Screenshot](docs/screenshots/desktop.png)
+
+---
+
 ## 🛠️ System Requirements
 
 | Requirement | Minimum | Recommended |
@@ -298,6 +307,18 @@ This is a hardware architecture limitation, not a limitation of our app:
 | **Processor** | Intel x86_64 | Intel Core i7+ |
 
 > **Note:** ARM/M1 support planned for Phase 2.
+
+---
+
+## 🏗️ Tech Stack & Infrastructure
+
+![Tech Stack](docs/TECH_STACK_BANNER.svg)
+
+**→ [🚀 View Interactive CI/CD Status Dashboard](docs/CICD_BADGES.html)**
+
+![CI/CD Pipeline](docs/CICD_PIPELINE_BANNER.svg)
+
+![DevOps](docs/DEVOPS_BANNER.svg)
 
 ---
 
