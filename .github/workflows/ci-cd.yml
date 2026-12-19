@@ -150,7 +150,7 @@ jobs:
         run: npm audit --audit-level=moderate
 
       - name: Run Snyk scan
-        uses: snyk/actions/node@b2c84f37ff564e7d59fe14f4c0ce883c6a3f0e97
+        uses: snyk/actions/node@v1
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         continue-on-error: true
@@ -190,7 +190,7 @@ jobs:
           curl -f https://staging.mai.example.com/health || exit 1
 
       - name: Notify Slack
-        uses: slackapi/slack-github-action@v1.4
+        uses: slackapi/slack-github-action@v1.24
         with:
           webhook-url: ${{ secrets.SLACK_WEBHOOK }}
           payload: |
@@ -242,7 +242,7 @@ jobs:
           curl -f https://mai.example.com/health || exit 1
 
       - name: Notify Slack
-        uses: slackapi/slack-github-action@v1.4
+        uses: slackapi/slack-github-action@v1.24
         with:
           webhook-url: ${{ secrets.SLACK_WEBHOOK }}
           payload: |
@@ -276,7 +276,7 @@ jobs:
           fi
 
       - name: Notify on completion
-        uses: slackapi/slack-github-action@v1.4
+        uses: slackapi/slack-github-action@v1.24
         with:
           webhook-url: ${{ secrets.SLACK_WEBHOOK }}
           payload: |
