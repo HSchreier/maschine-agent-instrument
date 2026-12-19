@@ -1,7 +1,5 @@
 """Parse Claude responses into actual MIDI patterns."""
 
-import re
-from typing import Optional
 from dataclasses import dataclass
 
 

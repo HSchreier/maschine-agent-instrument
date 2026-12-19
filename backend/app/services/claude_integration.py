@@ -1,7 +1,6 @@
 """Claude AI integration service for pattern generation via chat."""
 
 import os
-import json
 import logging
 from typing import Optional
 from dataclasses import dataclass, asdict
