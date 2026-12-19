@@ -49,9 +49,10 @@ export function PatternExportMenu({
       }
 
       const result = await saveMIDIToFile(pattern);
+      const filename = filePath.split("/").pop() || "pattern.mid";
 
       if (result.success) {
-        setMessage({ type: "success", text: `✅ Pattern saved to ${filePath}` });
+        setMessage({ type: "success", text: `✅ Saved: ${filename}` });
         onExport?.("midi");
       } else {
         setMessage({ type: "error", text: `❌ Save failed: ${result.error}` });
@@ -63,7 +64,7 @@ export function PatternExportMenu({
       });
     } finally {
       setExporting(null);
-      setTimeout(() => setMessage(null), 3000);
+      setTimeout(() => setMessage(null), 4000);
     }
   };
 
@@ -85,14 +86,15 @@ export function PatternExportMenu({
       }
 
       const fileContent = await readFile(filePath);
-      const file = new File([fileContent], filePath.split("/").pop() || "pattern.mid", {
+      const filename = filePath.split("/").pop() || "pattern.mid";
+      const file = new File([fileContent], filename, {
         type: "audio/midi",
       });
 
       const result = await loadMIDIFromFile(file);
 
       if (result.success) {
-        setMessage({ type: "success", text: `✅ Pattern loaded from ${filePath}` });
+        setMessage({ type: "success", text: `✅ Loaded: ${filename}` });
         onExport?.("midi");
       } else {
         setMessage({ type: "error", text: `❌ Load failed: ${result.error}` });
@@ -104,7 +106,7 @@ export function PatternExportMenu({
       });
     } finally {
       setExporting(null);
-      setTimeout(() => setMessage(null), 3000);
+      setTimeout(() => setMessage(null), 4000);
     }
   };
 
