@@ -36,9 +36,14 @@ class MIDIManager:
     MASCHINE_BRANDS = ('Maschine', 'Native Instruments')
 
     def __init__(self):
-        self.midiout = rtmidi.MidiOut()
         self.cache: Dict = {}
         self._last_refresh = 0.0
+        self.midiout = None
+        try:
+            self.midiout = rtmidi.MidiOut()
+            logger.info("MIDI output initialized successfully")
+        except Exception as e:
+            logger.warning(f"Failed to initialize MIDI output: {e}. Device detection will work with fallback.")
 
     def get_available_devices(self, force_refresh: bool = False) -> Dict:
         """
@@ -54,6 +59,17 @@ class MIDIManager:
 
         # Check if cache is still valid
         if not force_refresh and self.cache and (now - self._last_refresh) < self.REFRESH_INTERVAL:
+            return self.cache
+
+        # Return empty list if MIDI output not initialized
+        if self.midiout is None:
+            logger.warning("MIDI output not initialized - returning empty device list")
+            self.cache = {
+                'devices': [],
+                'maschine_devices': [],
+                'timestamp': now
+            }
+            self._last_refresh = now
             return self.cache
 
         # Refresh device list
@@ -124,6 +140,9 @@ class MIDIManager:
             DeviceNotFound: If device not available
             MIDISendError: If send fails
         """
+        if self.midiout is None:
+            raise MIDISendError("MIDI output not initialized")
+
         # Validate device
         devices = self.get_available_devices()
         if device_id >= len(devices['devices']):
