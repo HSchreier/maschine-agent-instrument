@@ -72,6 +72,10 @@ class MIDIPatternSender:
             Dict with status, message count, timing info
         """
         try:
+            # Validate MIDI is initialized
+            if self.midi_manager.midiout is None:
+                raise RuntimeError("MIDI output not initialized")
+
             # Validate inputs
             if not self.midi_manager.validate_device(device_id):
                 raise ValueError(f"Invalid device ID: {device_id}")
