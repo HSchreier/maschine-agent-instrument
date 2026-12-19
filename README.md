@@ -110,14 +110,13 @@ npm run tauri build
 | **Send to Maschine** | 3 min | [How to Send to Hardware](USER_MANUAL.md#-how-to-send-to-maschine) |
 | **Export for my DAW** | 2 min | [How to Export](USER_MANUAL.md#-how-to-export-patterns) |
 | **Find the right expansion** | 10 min | [How to Browse](USER_MANUAL.md#-how-to-browse-expansions) |
-| **Learn how patterns work** | 15 min | [Learning Resources](USER_MANUAL.md#-learning-resources) |
+| **Master all features** | 30 min | [Comprehensive How-To](docs/COMPREHENSIVE_HOW_TO_GUIDE.md) |
 | **Control from Claude.app** | (Phase 5) | [MCP Remote Control](docs/MCP_REMOTE_CONTROL_CONCEPT.md) |
 
 ### **For Users: Complete Guides**
 
 | Guide | Purpose | Read Time |
 |-------|---------|-----------|
-| **[Getting Started](docs/GETTING_STARTED_MASCHINE.md)** | 5-step quick start workflow | 5 min |
 | **[Comprehensive How-To](docs/COMPREHENSIVE_HOW_TO_GUIDE.md)** | Detailed explanation of ALL features | 30 min |
 | **[User Manual](USER_MANUAL.md)** | Goal-oriented "I want to do X" guide | 20 min |
 | **[Library & Workflow](docs/LIBRARY_AND_WORKFLOW.md)** | Complete guide to 114 expansions | 15 min |

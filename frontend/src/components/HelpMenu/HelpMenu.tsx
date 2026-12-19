@@ -6,13 +6,6 @@ export function HelpMenu() {
 
   const helpLinks = [
     {
-      icon: '🚀',
-      label: 'Getting Started',
-      description: '5-minute intro to the app',
-      url: 'https://github.com/HSchreier/maschine-agent-instrument/blob/dev/docs/GETTING_STARTED_MASCHINE.md',
-      target: '_blank',
-    },
-    {
       icon: '📖',
       label: 'Comprehensive How-To',
       description: 'Detailed explanation of all features',

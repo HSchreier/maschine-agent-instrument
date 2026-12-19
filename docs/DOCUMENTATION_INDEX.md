@@ -8,13 +8,12 @@
 
 | Need | Link | Time | In-App |
 |------|------|------|--------|
-| **Just want to use it?** | [Getting Started with Maschine](GETTING_STARTED_MASCHINE.md) | 5 min | [?] Menu |
-| **Understand the expansions library?** | [Library & Workflow Guide](LIBRARY_AND_WORKFLOW.md) | 10 min | [?] Menu |
+| **Master all features?** | [Comprehensive How-To](COMPREHENSIVE_HOW_TO_GUIDE.md) | 30 min | [?] Menu |
+| **Goal-oriented tasks?** | [User Manual](../USER_MANUAL.md) | 20 min | [?] Menu |
+| **Understand the expansions library?** | [Library & Workflow Guide](LIBRARY_AND_WORKFLOW.md) | 15 min | [?] Menu |
 | **Something broken?** | [Troubleshooting Guide](TROUBLESHOOTING.md) | 10 min | [?] Menu |
 | **Install the app?** | [Installation Guide](../INSTALL.md) | 5 min | N/A |
 | **Known limitations?** | [README Known Limitations](../README.md#%EF%B8%8F-known-limitations) | 2 min | N/A |
-| **Master all features?** | [Comprehensive How-To](COMPREHENSIVE_HOW_TO_GUIDE.md) | 30 min | [?] Menu |
-| **Goal-oriented tasks?** | [User Manual](../USER_MANUAL.md) | 20 min | [?] Menu |
 
 ---
 
@@ -24,7 +23,6 @@
 
 | Guide | Purpose | Read Time |
 |-------|---------|-----------|
-| **[Getting Started with Maschine](GETTING_STARTED_MASCHINE.md)** | Step-by-step workflow to generate and play patterns | 10 min |
 | **[Comprehensive How-To](COMPREHENSIVE_HOW_TO_GUIDE.md)** | Detailed explanation of ALL features with real-world workflows | 30 min |
 | **[User Manual](../USER_MANUAL.md)** | Goal-oriented "I want to do X" guide | 20 min |
 | **[Library & Workflow](LIBRARY_AND_WORKFLOW.md)** | Complete guide to browsing expansions and connecting to pattern generation | 15 min |
@@ -75,7 +73,7 @@
 ### **I want to...**
 
 #### **Use the App**
-1. [Get Started with Maschine](GETTING_STARTED_MASCHINE.md) - Learn the workflow
+1. [Comprehensive How-To](COMPREHENSIVE_HOW_TO_GUIDE.md) - Learn all features
 2. [Library & Workflow](LIBRARY_AND_WORKFLOW.md) - Browse expansions and connect to pattern generation
 3. [Troubleshooting](TROUBLESHOOTING.md) - Fix any problems
 4. [Installation](../INSTALL.md) - Install if needed
@@ -112,7 +110,7 @@
 - [Known Limitations](../README.md#%EF%B8%8F-known-limitations) - What to expect
 
 ### **Comprehensive Guides** (20-30 min)
-- [Getting Started](GETTING_STARTED_MASCHINE.md) - Full workflow guide
+- [Comprehensive How-To](COMPREHENSIVE_HOW_TO_GUIDE.md) - All features guide
 - [Architecture](ARCHITECTURE.md) - System design
 - [Phase 4 Revised](PHASE_4_REVISED_APPROACH.md) - MIDI integration
 - [Build Guide](BUILD.md) - Development setup
@@ -135,14 +133,14 @@ maschine-agent-instrument/
 │
 ├── docs/
 │   ├── DOCUMENTATION_INDEX.md          ← You are here
-│   ├── GETTING_STARTED_MASCHINE.md     ← User guide
+│   ├── COMPREHENSIVE_HOW_TO_GUIDE.md   ← All features guide
 │   ├── TROUBLESHOOTING.md              ← Problem solutions
 │   ├── ARCHITECTURE.md                 ← System design
 │   ├── API.md                          ← REST endpoints
 │   ├── BUILD.md                        ← Development setup
 │   ├── PERFORMANCE.md                  ← Benchmarks
 │   ├── PHASE_4_REVISED_APPROACH.md     ← MIDI integration
-│   ├── HARDWARE_UX_DESIGN.md           ← Hardware UI design
+│   ├── LIBRARY_AND_WORKFLOW.md         ← Expansions guide
 │   └── ROADMAP.md                      ← Future plans
 │
 ├── PHASE_4_EXECUTIVE_SUMMARY.md        ← 2-page overview
@@ -160,7 +158,7 @@ maschine-agent-instrument/
 
 ```
 User Journey:
-README → INSTALL → GETTING_STARTED → Troubleshooting (if needed)
+README → INSTALL → COMPREHENSIVE_HOW_TO → Troubleshooting (if needed)
 
 Developer Journey:
 README → ARCHITECTURE → BUILD → API → (optional) RESEARCH_FINDINGS
@@ -182,7 +180,7 @@ EXECUTIVE_SUMMARY → REFACTORING_CHECKLIST → Implementation
 ### **For Users**
 1. **README.md** - What the app does
 2. **Known Limitations** section - What it can/can't do
-3. **Getting Started** - Step-by-step workflow
+3. **User Manual** - Goal-oriented guide
 
 ### **For Developers**
 1. **ARCHITECTURE.md** - System overview
@@ -214,7 +212,7 @@ EXECUTIVE_SUMMARY → REFACTORING_CHECKLIST → Implementation
 | **"How do I install?"** | [INSTALL.md](../INSTALL.md) |
 | **"What can it do?"** | [README Features](../README.md#-whats-included) |
 | **"What can't it do?"** | [Known Limitations](../README.md#%EF%B8%8F-known-limitations) |
-| **"How do I use it?"** | [Getting Started](GETTING_STARTED_MASCHINE.md) |
+| **"How do I use it?"** | [User Manual](../USER_MANUAL.md) |
 | **"Something's broken"** | [Troubleshooting](TROUBLESHOOTING.md) |
 | **"How does it work?"** | [Architecture](ARCHITECTURE.md) |
 | **"What are the APIs?"** | [API Specification](API.md) |
