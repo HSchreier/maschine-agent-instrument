@@ -98,17 +98,87 @@ npm run tauri build
 
 ---
 
-## 📚 Documentation
+## 📖 Complete Documentation Map
 
-| Guide | Purpose |
-|-------|---------|
-| **[Installation Guide](INSTALL.md)** | 3 install methods, troubleshooting, FAQ |
+### **Quick Links by Task**
+*"I want to..."*
+
+| Task | Time | Link |
+|------|------|------|
+| **Generate a drum pattern** | 5 min | [How to Generate](USER_MANUAL.md#-how-to-generate-a-pattern) |
+| **Hear my pattern** | 2 min | [How to Preview](USER_MANUAL.md#-how-to-preview-your-pattern) |
+| **Send to Maschine** | 3 min | [How to Send to Hardware](USER_MANUAL.md#-how-to-send-to-maschine) |
+| **Export for my DAW** | 2 min | [How to Export](USER_MANUAL.md#-how-to-export-patterns) |
+| **Find the right expansion** | 10 min | [How to Browse](USER_MANUAL.md#-how-to-browse-expansions) |
+| **Master all features** | 30 min | [Comprehensive How-To](docs/COMPREHENSIVE_HOW_TO_GUIDE.md) |
+| **Control from Claude.app** | (Phase 5) | [MCP Remote Control](docs/MCP_REMOTE_CONTROL_CONCEPT.md) |
+
+### **For Users: Complete Guides**
+
+| Guide | Purpose | Read Time |
+|-------|---------|-----------|
+| **[Comprehensive How-To](docs/COMPREHENSIVE_HOW_TO_GUIDE.md)** | Detailed explanation of ALL features | 30 min |
+| **[User Manual](USER_MANUAL.md)** | Goal-oriented "I want to do X" guide | 20 min |
+| **[Library & Workflow](docs/LIBRARY_AND_WORKFLOW.md)** | Complete guide to 114 expansions | 15 min |
+| **[Troubleshooting](docs/TROUBLESHOOTING.md)** | Solutions for common issues | 10 min |
+| **[User Capabilities](docs/USER_CAPABILITIES.md)** | Complete feature checklist | 10 min |
+
+### **For Developers: Architecture & Integration**
+
+| Guide | Purpose | Read Time |
+|-------|---------|-----------|
+| **[Architecture](docs/ARCHITECTURE.md)** | Tech stack, system design, file structure | 20 min |
+| **[API Specification](docs/API.md)** | All endpoints, contracts, examples | 15 min |
+| **[Build Guide](docs/BUILD.md)** | Prerequisites, build steps, output files | 10 min |
+| **[Performance](docs/PERFORMANCE.md)** | Benchmarks, optimization notes, SLOs | 10 min |
+| **[Test Report](TEST_REPORT.md)** | Complete test coverage & performance | 15 min |
+
+### **For Phase 5: MCP & Claude Integration (Upcoming)**
+
+| Guide | Purpose | Status |
+|-------|---------|--------|
+| **[MCP vs MPC Summary](docs/MCP_vs_MPC_SUMMARY.md)** | Clear distinction between both concepts | ✅ Done |
+| **[MCP Claude Integration](docs/MCP_CLAUDE_INTEGRATION_CONCEPT.md)** | Claude AI as app copilot | ✅ Done |
+| **[MCP Remote Control](docs/MCP_REMOTE_CONTROL_CONCEPT.md)** | Claude controls app from cloud | ✅ Done |
+| **[MCP UI/UX Mockups](docs/MCP_REMOTE_CONTROL_MOCKUPS.md)** | 12 mockups + design specs | ✅ Done |
+| **[MPC Server Clarification](docs/MPC_SERVER_CLARIFICATION.md)** | Backend architecture explained | ✅ Done |
+| **[Build Plan Phase 5](BUILD_PLAN_PHASE_5.md)** | 8-13 week implementation roadmap | ✅ Done |
+
+### **Navigation Hubs**
+
+| Resource | Purpose |
+|----------|---------|
+| **[Documentation Index](docs/DOCUMENTATION_INDEX.md)** | Complete navigation hub by topic & audience |
 | **[Release Notes](RELEASE_NOTES.md)** | Features, known issues, roadmap |
-| **[Test Report](TEST_REPORT.md)** | Complete test coverage & performance benchmarks |
-| **[Architecture](docs/ARCHITECTURE.md)** | Tech stack, system design, app structure |
-| **[Build Guide](docs/BUILD.md)** | Prerequisites, build steps, output files |
-| **[API Specification](docs/API.md)** | All endpoints, contracts, examples |
-| **[Performance](docs/PERFORMANCE.md)** | Benchmarks, optimization notes, SLOs |
+| **[Installation Guide](INSTALL.md)** | 3 install methods, troubleshooting |
+
+---
+
+## 📚 Documentation by Audience
+
+### **👤 I'm a User, Getting Started**
+1. [Getting Started](docs/GETTING_STARTED_MASCHINE.md) — 5-minute intro
+2. [User Manual](USER_MANUAL.md) — Task-based guide
+3. [Troubleshooting](docs/TROUBLESHOOTING.md) — Solutions
+4. [Help Menu in App](docs/HELP_SYSTEM_UX.md) — In-app help (coming Phase 5A)
+
+### **🎵 I'm a User, Want to Master Everything**
+1. [Comprehensive How-To](docs/COMPREHENSIVE_HOW_TO_GUIDE.md) — All 7 features explained
+2. [Library & Workflow](docs/LIBRARY_AND_WORKFLOW.md) — Understand 114 expansions
+3. [User Capabilities](docs/USER_CAPABILITIES.md) — Complete feature checklist
+
+### **💻 I'm a Developer, Building Integration**
+1. [Architecture](docs/ARCHITECTURE.md) — System design
+2. [API Specification](docs/API.md) — All endpoints
+3. [Build Guide](docs/BUILD.md) — Build from source
+4. [MCP Server Clarification](docs/MPC_SERVER_CLARIFICATION.md) — Backend explained
+
+### **🏗️ I'm Building Phase 5 (Claude Integration)**
+1. [Build Plan Phase 5](BUILD_PLAN_PHASE_5.md) — Complete roadmap
+2. [MCP vs MPC Summary](docs/MCP_vs_MPC_SUMMARY.md) — Concept clarity
+3. [MCP Claude Integration](docs/MCP_CLAUDE_INTEGRATION_CONCEPT.md) — Feature design
+4. [MCP Remote Control](docs/MCP_REMOTE_CONTROL_CONCEPT.md) — Implementation guide
+5. [MCP UI/UX Mockups](docs/MCP_REMOTE_CONTROL_MOCKUPS.md) — Design specs
 
 ---
 
@@ -138,6 +208,30 @@ All metrics exceed targets by 2–25×:
 
 ---
 
+## ⚠️ Known Limitations
+
+**Hardware Integration (Phase 4):**
+- 🔴 **Expansion selection is MANUAL** - You must select your expansion in Maschine GUI first. The app cannot load expansions programmatically (no MIDI API exists).
+- 🔴 **VST3 not supported** - VST3 program change is broken (VST3 spec issue, not specific to Maschine). Use VST2 or AU plugin instead.
+- 🟡 **~26-30ms MIDI latency** - Hardware limitation. Configure MIDI offset in Maschine if needed.
+- 🟡 **Multi-channel routing requires setup** - Manual Maschine configuration needed for multi-sound playback.
+
+**What This Means:**
+1. Generate pattern in app ✅
+2. Preview pattern in app player ✅
+3. **Manually select expansion in Maschine GUI** ⚠️
+4. Send pattern to hardware ✅
+
+**What You Can Do Instead:**
+- Export pattern to JSON or MIDI file
+- Copy pattern data to clipboard
+- Integrate with external expansion loaders
+- Use standalone app preview without hardware
+
+**[Full documentation →](docs/PHASE_4_REVISED_APPROACH.md)**
+
+---
+
 ## 🛠️ System Requirements
 
 | Requirement | Minimum | Recommended |
@@ -162,19 +256,28 @@ All metrics exceed targets by 2–25×:
 
 ## 🗺️ Roadmap
 
-### **Phase 1: MVP** ✅ (Current)
+### **Phase 1: MVP** ✅
 - ✅ Pattern generation (5 styles)
 - ✅ Expansions library (114 items)
 - ✅ Project guides (6 steps)
 - ✅ Native macOS app
 - ✅ Full test coverage
 
-### **Phase 2: Hardware & Platforms** (Q1 2027)
-- 🔄 Real Maschine hardware testing
+### **Phase 4: Realistic MIDI Integration** 🔄 (Current)
+- 🔄 USB hardware detection (5s polling)
+- 🔄 MIDI pattern playback (notes 36-51 mapping)
+- 🔄 Local pattern player preview (Web Audio synthesis)
+- 🔄 Pattern export (JSON/MIDI/text formats)
+- ⚠️ **User-manual expansion selection** (not automated)
+
+**[Phase 4 Details →](docs/PHASE_4_REVISED_APPROACH.md)** | **[Implementation Plan →](REFACTORING_CHECKLIST.md)**
+
+### **Phase 2: Hardware & Platforms** (Future)
+- 🔄 Real Maschine hardware testing & validation
 - 🔄 Windows & Linux builds
 - 🔄 ARM/M1 support
 
-### **Phase 3: Cloud & Community** (Q2 2027)
+### **Phase 3: Cloud & Community** (Future)
 - 📋 Cloud sync for patterns
 - 👥 User accounts
 - 🔗 Pattern sharing

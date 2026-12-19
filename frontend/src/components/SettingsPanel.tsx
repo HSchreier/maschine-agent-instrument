@@ -1,16 +1,16 @@
-import { useState, useEffect } from 'react';
-import { useTheme } from '../hooks/useTheme';
-import { usePatternHistory } from '../hooks/usePatternHistory';
-import { Toggle } from './common/Toggle';
-import { StatusIndicator } from './common/StatusIndicator';
-import type { Status } from './common/StatusIndicator';
-import { Button, Stack } from './common';
-import './SettingsPanel.css';
+import { useState, useEffect } from "react";
+import { useTheme } from "../hooks/useTheme";
+import { usePatternHistory } from "../hooks/usePatternHistory";
+import { Toggle } from "./common/Toggle";
+import { StatusIndicator } from "./common/StatusIndicator";
+import type { Status } from "./common/StatusIndicator";
+import { Button, Stack } from "./common";
+import "./SettingsPanel.css";
 
 export function SettingsPanel() {
   const { theme, setTheme, actualTheme } = useTheme();
   const patternHistory = usePatternHistory();
-  const [backendStatus, setBackendStatus] = useState<Status>('checking');
+  const [backendStatus, setBackendStatus] = useState<Status>("checking");
   const [showClearConfirm, setShowClearConfirm] = useState(false);
 
   useEffect(() => {
@@ -18,11 +18,13 @@ export function SettingsPanel() {
       try {
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 2000);
-        const response = await fetch('http://localhost:8765/api/v1/status', { signal: controller.signal });
+        const response = await fetch("http://localhost:8765/api/v1/status", {
+          signal: controller.signal,
+        });
         clearTimeout(timeout);
-        setBackendStatus(response.ok ? 'connected' : 'disconnected');
+        setBackendStatus(response.ok ? "connected" : "disconnected");
       } catch {
-        setBackendStatus('disconnected');
+        setBackendStatus("disconnected");
       }
     };
 
@@ -50,13 +52,15 @@ export function SettingsPanel() {
           <div className="settings-option">
             <Toggle
               label="Theme"
-              checked={actualTheme === 'dark'}
-              onChange={(e) => setTheme(e.target.checked ? 'dark' : 'light')}
+              checked={actualTheme === "dark"}
+              onChange={(e) => setTheme(e.target.checked ? "dark" : "light")}
               onLabel="Dark"
               offLabel="Light"
             />
             <p className="settings-description">
-              {theme === 'system' ? '(Following system preference)' : `(${theme} mode)`}
+              {theme === "system"
+                ? "(Following system preference)"
+                : `(${theme} mode)`}
             </p>
           </div>
         </section>
@@ -72,21 +76,34 @@ export function SettingsPanel() {
           <h3>📜 Pattern History</h3>
           <div className="settings-option">
             <p className="settings-description">
-              Stored patterns: <strong>{patternHistory.historyCount}</strong> (max 5)
+              Stored patterns: <strong>{patternHistory.historyCount}</strong>{" "}
+              (max 5)
             </p>
             {patternHistory.historyCount > 0 && (
               <>
                 {showClearConfirm ? (
                   <Stack direction="row" gap="md">
-                    <Button variant="primary" size="sm" onClick={handleClearHistory}>
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      onClick={handleClearHistory}
+                    >
                       Confirm Clear
                     </Button>
-                    <Button variant="secondary" size="sm" onClick={() => setShowClearConfirm(false)}>
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => setShowClearConfirm(false)}
+                    >
                       Cancel
                     </Button>
                   </Stack>
                 ) : (
-                  <Button variant="secondary" size="sm" onClick={() => setShowClearConfirm(true)}>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => setShowClearConfirm(true)}
+                  >
                     🗑️ Clear History
                   </Button>
                 )}
@@ -130,13 +147,21 @@ export function SettingsPanel() {
               v0.2.0
             </p>
             <p className="settings-description">
-              A native desktop app for creating drum patterns with AI assistance.
+              A native desktop app for creating drum patterns with AI
+              assistance.
             </p>
             <p className="settings-description">
-              Support: <a href="mailto:helmut@privatefunction.net">helmut@privatefunction.net</a>
+              Support:{" "}
+              <a href="mailto:helmut@privatefunction.net">
+                helmut@privatefunction.net
+              </a>
             </p>
             <p className="settings-description">
-              <a href="https://github.com/HSchreier/maschine-agent-instrument" target="_blank" rel="noopener noreferrer">
+              <a
+                href="https://github.com/HSchreier/maschine-agent-instrument"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 GitHub Repository →
               </a>
             </p>

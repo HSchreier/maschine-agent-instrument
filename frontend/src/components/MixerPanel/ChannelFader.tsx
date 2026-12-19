@@ -1,4 +1,4 @@
-import styles from './ChannelFader.module.css';
+import styles from "./ChannelFader.module.css";
 
 export interface ChannelFaderProps {
   level: number;

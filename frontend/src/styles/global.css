@@ -1,6 +1,6 @@
 /* Global Styles: Maschine Agent Instrument */
 
-@import './design-tokens.css';
+@import "./design-tokens.css";
 
 /* ========== Reset & Base ========== */
 
@@ -23,7 +23,9 @@ body {
   font-size: var(--font-size-base);
   line-height: var(--line-height-normal);
   letter-spacing: var(--letter-spacing-normal);
-  transition: background-color var(--transition-base), color var(--transition-base);
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base);
 }
 
 #root,
@@ -103,7 +105,9 @@ select {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: var(--spacing-sm) var(--spacing-md);
-  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
 input:hover,
@@ -151,7 +155,9 @@ button {
   cursor: pointer;
   border: none;
   border-radius: var(--radius-md);
-  transition: background-color var(--transition-fast), transform var(--transition-fast);
+  transition:
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
 }
 
 button:disabled {

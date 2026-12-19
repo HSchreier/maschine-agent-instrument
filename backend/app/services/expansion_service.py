@@ -66,7 +66,7 @@ class ExpansionService:
         total = len(all_expansions)
 
         # Apply pagination
-        expansions = all_expansions[offset : offset + limit]
+        expansions = all_expansions[offset:offset + limit]
 
         # Convert to response models
         results = [

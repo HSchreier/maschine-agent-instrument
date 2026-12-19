@@ -5,55 +5,72 @@
   /* ========== COLORS ========== */
 
   /* Primary & Accent */
-  --color-primary: #EC3013;           /* Maschine Red */
-  --color-primary-hover: #d42a0f;     /* Darker red on hover */
-  --color-primary-disabled: #a01f0a;  /* Disabled red */
+  --color-primary: #ec3013; /* Maschine Red */
+  --color-primary-hover: #d42a0f; /* Darker red on hover */
+  --color-primary-disabled: #a01f0a; /* Disabled red */
 
   /* Secondary Accent (for MCP features) */
-  --color-accent-secondary: #60a5fa;  /* Blue for Maschine+ MCP */
+  --color-accent-secondary: #60a5fa; /* Blue for Maschine+ MCP */
   --color-accent-secondary-hover: #3b82f6;
 
   /* Backgrounds */
-  --color-bg: #1A1A1A;                /* Dark background */
-  --color-bg-secondary: #2A2A2A;      /* Slightly lighter */
-  --color-bg-tertiary: #3A3A3A;       /* Even lighter (cards, panels) */
-  --color-bg-hover: #353535;          /* Hover state background */
+  --color-bg: #1a1a1a; /* Dark background */
+  --color-bg-secondary: #2a2a2a; /* Slightly lighter */
+  --color-bg-tertiary: #3a3a3a; /* Even lighter (cards, panels) */
+  --color-bg-hover: #353535; /* Hover state background */
 
   /* Surfaces (for cards, panels) */
-  --color-surface: #2A2A2A;           /* Surface background (cards) */
-  --color-surface-elevated: #3A3A3A;  /* Elevated surface (hover states) */
-  --color-surface-hover: #353535;     /* Surface on hover */
-  --color-surface-light: #4A4A4A;     /* Lighter surface variant */
+  --color-surface: #2a2a2a; /* Surface background (cards) */
+  --color-surface-elevated: #3a3a3a; /* Elevated surface (hover states) */
+  --color-surface-hover: #353535; /* Surface on hover */
+  --color-surface-light: #4a4a4a; /* Lighter surface variant */
 
   /* Text */
-  --color-text: #FFFFFF;              /* Primary text (white) */
-  --color-text-primary: #FFFFFF;      /* Primary text (alias for --color-text) */
-  --color-text-secondary: #CCCCCC;    /* Secondary text (light gray) */
-  --color-text-muted: #AAAAAA;        /* Muted text (medium gray) */
-  --color-text-disabled: #666666;     /* Disabled text (dark gray) */
-  --color-text-inverse: #1A1A1A;      /* Inverse text (dark on light) */
+  --color-text: #ffffff; /* Primary text (white) */
+  --color-text-primary: #ffffff; /* Primary text (alias for --color-text) */
+  --color-text-secondary: #cccccc; /* Secondary text (light gray) */
+  --color-text-muted: #aaaaaa; /* Muted text (medium gray) */
+  --color-text-disabled: #666666; /* Disabled text (dark gray) */
+  --color-text-inverse: #1a1a1a; /* Inverse text (dark on light) */
 
   /* Aliases for consistency */
-  --color-background: #1A1A1A;        /* Alias for --color-bg */
+  --color-background: #1a1a1a; /* Alias for --color-bg */
 
   /* Status Colors */
-  --color-success: #00FF00;            /* Green badges (INSTALLED) */
-  --color-warning: #FFD700;            /* Yellow badges (OWNED) */
-  --color-info: #00BFFF;               /* Cyan badges (AVAILABLE, NEW) */
-  --color-error: #FF4444;              /* Error state / Error messages */
-  --color-error-bg: #440000;           /* Error background */
+  --color-success: #00ff00; /* Green badges (INSTALLED) */
+  --color-warning: #ffd700; /* Yellow badges (OWNED) */
+  --color-info: #00bfff; /* Cyan badges (AVAILABLE, NEW) */
+  --color-error: #ff4444; /* Error state / Error messages */
+  --color-error-bg: #440000; /* Error background */
+
+  /* Hardware Pad Colors (Authentic Drum Machine Gradient) */
+  --color-pad-red: #c41e3a; /* Deep Red - Pad 1 */
+  --color-pad-orange: #ff8c00; /* Orange - Pad 2 */
+  --color-pad-gold: #ffd700; /* Gold - Pad 3 */
+  --color-pad-light: #e8e8e8; /* Light - Pad 4 */
+  --color-pad-cyan: #00d9ff; /* Cyan - Pad 5 */
+  --color-pad-gradient: linear-gradient(
+    90deg,
+    #c41e3a,
+    #ff8c00,
+    #ffd700,
+    #e8e8e8,
+    #00d9ff
+  );
 
   /* Borders & Dividers */
-  --color-border: #444444;             /* Default border */
-  --color-border-light: #555555;       /* Lighter border */
-  --color-divider: #333333;            /* Divider lines */
+  --color-border: #444444; /* Default border */
+  --color-border-light: #555555; /* Lighter border */
+  --color-divider: #333333; /* Divider lines */
 
   /* ========== TYPOGRAPHY ========== */
 
   /* Font Families */
-  --font-display: 'Courier Prime', 'Courier New', Courier, monospace;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-  --font-data: 'JetBrains Mono', 'Courier New', Courier, monospace;
+  --font-display: "Courier Prime", "Courier New", Courier, monospace;
+  --font-body:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    sans-serif;
+  --font-data: "JetBrains Mono", "Courier New", Courier, monospace;
 
   /* Legacy tokens (for backwards compatibility) */
   --font-mono: var(--font-data);
@@ -116,7 +133,7 @@
 
   --transition-fast: 150ms ease-in-out;
   --transition-base: 250ms ease-in-out;
-  --transition-normal: 200ms ease-in-out;  /* Standard transition */
+  --transition-normal: 200ms ease-in-out; /* Standard transition */
   --transition-slow: 350ms ease-in-out;
 
   /* ========== Z-INDEX ========== */
@@ -130,11 +147,11 @@
   /* ========== RESPONSIVE BREAKPOINTS ========== */
   /* Mobile first: base = mobile, then apply at breakpoints */
 
-  --breakpoint-mobile: 480px;    /* Small phones */
-  --breakpoint-tablet: 768px;    /* Tablets */
-  --breakpoint-desktop: 1024px;  /* Desktop monitors */
-  --breakpoint-wide: 1280px;     /* Wide monitors */
-  --breakpoint-ultra: 1536px;    /* Ultra-wide monitors */
+  --breakpoint-mobile: 480px; /* Small phones */
+  --breakpoint-tablet: 768px; /* Tablets */
+  --breakpoint-desktop: 1024px; /* Desktop monitors */
+  --breakpoint-wide: 1280px; /* Wide monitors */
+  --breakpoint-ultra: 1536px; /* Ultra-wide monitors */
 }
 
 /* ========== UTILITY CLASSES ========== */

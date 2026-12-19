@@ -1,42 +1,45 @@
-import { useState } from 'react';
-import { useHardwarePolling, type HardwareStatus } from '../hooks/useHardwarePolling';
-import type { MIDIDevice } from '../services/api';
-import styles from './HardwareBridge.module.css';
+import { useState } from "react";
+import {
+  useHardwarePolling,
+  type HardwareStatus,
+} from "../hooks/useHardwarePolling";
+import type { MIDIDevice } from "../services/api";
+import styles from "./HardwareBridge.module.css";
 
 interface HardwareBridgeProps {
   compact?: boolean;
 }
 
 export function HardwareBridge({ compact = false }: HardwareBridgeProps) {
-  const { status, devices, selectedDevice, setSelectedDevice, error } = useHardwarePolling();
+  const { status, devices, selectedDevice, setSelectedDevice, error } =
+    useHardwarePolling();
   const [showDeviceList, setShowDeviceList] = useState(false);
 
   const getStatusIcon = (s: HardwareStatus) => {
     switch (s) {
-      case 'disconnected':
-        return '⭕';
-      case 'searching':
-        return '⟳';
-      case 'connected':
-        return '✅';
-      case 'error':
-        return '❌';
+      case "disconnected":
+        return "⭕";
+      case "searching":
+        return "⟳";
+      case "connected":
+        return "✅";
+      case "error":
+        return "❌";
     }
   };
 
   const getStatusText = (s: HardwareStatus) => {
     switch (s) {
-      case 'disconnected':
-        return 'No Maschine Found';
-      case 'searching':
-        return 'Searching for Maschine...';
-      case 'connected':
-        return selectedDevice ? selectedDevice.name : 'Connected';
-      case 'error':
-        return 'Connection Failed';
+      case "disconnected":
+        return "No Maschine Found";
+      case "searching":
+        return "Searching for Maschine...";
+      case "connected":
+        return selectedDevice ? selectedDevice.name : "Connected";
+      case "error":
+        return "Connection Failed";
     }
   };
-
 
   const handleDeviceSelect = (device: MIDIDevice) => {
     setSelectedDevice(device);
@@ -53,7 +56,9 @@ export function HardwareBridge({ compact = false }: HardwareBridgeProps) {
       <div className={`${styles.bridge} ${styles.compact}`}>
         <div className={`${styles.statusBar} ${styles[status]}`}>
           <div className={styles.content}>
-            <span className={`${styles.icon} ${status === 'searching' ? styles.spinner : ''}`}>
+            <span
+              className={`${styles.icon} ${status === "searching" ? styles.spinner : ""}`}
+            >
               {getStatusIcon(status)}
             </span>
             <span className={styles.text}>{getStatusText(status)}</span>
@@ -68,12 +73,14 @@ export function HardwareBridge({ compact = false }: HardwareBridgeProps) {
     <div className={`${styles.bridge}`}>
       <div className={`${styles.statusBar} ${styles[status]}`}>
         <div className={styles.content}>
-          <span className={`${styles.icon} ${status === 'searching' ? styles.spinner : ''}`}>
+          <span
+            className={`${styles.icon} ${status === "searching" ? styles.spinner : ""}`}
+          >
             {getStatusIcon(status)}
           </span>
           <div className={styles.textContent}>
             <div className={styles.label}>{getStatusText(status)}</div>
-            {selectedDevice && status === 'connected' && (
+            {selectedDevice && status === "connected" && (
               <div className={styles.detail}>Auto-detected</div>
             )}
             {error && <div className={styles.errorText}>{error}</div>}
@@ -81,7 +88,7 @@ export function HardwareBridge({ compact = false }: HardwareBridgeProps) {
         </div>
 
         <div className={styles.actions}>
-          {status === 'connected' ? (
+          {status === "connected" ? (
             <button
               className={styles.action}
               onClick={handleEject}
@@ -89,7 +96,7 @@ export function HardwareBridge({ compact = false }: HardwareBridgeProps) {
             >
               Eject
             </button>
-          ) : status === 'disconnected' && devices.length > 0 ? (
+          ) : status === "disconnected" && devices.length > 0 ? (
             <div className={styles.deviceDropdown}>
               <button
                 className={styles.action}
@@ -99,7 +106,7 @@ export function HardwareBridge({ compact = false }: HardwareBridgeProps) {
               </button>
               {showDeviceList && (
                 <div className={styles.deviceList}>
-                  {devices.map(device => (
+                  {devices.map((device) => (
                     <button
                       key={device.id}
                       className={styles.deviceOption}
@@ -111,7 +118,7 @@ export function HardwareBridge({ compact = false }: HardwareBridgeProps) {
                 </div>
               )}
             </div>
-          ) : status === 'error' ? (
+          ) : status === "error" ? (
             <button
               className={styles.action}
               onClick={() => {

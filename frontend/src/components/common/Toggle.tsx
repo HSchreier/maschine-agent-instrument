@@ -1,5 +1,5 @@
-import type { InputHTMLAttributes } from 'react';
-import './Toggle.css';
+import type { InputHTMLAttributes } from "react";
+import "./Toggle.css";
 
 interface ToggleProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string;
@@ -9,8 +9,8 @@ interface ToggleProps extends InputHTMLAttributes<HTMLInputElement> {
 
 export function Toggle({
   label,
-  onLabel = 'On',
-  offLabel = 'Off',
+  onLabel = "On",
+  offLabel = "Off",
   checked,
   onChange,
   ...props

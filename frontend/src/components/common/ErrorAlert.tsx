@@ -1,28 +1,28 @@
-import styles from './ErrorAlert.module.css';
+import styles from "./ErrorAlert.module.css";
 
 export interface ErrorAlertProps {
-  type?: 'error' | 'warning' | 'info';
+  type?: "error" | "warning" | "info";
   title?: string;
   message: string;
   onDismiss?: () => void;
   actions?: Array<{
     label: string;
     onClick: () => void;
-    variant?: 'primary' | 'secondary';
+    variant?: "primary" | "secondary";
   }>;
 }
 
 export function ErrorAlert({
-  type = 'error',
+  type = "error",
   title,
   message,
   onDismiss,
   actions,
 }: ErrorAlertProps) {
   const icon = {
-    error: '❌',
-    warning: '⚠️',
-    info: 'ℹ️',
+    error: "❌",
+    warning: "⚠️",
+    info: "ℹ️",
   }[type];
 
   return (
@@ -41,7 +41,7 @@ export function ErrorAlert({
             {actions?.map((action, i) => (
               <button
                 key={i}
-                className={`${styles.actionButton} ${styles[action.variant || 'secondary']}`}
+                className={`${styles.actionButton} ${styles[action.variant || "secondary"]}`}
                 onClick={action.onClick}
               >
                 {action.label}

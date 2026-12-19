@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { Channel } from './Channel';
-import { DeviceStatus } from './DeviceStatus';
-import styles from './MixerPanel.module.css';
+import { useState } from "react";
+import { Channel } from "./Channel";
+import { DeviceStatus } from "./DeviceStatus";
+import styles from "./MixerPanel.module.css";
 
 export interface MixerPanelProps {
   isMcpAvailable?: boolean;
@@ -23,7 +23,16 @@ export function MixerPanel({ isMcpAvailable = false }: MixerPanelProps) {
     7: 64,
   });
 
-  const INSTRUMENTS = ['Kick', 'Snare', 'Clap', 'Tom', 'Perc', 'Hat C', 'Hat O', 'Bass'];
+  const INSTRUMENTS = [
+    "Kick",
+    "Snare",
+    "Clap",
+    "Tom",
+    "Perc",
+    "Hat C",
+    "Hat O",
+    "Bass",
+  ];
 
   const handleLevelChange = (channelIdx: number, level: number) => {
     setLevels((prev) => ({
@@ -49,9 +58,7 @@ export function MixerPanel({ isMcpAvailable = false }: MixerPanelProps) {
     <div className={styles.mixerPanel}>
       <div className={styles.panelHeader}>
         <h2 className={styles.title}>🎚️ Mixer</h2>
-        {isMcpAvailable && (
-          <span className={styles.mcpBadge}>MCP+</span>
-        )}
+        {isMcpAvailable && <span className={styles.mcpBadge}>MCP+</span>}
       </div>
 
       <DeviceStatus isMcpAvailable={isMcpAvailable} />

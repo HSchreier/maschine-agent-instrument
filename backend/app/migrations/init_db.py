@@ -1,7 +1,7 @@
 """Initialize database schema and seed expansions data."""
 
 from app.db import engine, Base
-from app.models.expansion import Expansion, UserExpansionPreference
+from app.models.expansion import Expansion
 from app.data.expansions import EXPANSIONS
 from sqlalchemy.orm import Session
 

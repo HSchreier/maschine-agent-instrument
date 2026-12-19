@@ -1,9 +1,10 @@
-import { useEffect, useState, useCallback, useRef } from 'react';
-import type { MIDIDevice, ListDevicesResponse } from '../services/api';
-import { getHardwareDevices } from '../services/api';
-import { handleApiError } from '../services/api';
+import { useEffect, useState, useCallback, useRef } from "react";
+import type { MIDIDevice, ListDevicesResponse } from "../services/api";
+import { getHardwareDevices } from "../services/api";
+import { handleApiError } from "../services/api";
 
-export type HardwareStatus = 'disconnected' | 'searching' | 'connected' | 'error';
+export type HardwareStatus =
+  "disconnected" | "searching" | "connected" | "error";
 
 interface UseHardwarePollingReturn {
   status: HardwareStatus;
@@ -15,12 +16,14 @@ interface UseHardwarePollingReturn {
 }
 
 const POLL_INTERVAL = 5000; // 5 seconds
-const STORAGE_KEY = 'mai-hardware-device';
+const STORAGE_KEY = "mai-hardware-device";
 
 export function useHardwarePolling(): UseHardwarePollingReturn {
-  const [status, setStatus] = useState<HardwareStatus>('searching');
+  const [status, setStatus] = useState<HardwareStatus>("searching");
   const [devices, setDevices] = useState<MIDIDevice[]>([]);
-  const [selectedDevice, setSelectedDeviceState] = useState<MIDIDevice | null>(null);
+  const [selectedDevice, setSelectedDeviceState] = useState<MIDIDevice | null>(
+    null,
+  );
   const [error, setError] = useState<string | null>(null);
   const [lastRefresh, setLastRefresh] = useState(0);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -50,36 +53,41 @@ export function useHardwarePolling(): UseHardwarePollingReturn {
       setLastRefresh(response.last_refresh);
 
       if (response.devices.length === 0) {
-        setStatus('disconnected');
+        setStatus("disconnected");
         setError(null);
       } else {
         // Auto-select single device
         if (response.devices.length === 1 && !selectedDevice) {
           setSelectedDeviceState(response.devices[0]);
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(response.devices[0]));
-          setStatus('connected');
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(response.devices[0]),
+          );
+          setStatus("connected");
           setError(null);
         } else if (selectedDevice) {
           // Verify selected device still exists
-          const stillExists = response.devices.find(d => d.id === selectedDevice.id);
+          const stillExists = response.devices.find(
+            (d) => d.id === selectedDevice.id,
+          );
           if (!stillExists) {
             setSelectedDeviceState(null);
             localStorage.removeItem(STORAGE_KEY);
-            setStatus('disconnected');
-            setError('Selected device disconnected');
+            setStatus("disconnected");
+            setError("Selected device disconnected");
           } else {
-            setStatus('connected');
+            setStatus("connected");
             setError(null);
           }
         } else {
-          setStatus('disconnected');
+          setStatus("disconnected");
           setError(null);
         }
       }
     } catch (err) {
       const errorMsg = handleApiError(err);
       setError(errorMsg);
-      setStatus('error');
+      setStatus("error");
       setDevices([]);
     }
   }, [selectedDevice]);
@@ -103,10 +111,10 @@ export function useHardwarePolling(): UseHardwarePollingReturn {
     setSelectedDeviceState(device);
     if (device) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(device));
-      setStatus('connected');
+      setStatus("connected");
     } else {
       localStorage.removeItem(STORAGE_KEY);
-      setStatus('disconnected');
+      setStatus("disconnected");
     }
   }, []);
 
@@ -116,6 +124,6 @@ export function useHardwarePolling(): UseHardwarePollingReturn {
     selectedDevice,
     setSelectedDevice,
     error,
-    lastRefresh
+    lastRefresh,
   };
 }

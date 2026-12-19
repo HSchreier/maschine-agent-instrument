@@ -1,9 +1,9 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
-import { getExpansions } from '../services/api';
-import { Input } from './common';
-import { useLocalStorage } from '../hooks/useLocalStorage';
-import type { Expansion } from '../types';
-import './ExpansionBrowser.css';
+import { useState, useEffect, useCallback, useRef } from "react";
+import { getExpansions } from "../services/api";
+import { Input } from "./common";
+import { useLocalStorage } from "../hooks/useLocalStorage";
+import type { Expansion } from "../types";
+import "./ExpansionBrowser.css";
 
 interface ExpansionBrowserProps {
   onSelectExpansion?: (expansion: Expansion) => void;
@@ -15,12 +15,15 @@ export function ExpansionBrowser({ onSelectExpansion }: ExpansionBrowserProps) {
   const [expansions, setExpansions] = useState<Expansion[]>([]);
   const [filtered, setFiltered] = useState<Expansion[]>([]);
   const [displayedCards, setDisplayedCards] = useState<Expansion[]>([]);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedGenre, setSelectedGenre] = useState('all');
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedGenre, setSelectedGenre] = useState("all");
   const [isLoading, setIsLoading] = useState(true);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [favorites, setFavorites] = useLocalStorage<string[]>('expansion-favorites', []);
+  const [favorites, setFavorites] = useLocalStorage<string[]>(
+    "expansion-favorites",
+    [],
+  );
   const observerTarget = useRef<HTMLDivElement>(null);
 
   const loadExpansions = useCallback(async () => {
@@ -30,7 +33,9 @@ export function ExpansionBrowser({ onSelectExpansion }: ExpansionBrowserProps) {
       setExpansions(response.results || []);
       setError(null);
     } catch (err) {
-      setError(`Failed to load expansions: ${err instanceof Error ? err.message : 'Unknown error'}`);
+      setError(
+        `Failed to load expansions: ${err instanceof Error ? err.message : "Unknown error"}`,
+      );
     } finally {
       setIsLoading(false);
     }
@@ -40,13 +45,14 @@ export function ExpansionBrowser({ onSelectExpansion }: ExpansionBrowserProps) {
     let result = expansions;
 
     if (searchQuery.trim()) {
-      result = result.filter((e) =>
-        e.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        e.description?.toLowerCase().includes(searchQuery.toLowerCase())
+      result = result.filter(
+        (e) =>
+          e.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          e.description?.toLowerCase().includes(searchQuery.toLowerCase()),
       );
     }
 
-    if (selectedGenre !== 'all') {
+    if (selectedGenre !== "all") {
       result = result.filter((e) => e.genres?.includes(selectedGenre));
     }
 
@@ -80,7 +86,7 @@ export function ExpansionBrowser({ onSelectExpansion }: ExpansionBrowserProps) {
           loadMore();
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.1 },
     );
 
     if (observerTarget.current) {
@@ -92,25 +98,34 @@ export function ExpansionBrowser({ onSelectExpansion }: ExpansionBrowserProps) {
 
   const toggleFavorite = (id: string) => {
     setFavorites((prev) =>
-      prev.includes(id) ? prev.filter((fid) => fid !== id) : [...prev, id]
+      prev.includes(id) ? prev.filter((fid) => fid !== id) : [...prev, id],
     );
   };
 
   const isFavorite = (id: string) => favorites.includes(id);
 
   const genres = Array.from(
-    new Set(expansions.flatMap((e) => e.genres || []))
+    new Set(expansions.flatMap((e) => e.genres || [])),
   ).sort();
 
   return (
-    <div className="browser" style={{ backgroundColor: '#1a1a1a', color: '#fff' }}>
-      <div style={{ padding: '10px', backgroundColor: '#333', marginBottom: '20px' }}>
+    <div
+      className="browser"
+      style={{ backgroundColor: "#1a1a1a", color: "#fff" }}
+    >
+      <div
+        style={{
+          padding: "10px",
+          backgroundColor: "#333",
+          marginBottom: "20px",
+        }}
+      >
         <div>🔍 DEBUG INFO:</div>
         <div>Expansions loaded: {expansions.length}</div>
         <div>Filtered: {filtered.length}</div>
         <div>Displayed: {displayedCards.length}</div>
-        <div>Loading: {isLoading ? 'YES' : 'NO'}</div>
-        <div>Error: {error || 'none'}</div>
+        <div>Loading: {isLoading ? "YES" : "NO"}</div>
+        <div>Error: {error || "none"}</div>
       </div>
 
       <div className="browser-header">
@@ -134,18 +149,19 @@ export function ExpansionBrowser({ onSelectExpansion }: ExpansionBrowserProps) {
 
         <div className="genre-filter">
           <button
-            className={`genre-btn ${selectedGenre === 'all' ? 'active' : ''}`}
-            onClick={() => setSelectedGenre('all')}
+            className={`genre-btn ${selectedGenre === "all" ? "active" : ""}`}
+            onClick={() => setSelectedGenre("all")}
           >
             All ({expansions.length})
           </button>
           {genres.map((genre) => (
             <button
               key={genre}
-              className={`genre-btn ${selectedGenre === genre ? 'active' : ''}`}
+              className={`genre-btn ${selectedGenre === genre ? "active" : ""}`}
               onClick={() => setSelectedGenre(genre)}
             >
-              {genre} ({expansions.filter((e) => e.genres?.includes(genre)).length})
+              {genre} (
+              {expansions.filter((e) => e.genres?.includes(genre)).length})
             </button>
           ))}
         </div>
@@ -165,9 +181,18 @@ export function ExpansionBrowser({ onSelectExpansion }: ExpansionBrowserProps) {
           <div className="browser-count">
             Showing {displayedCards.length} of {filtered.length} expansions
           </div>
-          <div className="expansions-grid" style={{ backgroundColor: '#2a2a2a', padding: '10px', border: '2px solid #EC3013' }}>
+          <div
+            className="expansions-grid"
+            style={{
+              backgroundColor: "#2a2a2a",
+              padding: "10px",
+              border: "2px solid #EC3013",
+            }}
+          >
             {displayedCards.length === 0 ? (
-              <div style={{ gridColumn: '1 / -1', padding: '20px', color: '#fff' }}>
+              <div
+                style={{ gridColumn: "1 / -1", padding: "20px", color: "#fff" }}
+              >
                 No cards to display. DisplayedCards: {displayedCards.length}
               </div>
             ) : (
@@ -177,53 +202,61 @@ export function ExpansionBrowser({ onSelectExpansion }: ExpansionBrowserProps) {
                   className="expansion-card"
                   onClick={() => onSelectExpansion?.(expansion)}
                   style={{
-                    backgroundColor: '#3a3a3a',
-                    border: '2px solid #666',
-                    cursor: onSelectExpansion ? 'pointer' : 'default',
+                    backgroundColor: "#3a3a3a",
+                    border: "2px solid #666",
+                    cursor: onSelectExpansion ? "pointer" : "default",
                   }}
                 >
-                <div className="expansion-image">
-                  {expansion.image_url ? (
-                    <img src={expansion.image_url} alt={expansion.name} />
-                  ) : (
-                    <div className="image-placeholder">🎛️</div>
-                  )}
-                  <button
-                    className={`favorite-btn ${isFavorite(expansion.id) ? 'favorited' : ''}`}
-                    onClick={() => toggleFavorite(expansion.id)}
-                    aria-label="Toggle favorite"
-                  >
-                    ♥
-                  </button>
-                </div>
-                <div className="expansion-info">
-                  <h3>{expansion.name}</h3>
-                  <p className="description">{expansion.description}</p>
-                  <div className="meta">
-                    <span className="meta-item">📦 {expansion.size_gb} GB</span>
-                    <span className="meta-item">🔊 {expansion.sound_count}</span>
-                    {expansion.demo_count > 0 && (
-                      <span className="meta-item">🎧 {expansion.demo_count}</span>
+                  <div className="expansion-image">
+                    {expansion.image_url ? (
+                      <img src={expansion.image_url} alt={expansion.name} />
+                    ) : (
+                      <div className="image-placeholder">🎛️</div>
                     )}
+                    <button
+                      className={`favorite-btn ${isFavorite(expansion.id) ? "favorited" : ""}`}
+                      onClick={() => toggleFavorite(expansion.id)}
+                      aria-label="Toggle favorite"
+                    >
+                      ♥
+                    </button>
                   </div>
-                  <div className="genres">
-                    {expansion.genres?.map((g) => (
-                      <span key={g} className="genre-tag">
-                        {g}
+                  <div className="expansion-info">
+                    <h3>{expansion.name}</h3>
+                    <p className="description">{expansion.description}</p>
+                    <div className="meta">
+                      <span className="meta-item">
+                        📦 {expansion.size_gb} GB
                       </span>
-                    ))}
-                  </div>
-                  <div className="status">
-                    <span className={`status-badge status-${expansion.status}`}>
-                      {expansion.status === 'installed'
-                        ? '✅ Installed'
-                        : expansion.status === 'owned'
-                        ? '📦 Owned'
-                        : '🛒 Available'}
-                    </span>
+                      <span className="meta-item">
+                        🔊 {expansion.sound_count}
+                      </span>
+                      {expansion.demo_count > 0 && (
+                        <span className="meta-item">
+                          🎧 {expansion.demo_count}
+                        </span>
+                      )}
+                    </div>
+                    <div className="genres">
+                      {expansion.genres?.map((g) => (
+                        <span key={g} className="genre-tag">
+                          {g}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="status">
+                      <span
+                        className={`status-badge status-${expansion.status}`}
+                      >
+                        {expansion.status === "installed"
+                          ? "✅ Installed"
+                          : expansion.status === "owned"
+                            ? "📦 Owned"
+                            : "🛒 Available"}
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </div>
               ))
             )}
           </div>
@@ -238,7 +271,7 @@ export function ExpansionBrowser({ onSelectExpansion }: ExpansionBrowserProps) {
               ) : (
                 <p>Scroll for more expansions</p>
               )}
-              <div ref={observerTarget} style={{ height: '1px' }} />
+              <div ref={observerTarget} style={{ height: "1px" }} />
             </div>
           )}
         </>

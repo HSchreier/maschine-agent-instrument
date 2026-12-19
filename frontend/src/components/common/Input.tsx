@@ -1,6 +1,6 @@
-import type { InputHTMLAttributes, ReactNode } from 'react';
-import { useId } from 'react';
-import './Input.css';
+import type { InputHTMLAttributes, ReactNode } from "react";
+import { useId } from "react";
+import "./Input.css";
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string;
@@ -31,12 +31,14 @@ export function Input({
         {icon && <span className="input-icon">{icon}</span>}
         <input
           id={inputId}
-          className={`input ${error ? 'input--error' : ''} ${icon ? 'input--with-icon' : ''}`}
+          className={`input ${error ? "input--error" : ""} ${icon ? "input--with-icon" : ""}`}
           {...props}
         />
       </div>
       {error && <span className="input-error">{error}</span>}
-      {helperText && !error && <span className="input-helper">{helperText}</span>}
+      {helperText && !error && (
+        <span className="input-helper">{helperText}</span>
+      )}
     </div>
   );
 }

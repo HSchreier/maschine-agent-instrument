@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from app.models.pattern import GenerateRequest, Pattern
 from app.services.pattern_gen import generate_pattern
 from app.db import get_db
-from app.services.midi_manager import MIDIManager, DeviceNotFound, MIDISendError
+from app.services.midi_device_manager import MIDIManager, DeviceNotFound, MIDISendError
 from app.schemas.pattern_send import SendPatternRequest, SendPatternResponse
 
 router = APIRouter(prefix="/api/v1/patterns", tags=["patterns"])

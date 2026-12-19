@@ -1,4 +1,4 @@
-import styles from './DeviceStatus.module.css';
+import styles from "./DeviceStatus.module.css";
 
 export interface DeviceStatusProps {
   isMcpAvailable?: boolean;
@@ -17,9 +17,11 @@ export function DeviceStatus({ isMcpAvailable = false }: DeviceStatusProps) {
 
       <div className={styles.statusRow}>
         <div className={styles.label}>MCP Support</div>
-        <div className={`${styles.value} ${isMcpAvailable ? styles.available : styles.unavailable}`}>
+        <div
+          className={`${styles.value} ${isMcpAvailable ? styles.available : styles.unavailable}`}
+        >
           <span className={styles.indicator}>●</span>
-          {isMcpAvailable ? 'Maschine+' : 'Desktop'}
+          {isMcpAvailable ? "Maschine+" : "Desktop"}
         </div>
       </div>
 
