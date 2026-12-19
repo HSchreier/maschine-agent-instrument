@@ -34,6 +34,8 @@ dist/
 .next/
 .nuxt/
 out/
+package-lock.json
+*/package-lock.json
 
 # IDE
 .vscode/
