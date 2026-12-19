@@ -77,7 +77,7 @@ def send_pattern(
         return SendPatternResponse(
             status="sent",
             device=request.device,
-            timestamp=result.get("timestamp"),
+            timestamp=float(result.get("timestamp", 0.0)),
             pattern_id=request.pattern_id,
             message_count=result.get("message_count", 0),
         )

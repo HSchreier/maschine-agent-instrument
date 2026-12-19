@@ -9,7 +9,7 @@ class ExpansionService:
     def get_all_genres(db: Session) -> list[str]:
         """Get unique genres across all expansions"""
         expansions = db.query(Expansion).all()
-        genres = set()
+        genres: set[str] = set()
         for exp in expansions:
             genres.update(exp.genres or [])
         return sorted(list(genres))
@@ -18,7 +18,7 @@ class ExpansionService:
     def get_all_moods(db: Session) -> list[str]:
         """Get unique moods across all expansions"""
         expansions = db.query(Expansion).all()
-        moods = set()
+        moods: set[str] = set()
         for exp in expansions:
             moods.update(exp.moods or [])
         return sorted(list(moods))
@@ -97,4 +97,4 @@ class ExpansionService:
         status: ExpansionStatus,
     ) -> list[Expansion]:
         """Get all expansions with a specific status"""
-        return db.query(Expansion).filter(Expansion.status == status).all()
+        return db.query(Expansion).filter(Expansion.status == status).all()  # type: ignore

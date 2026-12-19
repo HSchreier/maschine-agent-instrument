@@ -21,7 +21,7 @@ class Expansion(Base):
     sound_count = Column(Integer)
     size_gb = Column(Float)
     demo_count = Column(Integer)
-    status = Column(SQLEnum(ExpansionStatus), default=ExpansionStatus.AVAILABLE, index=True)
+    status = Column(SQLEnum(ExpansionStatus), default=ExpansionStatus.AVAILABLE, index=True)  # type: ignore
     image_url = Column(String, nullable=True)
     preview_url = Column(String, nullable=True)
     created_at = Column(DateTime, server_default=func.now())
