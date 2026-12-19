@@ -1,6 +1,6 @@
 import styles from "./HeaderNav.module.css";
 
-type PageType = "generator" | "expansions" | "guide" | "settings";
+type PageType = "generator" | "expansions" | "settings";
 
 interface HeaderNavProps {
   currentPage: PageType;

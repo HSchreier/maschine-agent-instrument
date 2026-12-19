@@ -25,7 +25,7 @@ import { exportPatternToMIDI } from "./utils/midiExport";
 import type { Pattern, Expansion, GuideStep } from "./types";
 import "./styles/global.css";
 
-type PageType = "generator" | "expansions" | "guide" | "settings";
+type PageType = "generator" | "expansions" | "settings";
 
 export default function App() {
   const [currentPage, setCurrentPage] = useLocalStorage<PageType>(
@@ -182,8 +182,6 @@ export default function App() {
         <div style={{ flex: 1, overflow: "auto" }}>
           {currentPage === "expansions" ? (
             <ExpansionBrowser onSelectExpansion={handleSelectExpansion} />
-          ) : currentPage === "guide" ? (
-            <ProjectGuideViewer guide={guide} />
           ) : currentPage === "settings" ? (
             <SettingsPanel />
           ) : (
