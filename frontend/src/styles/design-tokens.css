@@ -22,12 +22,19 @@
   /* Surfaces (for cards, panels) */
   --color-surface: #2A2A2A;           /* Surface background (cards) */
   --color-surface-elevated: #3A3A3A;  /* Elevated surface (hover states) */
+  --color-surface-hover: #353535;     /* Surface on hover */
+  --color-surface-light: #4A4A4A;     /* Lighter surface variant */
 
   /* Text */
   --color-text: #FFFFFF;              /* Primary text (white) */
+  --color-text-primary: #FFFFFF;      /* Primary text (alias for --color-text) */
   --color-text-secondary: #CCCCCC;    /* Secondary text (light gray) */
   --color-text-muted: #AAAAAA;        /* Muted text (medium gray) */
   --color-text-disabled: #666666;     /* Disabled text (dark gray) */
+  --color-text-inverse: #1A1A1A;      /* Inverse text (dark on light) */
+
+  /* Aliases for consistency */
+  --color-background: #1A1A1A;        /* Alias for --color-bg */
 
   /* Status Colors */
   --color-success: #00FF00;            /* Green badges (INSTALLED) */
@@ -109,6 +116,7 @@
 
   --transition-fast: 150ms ease-in-out;
   --transition-base: 250ms ease-in-out;
+  --transition-normal: 200ms ease-in-out;  /* Standard transition */
   --transition-slow: 350ms ease-in-out;
 
   /* ========== Z-INDEX ========== */
