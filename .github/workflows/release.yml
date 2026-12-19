@@ -1,6 +1,7 @@
 name: Release
 
-on:
+# DISABLED - Not needed for desktop app
+# on:
   push:
     tags:
       - 'v*.*.*'

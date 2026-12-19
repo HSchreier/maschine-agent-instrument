@@ -1,6 +1,7 @@
 name: Deploy with GitOps
 
-on:
+# DISABLED - Not needed for desktop app
+# on:
   push:
     branches: [ main ]
     paths:
