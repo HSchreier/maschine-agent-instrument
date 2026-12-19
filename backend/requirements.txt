@@ -7,3 +7,4 @@ pytest-asyncio==0.21.1
 httpx==0.28.0
 sqlalchemy==2.0.23
 alembic==1.13.1
+anthropic==2.23.0
