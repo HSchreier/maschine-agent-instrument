@@ -60,6 +60,21 @@
   flex-shrink: 0;
 }
 
+.debugError {
+  background-color: var(--color-error);
+  color: white;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: 4px;
+  font-family: var(--font-data);
+  font-size: var(--font-size-xs);
+  max-width: 400px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.4;
+  opacity: 0.9;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .statusBar {

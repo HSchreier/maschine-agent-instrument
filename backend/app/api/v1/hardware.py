@@ -1,4 +1,5 @@
 import logging
+import threading
 from fastapi import APIRouter, HTTPException
 from app.models.hardware import (
     ListDevicesResponse,
@@ -16,15 +17,20 @@ logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/v1/hardware", tags=["hardware"])
 
-# Global MIDI manager instance
+# Global MIDI manager instance with thread safety
 _midi_manager: MIDIManager | None = None
+_midi_manager_lock = threading.Lock()
 
 
 def get_midi_manager() -> MIDIManager:
-    """Get or create MIDI manager singleton."""
+    """Get or create MIDI manager singleton (thread-safe)."""
     global _midi_manager
     if _midi_manager is None:
-        _midi_manager = MIDIManager()
+        with _midi_manager_lock:
+            # Double-check pattern: verify again inside lock
+            if _midi_manager is None:
+                _midi_manager = MIDIManager()
+                logger.info("MIDI manager singleton created")
     return _midi_manager
 
 
