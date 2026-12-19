@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { usePatternExport } from "../../hooks/usePatternExport";
 import type { Pattern } from "../../types";
+import { save, open } from "@tauri-apps/plugin-dialog";
+import { readFile } from "@tauri-apps/plugin-fs";
 import styles from "./PatternExportMenu.module.css";
 
 interface PatternExportMenuProps {
@@ -23,12 +25,88 @@ export function PatternExportMenu({
     text: string;
   } | null>(null);
 
-  const { exportJSON, exportMIDI, exportText, copyToClipboard, downloadFile } =
+  const { exportJSON, exportMIDI, exportText, copyToClipboard, downloadFile, saveMIDIToFile, loadMIDIFromFile } =
     usePatternExport();
 
   if (!pattern) {
     return null;
   }
+
+  const handleSaveMIDI = async () => {
+    setExporting("save");
+    try {
+      const filePath = await save({
+        defaultPath: `pattern_${pattern.style}_${pattern.tempo}.mid`,
+        filters: [
+          { name: "MIDI Files", extensions: ["mid"] },
+          { name: "All Files", extensions: ["*"] },
+        ],
+      });
+
+      if (!filePath) {
+        setExporting(null);
+        return;
+      }
+
+      const result = await saveMIDIToFile(pattern);
+
+      if (result.success) {
+        setMessage({ type: "success", text: `✅ Pattern saved to ${filePath}` });
+        onExport?.("midi");
+      } else {
+        setMessage({ type: "error", text: `❌ Save failed: ${result.error}` });
+      }
+    } catch (error) {
+      setMessage({
+        type: "error",
+        text: `❌ Error: ${error instanceof Error ? error.message : "Save failed"}`
+      });
+    } finally {
+      setExporting(null);
+      setTimeout(() => setMessage(null), 3000);
+    }
+  };
+
+  const handleLoadMIDI = async () => {
+    setExporting("load");
+    try {
+      const filePath = await open({
+        filters: [
+          { name: "MIDI Files", extensions: ["mid"] },
+          { name: "All Files", extensions: ["*"] },
+        ],
+        multiple: false,
+        directory: false,
+      });
+
+      if (!filePath || typeof filePath !== "string") {
+        setExporting(null);
+        return;
+      }
+
+      const fileContent = await readFile(filePath);
+      const file = new File([fileContent], filePath.split("/").pop() || "pattern.mid", {
+        type: "audio/midi",
+      });
+
+      const result = await loadMIDIFromFile(file);
+
+      if (result.success) {
+        setMessage({ type: "success", text: `✅ Pattern loaded from ${filePath}` });
+        onExport?.("midi");
+      } else {
+        setMessage({ type: "error", text: `❌ Load failed: ${result.error}` });
+      }
+    } catch (error) {
+      setMessage({
+        type: "error",
+        text: `❌ Error: ${error instanceof Error ? error.message : "Load failed"}`
+      });
+    } finally {
+      setExporting(null);
+      setTimeout(() => setMessage(null), 3000);
+    }
+  };
 
   const handleExportJSON = async () => {
     setExporting("json");
@@ -92,6 +170,26 @@ export function PatternExportMenu({
 
       {isOpen && (
         <div className={styles.menu}>
+          <button
+            className={styles.option}
+            onClick={handleSaveMIDI}
+            disabled={!!exporting}
+          >
+            {exporting === "save" ? "⟳" : "💾"} Save MIDI
+            <span className={styles.hint}>Save to file</span>
+          </button>
+
+          <button
+            className={styles.option}
+            onClick={handleLoadMIDI}
+            disabled={!!exporting}
+          >
+            {exporting === "load" ? "⟳" : "📂"} Load MIDI
+            <span className={styles.hint}>Load from file</span>
+          </button>
+
+          <hr className={styles.divider} style={{ margin: "8px 0", opacity: 0.3 }} />
+
           <button
             className={styles.option}
             onClick={handleExportJSON}

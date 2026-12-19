@@ -12,6 +12,14 @@ const getApiUrl = (endpoint: string) => {
   return `${protocol}://127.0.0.1:8765/api/v1/patterns/export/${endpoint}`;
 };
 
+const getPatternsApiUrl = (endpoint: string) => {
+  const isLocalhost = window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1" ||
+    window.location.hostname === "[::1]";
+  const protocol = isLocalhost ? "http" : "https";
+  return `${protocol}://127.0.0.1:8765/api/v1/patterns/${endpoint}`;
+};
+
 export interface ExportResult {
   success: boolean;
   format: ExportFormat;
@@ -186,12 +194,101 @@ export function usePatternExport() {
     [],
   );
 
+  const saveMIDIToFile = useCallback(
+    async (pattern: Pattern): Promise<ExportResult> => {
+      setIsExporting(true);
+      try {
+        const response = await fetch(
+          getPatternsApiUrl("save"),
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(pattern),
+          },
+        );
+
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+        const data = await response.arrayBuffer();
+        const filename = `pattern_${pattern.style}_${pattern.tempo}.mid`;
+        downloadFile(data, filename, "audio/midi");
+
+        const result: ExportResult = {
+          success: true,
+          format: "midi",
+          data,
+          timestamp: Date.now(),
+        };
+
+        setLastExport(result);
+        return result;
+      } catch (error) {
+        const result: ExportResult = {
+          success: false,
+          format: "midi",
+          error: error instanceof Error ? error.message : "Save failed",
+          timestamp: Date.now(),
+        };
+        setLastExport(result);
+        return result;
+      } finally {
+        setIsExporting(false);
+      }
+    },
+    [downloadFile],
+  );
+
+  const loadMIDIFromFile = useCallback(
+    async (file: File): Promise<ExportResult> => {
+      setIsExporting(true);
+      try {
+        const formData = new FormData();
+        formData.append("file", file);
+
+        const response = await fetch(
+          getPatternsApiUrl("load"),
+          {
+            method: "POST",
+            body: formData,
+          },
+        );
+
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+        const data = await response.json();
+        const result: ExportResult = {
+          success: true,
+          format: "midi",
+          data: JSON.stringify(data),
+          timestamp: Date.now(),
+        };
+
+        setLastExport(result);
+        return result;
+      } catch (error) {
+        const result: ExportResult = {
+          success: false,
+          format: "midi",
+          error: error instanceof Error ? error.message : "Load failed",
+          timestamp: Date.now(),
+        };
+        setLastExport(result);
+        return result;
+      } finally {
+        setIsExporting(false);
+      }
+    },
+    [],
+  );
+
   return {
     exportJSON,
     exportMIDI,
     exportText,
     copyToClipboard,
     downloadFile,
+    saveMIDIToFile,
+    loadMIDIFromFile,
     isExporting,
     lastExport,
   };
