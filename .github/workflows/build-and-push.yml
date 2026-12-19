@@ -1,7 +1,6 @@
 name: Build & Push Docker Images
 
-# DISABLED - Not needed for Tauri desktop app
-# on:
+on:
   push:
     branches: [ main, dev ]
     tags: [ 'v*' ]
