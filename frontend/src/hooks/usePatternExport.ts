@@ -3,6 +3,15 @@ import type { Pattern } from "../types";
 
 export type ExportFormat = "json" | "midi" | "text";
 
+// Use secure protocol; localhost HTTP is acceptable for development
+const getApiUrl = (endpoint: string) => {
+  const isLocalhost = window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1" ||
+    window.location.hostname === "[::1]";
+  const protocol = isLocalhost ? "http" : "https";
+  return `${protocol}://127.0.0.1:8765/api/v1/patterns/export/${endpoint}`;
+};
+
 export interface ExportResult {
   success: boolean;
   format: ExportFormat;
@@ -24,7 +33,7 @@ export function usePatternExport() {
       setIsExporting(true);
       try {
         const response = await fetch(
-          "http://127.0.0.1:8765/api/v1/patterns/export/json",
+          getApiUrl("json"),
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -65,7 +74,7 @@ export function usePatternExport() {
       setIsExporting(true);
       try {
         const response = await fetch(
-          "http://127.0.0.1:8765/api/v1/patterns/export/midi",
+          getApiUrl("midi"),
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -106,7 +115,7 @@ export function usePatternExport() {
       setIsExporting(true);
       try {
         const response = await fetch(
-          "http://127.0.0.1:8765/api/v1/patterns/export/text",
+          getApiUrl("text"),
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },

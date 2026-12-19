@@ -20,7 +20,16 @@ interface UseCludeChatReturn {
   clearMessages: () => void;
 }
 
-const API_BASE = "http://127.0.0.1:8765/api/v1/claude";
+// Use secure protocol; localhost HTTP is acceptable for development
+const getApiBase = () => {
+  const isLocalhost = window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1" ||
+    window.location.hostname === "[::1]";
+  const protocol = isLocalhost ? "http" : "https";
+  return `${protocol}://127.0.0.1:8765/api/v1/claude`;
+};
+
+const API_BASE = getApiBase();
 
 export function useClaudeChat(): UseCludeChatReturn {
   const [messages, setMessages] = useState<ChatMessage[]>([

@@ -29,8 +29,12 @@ export function useHardwareStatus() {
 
   const fetchStatus = useCallback(async () => {
     try {
+      const isLocalhost = window.location.hostname === "localhost" ||
+        window.location.hostname === "127.0.0.1" ||
+        window.location.hostname === "[::1]";
+      const protocol = isLocalhost ? "http" : "https";
       const response = await fetch(
-        "http://127.0.0.1:8765/api/v1/hardware/status",
+        `${protocol}://127.0.0.1:8765/api/v1/hardware/status`,
       );
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
