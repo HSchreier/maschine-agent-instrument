@@ -15,7 +15,7 @@ window.AudioContext = MockAudioContext as any;
 (window as any).webkitAudioContext = MockAudioContext;
 
 // Mock fetch
-global.fetch = vi.fn(() =>
+(globalThis as any).fetch = vi.fn(() =>
   Promise.resolve({
     ok: true,
     status: 200,
