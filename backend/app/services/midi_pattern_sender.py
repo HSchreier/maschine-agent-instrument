@@ -7,7 +7,7 @@ Handles note scheduling and velocity mapping.
 
 import logging
 import time
-from typing import Dict, List, Tuple, Any
+from typing import Dict, List, Tuple, Any, Optional
 
 logger = logging.getLogger(__name__)
 
@@ -53,7 +53,7 @@ class MIDIPatternSender:
         self,
         device_id: int,
         pattern: Dict[str, Any],
-        channels: List[int] = None
+        channels: Optional[List[int]] = None
     ) -> Dict[str, Any]:
         """
         Send pattern to Maschine via MIDI.
@@ -139,7 +139,7 @@ class MIDIPatternSender:
         Returns:
             List of (message_tuple, delay_ms) tuples
         """
-        messages = []
+        messages: List[Tuple[Tuple[Any, ...], int]] = []
         grid = pattern.get("grid", [])
         tempo = pattern.get("tempo", 120)
 
