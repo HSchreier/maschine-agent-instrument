@@ -87,8 +87,8 @@ vi.mock("./services/api", () => {
     refreshHardwareDevices: vi.fn(() => Promise.resolve({
       devices: [{ id: "dev1", name: "Maschine+", connected: true }],
     })),
-    
-    handleApiError: (err: any) => typeof err === "string" ? err : "Unknown error",
+
+    handleApiError: vi.fn((err: any) => typeof err === "string" ? err : "Unknown error"),
   };
 });
 
