@@ -9,6 +9,7 @@
 | Need | Link | Time |
 |------|------|------|
 | **Just want to use it?** | [Getting Started with Maschine](GETTING_STARTED_MASCHINE.md) | 5 min |
+| **Understand the expansions library?** | [Library & Workflow Guide](LIBRARY_AND_WORKFLOW.md) | 10 min |
 | **Something broken?** | [Troubleshooting Guide](TROUBLESHOOTING.md) | 10 min |
 | **Install the app?** | [Installation Guide](../INSTALL.md) | 5 min |
 | **Known limitations?** | [README Known Limitations](../README.md#%EF%B8%8F-known-limitations) | 2 min |
@@ -22,6 +23,7 @@
 | Guide | Purpose | Read Time |
 |-------|---------|-----------|
 | **[Getting Started with Maschine](GETTING_STARTED_MASCHINE.md)** | Step-by-step workflow to generate and play patterns | 10 min |
+| **[Library & Workflow](LIBRARY_AND_WORKFLOW.md)** | Complete guide to browsing expansions and connecting to pattern generation | 15 min |
 | **[Troubleshooting](TROUBLESHOOTING.md)** | Solutions for common problems | 15 min |
 | **[Installation](../INSTALL.md)** | How to install and launch the app | 5 min |
 | **[Release Notes](../RELEASE_NOTES.md)** | Features, known issues, roadmap | 10 min |
@@ -59,8 +61,9 @@
 
 #### **Use the App**
 1. [Get Started with Maschine](GETTING_STARTED_MASCHINE.md) - Learn the workflow
-2. [Troubleshooting](TROUBLESHOOTING.md) - Fix any problems
-3. [Installation](../INSTALL.md) - Install if needed
+2. [Library & Workflow](LIBRARY_AND_WORKFLOW.md) - Browse expansions and connect to pattern generation
+3. [Troubleshooting](TROUBLESHOOTING.md) - Fix any problems
+4. [Installation](../INSTALL.md) - Install if needed
 
 #### **Understand MIDI Integration**
 1. [Known Limitations](../README.md#%EF%B8%8F-known-limitations) - What to expect
