@@ -1,8 +1,10 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, UploadFile, File
+from fastapi.responses import Response
 from sqlalchemy.orm import Session
 
 from app.models.pattern import GenerateRequest, Pattern
 from app.services.pattern_gen import generate_pattern
+from app.services.pattern_exporter import PatternExporter
 from app.db import get_db
 from app.services.midi_device_manager import MIDIManager, DeviceNotFound, MIDISendError
 from app.schemas.pattern_send import SendPatternRequest, SendPatternResponse
@@ -90,3 +92,59 @@ def send_pattern(
 
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Unexpected error: {e}")
+
+
+@router.post("/save")
+def save_pattern(pattern: Pattern) -> Response:
+    """
+    Save a pattern as a MIDI file.
+
+    Returns MIDI file bytes with the generated pattern.
+    """
+    try:
+        pattern_dict = pattern.model_dump()
+
+        # Validate pattern
+        if not PatternExporter.validate_pattern(pattern_dict):
+            raise HTTPException(status_code=400, detail="Invalid pattern format")
+
+        # Export to MIDI
+        midi_bytes = PatternExporter.to_midi(pattern_dict)
+
+        # Return as downloadable MIDI file
+        filename = f"pattern_{pattern.style}_{pattern.tempo}.mid"
+        return Response(
+            content=midi_bytes,
+            media_type="audio/midi",
+            headers={"Content-Disposition": f"attachment; filename={filename}"}
+        )
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error saving pattern: {e}")
+
+
+@router.post("/load", response_model=Pattern)
+async def load_pattern(file: UploadFile = File(...)) -> Pattern:
+    """
+    Load a pattern from a MIDI file.
+
+    Uploads a .mid file and returns the pattern data.
+    """
+    try:
+        # Read uploaded file
+        content = await file.read()
+
+        if not content:
+            raise HTTPException(status_code=400, detail="Empty file")
+
+        # Load from MIDI
+        pattern_dict = PatternExporter.from_midi(content)
+
+        return Pattern(**pattern_dict)
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error loading pattern: {e}")
