@@ -12,9 +12,7 @@ interface UseCludeChatReturn {
   isLoading: boolean;
   error: string | null;
   sendMessage: (message: string) => Promise<void>;
-  generatePattern: (
-    description: string,
-  ) => Promise<{
+  generatePattern: (description: string) => Promise<{
     success: boolean;
     pattern?: Record<string, unknown>;
     error?: string;
