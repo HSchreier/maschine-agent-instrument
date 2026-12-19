@@ -4,8 +4,10 @@ import os
 import json
 import logging
 from typing import Optional
-from dataclasses import dataclass
+from dataclasses import dataclass, asdict
 from datetime import datetime
+
+from app.services.pattern_parser import PatternParser
 
 logger = logging.getLogger(__name__)
 
@@ -36,6 +38,7 @@ class ClaudeIntegrationService:
         self.model = "claude-opus-5"  # Latest Claude model
         self.temperature = 0.7
         self.max_tokens = 1000
+        self.pattern_parser = PatternParser()
 
     async def send_message(
         self,
@@ -154,19 +157,43 @@ Keep responses concise and focused on actionable pattern advice."""
         """
         Extract pattern data from Claude's response.
 
-        Returns basic pattern structure that can be sent to Maschine.
-        In Phase 5D.3, this will be enhanced with better parsing.
+        Uses PatternParser to generate realistic MIDI patterns based on
+        Claude's suggestions in the response.
         """
-        return {
-            "steps": 16,
-            "tracks": 8,
-            "pattern": [0] * 128,  # Placeholder
-            "metadata": {
-                "created_by": "Claude",
-                "description": description,
-                "notes": response[:200],
-            },
-        }
+        # Parse Claude's response to determine BPM if mentioned
+        bpm = self._extract_bpm(description, response)
+
+        # Generate pattern from Claude's suggestions
+        pattern_data = self.pattern_parser.parse_claude_response(
+            description, response, bpm
+        )
+
+        return asdict(pattern_data)
+
+    def _extract_bpm(self, description: str, response: str) -> int:
+        """Extract BPM from description or response."""
+        import re
+
+        combined = (description + " " + response).lower()
+
+        # Look for patterns like "120 BPM", "120bpm", etc
+        match = re.search(r"(\d{2,3})\s*bpm", combined)
+        if match:
+            return int(match.group(1))
+
+        # Common BPM values
+        if "fast" in combined:
+            return 140
+        elif "slow" in combined:
+            return 100
+        elif "minimal" in combined:
+            return 120
+        elif "techno" in combined:
+            return 128
+        elif "house" in combined:
+            return 128
+        else:
+            return 120
 
     def _generate_mock_response(self, user_message: str) -> str:
         """Generate mock Claude response for testing without API."""
