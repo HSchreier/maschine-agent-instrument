@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { MainLayout } from './components/layout/MainLayout';
 import { HeaderNav } from './components/HeaderNav';
+import { HelpMenu } from './components/HelpMenu/HelpMenu';
 import { StatusBar } from './components/StatusBar/StatusBar';
 import { GeneratorPanel } from './components/GeneratorPanel/GeneratorPanel';
 import { PatternGrid } from './components/PatternGrid/PatternGrid';
@@ -140,8 +141,13 @@ export default function App() {
   return (
     <ErrorBoundary>
       <EulaDialog />
-      <div style={{ display: 'flex', flexDirection: 'column', height: '100vh' }}>
-        <HeaderNav currentPage={currentPage} onPageChange={setCurrentPage} />
+      <div style={{ display: 'flex', flexDirection: 'column', height: '100vh', position: 'relative' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingRight: 16 }}>
+          <div style={{ flex: 1 }}>
+            <HeaderNav currentPage={currentPage} onPageChange={setCurrentPage} />
+          </div>
+          <HelpMenu />
+        </div>
         <div style={{ flex: 1, overflow: 'auto' }}>
           {currentPage === 'expansions' ? (
             <ExpansionBrowser onSelectExpansion={handleSelectExpansion} />
