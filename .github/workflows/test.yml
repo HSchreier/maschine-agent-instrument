@@ -1,6 +1,7 @@
 name: Test & Lint
 
-on:
+# DISABLED - Functionality merged into ci-cd.yml
+# on:
   push:
     branches: [ main, dev ]
   pull_request:
