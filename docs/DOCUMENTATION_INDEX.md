@@ -6,13 +6,15 @@
 
 ## 🚀 Quick Links (Start Here)
 
-| Need | Link | Time |
-|------|------|------|
-| **Just want to use it?** | [Getting Started with Maschine](GETTING_STARTED_MASCHINE.md) | 5 min |
-| **Understand the expansions library?** | [Library & Workflow Guide](LIBRARY_AND_WORKFLOW.md) | 10 min |
-| **Something broken?** | [Troubleshooting Guide](TROUBLESHOOTING.md) | 10 min |
-| **Install the app?** | [Installation Guide](../INSTALL.md) | 5 min |
-| **Known limitations?** | [README Known Limitations](../README.md#%EF%B8%8F-known-limitations) | 2 min |
+| Need | Link | Time | In-App |
+|------|------|------|--------|
+| **Just want to use it?** | [Getting Started with Maschine](GETTING_STARTED_MASCHINE.md) | 5 min | [?] Menu |
+| **Understand the expansions library?** | [Library & Workflow Guide](LIBRARY_AND_WORKFLOW.md) | 10 min | [?] Menu |
+| **Something broken?** | [Troubleshooting Guide](TROUBLESHOOTING.md) | 10 min | [?] Menu |
+| **Install the app?** | [Installation Guide](../INSTALL.md) | 5 min | N/A |
+| **Known limitations?** | [README Known Limitations](../README.md#%EF%B8%8F-known-limitations) | 2 min | N/A |
+| **Master all features?** | [Comprehensive How-To](COMPREHENSIVE_HOW_TO_GUIDE.md) | 30 min | [?] Menu |
+| **Goal-oriented tasks?** | [User Manual](../USER_MANUAL.md) | 20 min | [?] Menu |
 
 ---
 
@@ -23,6 +25,8 @@
 | Guide | Purpose | Read Time |
 |-------|---------|-----------|
 | **[Getting Started with Maschine](GETTING_STARTED_MASCHINE.md)** | Step-by-step workflow to generate and play patterns | 10 min |
+| **[Comprehensive How-To](COMPREHENSIVE_HOW_TO_GUIDE.md)** | Detailed explanation of ALL features with real-world workflows | 30 min |
+| **[User Manual](../USER_MANUAL.md)** | Goal-oriented "I want to do X" guide | 20 min |
 | **[Library & Workflow](LIBRARY_AND_WORKFLOW.md)** | Complete guide to browsing expansions and connecting to pattern generation | 15 min |
 | **[Troubleshooting](TROUBLESHOOTING.md)** | Solutions for common problems | 15 min |
 | **[Installation](../INSTALL.md)** | How to install and launch the app | 5 min |
@@ -35,6 +39,17 @@
 | **[Phase 4 Revised Approach](PHASE_4_REVISED_APPROACH.md)** | Complete MIDI integration workflow and architecture | 20 min |
 | **[Hardware UX Design](HARDWARE_UX_DESIGN.md)** | UI design for hardware status and control | 15 min |
 | **[MIDI Integration Findings](../memory/research_findings_maschine_midi.md)** | Research-backed MIDI capabilities & limitations | 30 min |
+
+### **Phase 5: Claude AI Integration** (Upcoming - MCP Features)
+
+| Guide | Purpose | Status | Read Time |
+|-------|---------|--------|-----------|
+| **[Build Plan Phase 5](../BUILD_PLAN_PHASE_5.md)** | Complete 8-13 week implementation roadmap | ✅ Done | 15 min |
+| **[MCP vs MPC Summary](MCP_vs_MPC_SUMMARY.md)** | Clear distinction between MPC (shipped) and MCP (future) | ✅ Done | 10 min |
+| **[MCP Claude Integration](MCP_CLAUDE_INTEGRATION_CONCEPT.md)** | Claude AI as app copilot - generate patterns via chat | ✅ Done | 20 min |
+| **[MCP Remote Control](MCP_REMOTE_CONTROL_CONCEPT.md)** | Claude controls Maschine app from cloud | ✅ Done | 20 min |
+| **[MCP UI/UX Mockups](MCP_REMOTE_CONTROL_MOCKUPS.md)** | 12 mockups + design specifications | ✅ Done | 15 min |
+| **[MPC Server Clarification](MPC_SERVER_CLARIFICATION.md)** | Backend (MPC) architecture explained | ✅ Done | 10 min |
 
 ### **Technical Reference** (For Developers)
 
