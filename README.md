@@ -32,6 +32,7 @@ Manual Maschine workflows—kit selection, sequencing, iteration—consume **1�
 | 🎚️ **5 Pattern Styles** | Techno, House, Tech House, Minimal, D&B — all configurable 20–300 BPM |
 | 📚 **114 Expansions** | Browse, search, and filter the complete official Maschine library |
 | 📖 **Interactive Guides** | 6-step walkthroughs tailored to your style and kit choice |
+| 💾 **Save/Load MIDI** | Export patterns as MIDI files, load them back, use in any DAW |
 | 💻 **Native App** | Double-click to launch. No terminal. No Docker. No browser tabs. |
 | 🔐 **Privacy First** | No tracking. No data collection. GDPR compliant. All local. |
 | ⚡ **Fast** | Pattern generation in <400ms. Library queries in <150ms. |
@@ -114,9 +115,11 @@ npm run tauri build
 |------|------|------|
 | **Generate a drum pattern** | 5 min | [How to Generate](USER_MANUAL.md#-how-to-generate-a-pattern) |
 | **Hear my pattern** | 2 min | [How to Preview](USER_MANUAL.md#-how-to-preview-your-pattern) |
+| **Save & load MIDI** | 3 min | [How to Save/Load MIDI](USER_MANUAL.md#-save-load-midi) |
 | **Send to Maschine** | 3 min | [How to Send to Hardware](USER_MANUAL.md#-how-to-send-to-maschine) |
 | **Export for my DAW** | 2 min | [How to Export](USER_MANUAL.md#-how-to-export-patterns) |
 | **Find the right expansion** | 10 min | [How to Browse](USER_MANUAL.md#-how-to-browse-expansions) |
+| **Understand hardware blocker** | 5 min | [MIDI Integration Status](docs/MIDI_INTEGRATION_STATUS.md) |
 | **Master all features** | 30 min | [Comprehensive How-To](docs/COMPREHENSIVE_HOW_TO_GUIDE.md) |
 | **Control from Claude.app** | (Phase 5) | [MCP Remote Control](docs/MCP_REMOTE_CONTROL_CONCEPT.md) |
 
@@ -215,27 +218,57 @@ All metrics exceed targets by 2–25×:
 
 ---
 
+## 🔴 SHOWSTOPPER: Maschine MK3 Requires Native Instruments Software
+
+**Direct hardware control is NOT possible without the official Maschine software running.**
+
+This is a hardware architecture limitation, not a limitation of our app:
+- Maschine MK3 uses proprietary USB protocol (CABL) that only NI software understands
+- No MIDI IN/OUT ports — USB only
+- Cannot be bypassed without third-party driver
+
+**What You CAN Do:**
+- ✅ Generate patterns in our app
+- ✅ Preview with app player
+- ✅ Export as MIDI files (`💾 Save MIDI`)
+- ✅ Load MIDI files back (`📂 Load MIDI`)
+- ✅ Use MIDI files in any DAW
+- ✅ Import MIDI into Maschine desktop software
+
+**What You CANNOT Do (Without NI Software):**
+- ❌ Control Maschine MK3 hardware directly
+- ❌ Load expansions programmatically
+- ❌ Send patterns without NI software running
+
+**[Detailed explanation & future roadmap →](docs/MIDI_INTEGRATION_STATUS.md)**
+
+---
+
 ## ⚠️ Known Limitations
 
 **Hardware Integration (Phase 4):**
-- 🔴 **Expansion selection is MANUAL** - You must select your expansion in Maschine GUI first. The app cannot load expansions programmatically (no MIDI API exists).
+- 🔴 **Requires NI Software** - Maschine MK3 uses proprietary CABL protocol. See above.
+- 🔴 **Expansion selection is MANUAL** - You must select your expansion in Maschine GUI first.
 - 🔴 **VST3 not supported** - VST3 program change is broken (VST3 spec issue, not specific to Maschine). Use VST2 or AU plugin instead.
 - 🟡 **~26-30ms MIDI latency** - Hardware limitation. Configure MIDI offset in Maschine if needed.
 - 🟡 **Multi-channel routing requires setup** - Manual Maschine configuration needed for multi-sound playback.
 
-**What This Means:**
+**Recommended Workflow:**
 1. Generate pattern in app ✅
 2. Preview pattern in app player ✅
-3. **Manually select expansion in Maschine GUI** ⚠️
-4. Send pattern to hardware ✅
+3. Export as MIDI (`💾 Save MIDI`) ✅
+4. Open Maschine software & import MIDI ✅
+5. Manually select expansion in Maschine GUI ⚠️
+6. Send pattern to hardware ✅
 
-**What You Can Do Instead:**
-- Export pattern to JSON or MIDI file
-- Copy pattern data to clipboard
-- Integrate with external expansion loaders
-- Use standalone app preview without hardware
+**Alternative: Use Only Our App**
+- Generate unlimited patterns ✅
+- Load/edit previous patterns ✅
+- Export variations as MIDI ✅
+- Share via MIDI files ✅
+- No hardware needed ✅
 
-**[Full documentation →](docs/PHASE_4_REVISED_APPROACH.md)**
+**[Full documentation →](docs/MIDI_INTEGRATION_STATUS.md)**
 
 ---
 
