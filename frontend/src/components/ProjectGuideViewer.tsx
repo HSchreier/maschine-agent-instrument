@@ -4,6 +4,10 @@ import { useLocalStorage } from '../hooks/useLocalStorage';
 import type { GuideStep } from '../types';
 import './ProjectGuideViewer.css';
 
+interface ProjectGuideViewerProps {
+  guide?: GuideStep[] | null;
+}
+
 interface StepDisplay extends GuideStep {
   tips?: string[];
   description?: string;
@@ -66,7 +70,7 @@ const generatePlaceholderSteps = (): StepDisplay[] => [
   },
 ];
 
-export function ProjectGuideViewer() {
+export function ProjectGuideViewer({ guide: initialGuide }: ProjectGuideViewerProps) {
   const [steps, setSteps] = useState<StepDisplay[]>([]);
   const [currentStep, setCurrentStep] = useLocalStorage<number>('guide-step', 0);
   const [isLoading, setIsLoading] = useState(false);
@@ -76,8 +80,12 @@ export function ProjectGuideViewer() {
   const loadGuide = useCallback(async () => {
     setIsLoading(true);
     try {
-      const steps = generatePlaceholderSteps();
+      // Use provided guide or generate placeholder
+      const steps = initialGuide && initialGuide.length > 0
+        ? (initialGuide as StepDisplay[])
+        : generatePlaceholderSteps();
       setSteps(steps);
+      setCurrentStep(0);
       if (completed.length === 0) {
         setCompleted(new Array(steps.length).fill(false));
       }
@@ -87,11 +95,11 @@ export function ProjectGuideViewer() {
     } finally {
       setIsLoading(false);
     }
-  }, [completed, setCompleted]);
+  }, [initialGuide, completed, setCompleted, setCurrentStep]);
 
   useEffect(() => {
     loadGuide();
-  }, [loadGuide]);
+  }, [initialGuide]);
 
   const toggleCompleted = (index: number) => {
     setCompleted((prev) => {

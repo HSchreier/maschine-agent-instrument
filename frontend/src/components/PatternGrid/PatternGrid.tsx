@@ -5,9 +5,11 @@ import styles from './PatternGrid.module.css';
 export interface PatternGridProps {
   pattern: Pattern | null;
   isLoading?: boolean;
+  onCellChange?: (row: number, col: number, velocity: number) => void;
+  onClearRow?: (row: number) => void;
 }
 
-export function PatternGrid({ pattern, isLoading }: PatternGridProps) {
+export function PatternGrid({ pattern, isLoading, onCellChange, onClearRow }: PatternGridProps) {
   if (isLoading) {
     return (
       <div className={styles.patternGrid}>
@@ -43,17 +45,27 @@ export function PatternGrid({ pattern, isLoading }: PatternGridProps) {
     );
   }
 
+  const handleRowContextMenu = (e: React.MouseEvent, rowIdx: number) => {
+    e.preventDefault();
+    onClearRow?.(rowIdx);
+  };
+
   return (
     <div className={styles.patternGrid}>
       <div className={styles.gridContainer}>
         {grid.map((row, rowIdx) => (
-          <div key={`row-${rowIdx}`} className={styles.gridRow}>
+          <div
+            key={`row-${rowIdx}`}
+            className={styles.gridRow}
+            onContextMenu={(e) => handleRowContextMenu(e, rowIdx)}
+          >
             {row.map((velocity, colIdx) => (
               <GridCell
                 key={`cell-${rowIdx}-${colIdx}`}
                 velocity={velocity}
                 rowIdx={rowIdx}
                 colIdx={colIdx}
+                onVelocityChange={onCellChange}
               />
             ))}
           </div>

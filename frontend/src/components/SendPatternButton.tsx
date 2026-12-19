@@ -1,17 +1,19 @@
 import { useState } from 'react';
 import { sendPatternToMaschine } from '../services/api';
 import { useHardwarePolling } from '../hooks/useHardwarePolling';
-import type { Pattern } from '../types/index';
+import type { Pattern, Expansion } from '../types/index';
 import type { ToastMessage } from './Toast';
 import styles from './SendPatternButton.module.css';
 
 interface SendPatternButtonProps {
   pattern: Pattern | null;
+  expansion?: Expansion | null;
   onSend?: (success: boolean, message: ToastMessage) => void;
 }
 
 export function SendPatternButton({
   pattern,
+  expansion,
   onSend
 }: SendPatternButtonProps) {
   const { selectedDevice } = useHardwarePolling();
@@ -32,7 +34,7 @@ export function SendPatternButton({
     setShowConfirm(false);
 
     try {
-      const response = await sendPatternToMaschine(selectedDevice.id, pattern);
+      const response = await sendPatternToMaschine(selectedDevice.id, pattern, expansion?.id);
 
       const message: ToastMessage = {
         id: `send-${Date.now()}`,
@@ -86,6 +88,12 @@ export function SendPatternButton({
                 {pattern?.grid.flat().filter((v: number) => v > 0).length || 0}
               </span>
             </div>
+            {expansion && (
+              <div className={styles.detail}>
+                <span className={styles.label}>Expansion:</span>
+                <span className={styles.value}>{expansion.name}</span>
+              </div>
+            )}
           </div>
           <div className={styles.actions}>
             <button className={styles.cancel} onClick={handleCancel}>

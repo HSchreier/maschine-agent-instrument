@@ -1,11 +1,12 @@
-import type { Pattern } from '../../types';
+import type { Pattern, Expansion } from '../../types';
 import styles from './PatternInfo.module.css';
 
 export interface PatternInfoProps {
   pattern: Pattern | null;
+  expansion?: Expansion | null;
 }
 
-export function PatternInfo({ pattern }: PatternInfoProps) {
+export function PatternInfo({ pattern, expansion }: PatternInfoProps) {
   if (!pattern) {
     return null;
   }
@@ -35,6 +36,13 @@ export function PatternInfo({ pattern }: PatternInfoProps) {
           <div className={styles.label}>Steps</div>
           <div className={styles.value}>{pattern.grid.length}×16</div>
         </div>
+
+        {expansion && (
+          <div className={styles.infoItem}>
+            <div className={styles.label}>Expansion</div>
+            <div className={styles.value}>{expansion.name}</div>
+          </div>
+        )}
       </div>
     </div>
   );

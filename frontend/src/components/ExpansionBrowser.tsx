@@ -5,9 +5,13 @@ import { useLocalStorage } from '../hooks/useLocalStorage';
 import type { Expansion } from '../types';
 import './ExpansionBrowser.css';
 
+interface ExpansionBrowserProps {
+  onSelectExpansion?: (expansion: Expansion) => void;
+}
+
 const CARDS_PER_PAGE = 20;
 
-export function ExpansionBrowser() {
+export function ExpansionBrowser({ onSelectExpansion }: ExpansionBrowserProps) {
   const [expansions, setExpansions] = useState<Expansion[]>([]);
   const [filtered, setFiltered] = useState<Expansion[]>([]);
   const [displayedCards, setDisplayedCards] = useState<Expansion[]>([]);
@@ -99,7 +103,16 @@ export function ExpansionBrowser() {
   ).sort();
 
   return (
-    <div className="browser">
+    <div className="browser" style={{ backgroundColor: '#1a1a1a', color: '#fff' }}>
+      <div style={{ padding: '10px', backgroundColor: '#333', marginBottom: '20px' }}>
+        <div>🔍 DEBUG INFO:</div>
+        <div>Expansions loaded: {expansions.length}</div>
+        <div>Filtered: {filtered.length}</div>
+        <div>Displayed: {displayedCards.length}</div>
+        <div>Loading: {isLoading ? 'YES' : 'NO'}</div>
+        <div>Error: {error || 'none'}</div>
+      </div>
+
       <div className="browser-header">
         <h2>🎵 Expansion Library (114+)</h2>
         <p>Browse and explore Maschine expansions</p>
@@ -152,9 +165,23 @@ export function ExpansionBrowser() {
           <div className="browser-count">
             Showing {displayedCards.length} of {filtered.length} expansions
           </div>
-          <div className="expansions-grid">
-            {displayedCards.map((expansion) => (
-              <div key={expansion.id} className="expansion-card">
+          <div className="expansions-grid" style={{ backgroundColor: '#2a2a2a', padding: '10px', border: '2px solid #EC3013' }}>
+            {displayedCards.length === 0 ? (
+              <div style={{ gridColumn: '1 / -1', padding: '20px', color: '#fff' }}>
+                No cards to display. DisplayedCards: {displayedCards.length}
+              </div>
+            ) : (
+              displayedCards.map((expansion) => (
+                <div
+                  key={expansion.id}
+                  className="expansion-card"
+                  onClick={() => onSelectExpansion?.(expansion)}
+                  style={{
+                    backgroundColor: '#3a3a3a',
+                    border: '2px solid #666',
+                    cursor: onSelectExpansion ? 'pointer' : 'default',
+                  }}
+                >
                 <div className="expansion-image">
                   {expansion.image_url ? (
                     <img src={expansion.image_url} alt={expansion.name} />
@@ -197,7 +224,8 @@ export function ExpansionBrowser() {
                   </div>
                 </div>
               </div>
-            ))}
+              ))
+            )}
           </div>
 
           {displayedCards.length < filtered.length && (

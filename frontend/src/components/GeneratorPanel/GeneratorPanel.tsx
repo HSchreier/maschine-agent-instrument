@@ -8,6 +8,7 @@ import styles from './GeneratorPanel.module.css';
 export interface GeneratorPanelProps {
   onPatternGenerated?: (pattern: Pattern) => void;
   onError?: (error: string) => void;
+  onLoading?: (loading: boolean) => void;
 }
 
 interface GeneratorState {
@@ -18,7 +19,7 @@ interface GeneratorState {
   isLoading: boolean;
 }
 
-export function GeneratorPanel({ onPatternGenerated, onError }: GeneratorPanelProps) {
+export function GeneratorPanel({ onPatternGenerated, onError, onLoading }: GeneratorPanelProps) {
   const [state, setState] = useState<GeneratorState>({
     styleInput: 'techno',
     tempoInput: '120',
@@ -36,6 +37,7 @@ export function GeneratorPanel({ onPatternGenerated, onError }: GeneratorPanelPr
     }
 
     setState((s) => ({ ...s, isLoading: true, error: null }));
+    onLoading?.(true);
 
     try {
       const seedNum = parseInt(state.seedInput.replace(/\D/g, ''), 10) || 1;
@@ -45,6 +47,7 @@ export function GeneratorPanel({ onPatternGenerated, onError }: GeneratorPanelPr
         seed: seedNum,
       });
       setState((s) => ({ ...s, isLoading: false }));
+      onLoading?.(false);
       onPatternGenerated?.(result);
     } catch (err) {
       const errorMsg = `Failed to generate: ${err instanceof Error ? err.message : 'Unknown error'}`;
@@ -53,6 +56,7 @@ export function GeneratorPanel({ onPatternGenerated, onError }: GeneratorPanelPr
         error: errorMsg,
         isLoading: false,
       }));
+      onLoading?.(false);
       onError?.(errorMsg);
     }
   };

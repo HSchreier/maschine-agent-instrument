@@ -152,11 +152,12 @@ export interface SendPatternResponse {
 
 export async function sendPatternToMaschine(
   deviceId: number,
-  pattern: Pattern
+  pattern: Pattern,
+  expansionId?: string
 ): Promise<SendPatternResponse> {
   return fetchWithTimeout<SendPatternResponse>(`${BACKEND_URL}/api/v1/hardware/send`, {
     method: 'POST',
-    body: JSON.stringify({ device_id: deviceId, pattern }),
+    body: JSON.stringify({ device_id: deviceId, pattern, expansion_id: expansionId }),
   });
 }
 
