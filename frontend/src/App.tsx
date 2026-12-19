@@ -84,38 +84,6 @@ export default function App() {
     setCurrentPage("generator");
   };
 
-  const handleGenerateGuide = async () => {
-    if (!editorState.pattern || !selectedExpansion) {
-      toast.show({
-        type: "error",
-        title: "❌ Cannot Generate Guide",
-        message: "Please generate a pattern and select an expansion",
-        duration: 4000,
-      });
-      return;
-    }
-
-    setGuideLoading(true);
-    try {
-      const result = await generateGuide({
-        style: editorState.pattern.style,
-        tempo: editorState.pattern.tempo,
-        expansion_id: selectedExpansion.id,
-        expansion_name: selectedExpansion.name,
-      });
-      setCurrentPage("generator");
-    } catch (err) {
-      toast.show({
-        type: "error",
-        title: "❌ Failed to Generate Guide",
-        message: err instanceof Error ? err.message : "Unknown error",
-        duration: 4000,
-      });
-    } finally {
-      setGuideLoading(false);
-    }
-  };
-
   const handleSavePattern = () => {
     if (!patternName || !editorState.pattern) return;
     saveLoad.savePattern(
@@ -409,29 +377,6 @@ export default function App() {
                           >
                             📦 Choose Expansion
                           </button>
-                          {selectedExpansion && (
-                            <button
-                              onClick={handleGenerateGuide}
-                              disabled={guideLoading}
-                              style={{
-                                padding: "8px 16px",
-                                backgroundColor: "var(--color-surface)",
-                                color: "var(--color-text-primary)",
-                                border: "1px solid var(--color-border)",
-                                borderRadius: "4px",
-                                cursor: guideLoading
-                                  ? "not-allowed"
-                                  : "pointer",
-                                fontSize: "14px",
-                                opacity: guideLoading ? 0.6 : 1,
-                              }}
-                            >
-                              📖{" "}
-                              {guideLoading
-                                ? "Generating Guide..."
-                                : "Generate Guide"}
-                            </button>
-                          )}
                           <SendPatternButton
                             pattern={editorState.pattern}
                             expansion={selectedExpansion}
