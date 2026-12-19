@@ -8,7 +8,7 @@ import { GeneratorPanel } from "./components/GeneratorPanel/GeneratorPanel";
 import { PatternGrid } from "./components/PatternGrid/PatternGrid";
 import { PatternInfo } from "./components/PatternInfo/PatternInfo";
 import { MixerPanel } from "./components/MixerPanel/MixerPanel";
-import { ExpansionBrowser, ProjectGuideViewer } from "./components";
+import { ExpansionBrowser } from "./components";
 import { SettingsPanel } from "./components/SettingsPanel";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { Footer } from "./components/Footer/Footer";
@@ -20,9 +20,8 @@ import { usePatternEditor } from "./hooks/usePatternEditor";
 import { useSaveLoad } from "./hooks/useSaveLoad";
 import { usePlayback } from "./hooks/usePlayback";
 import { useKeyboardShortcuts } from "./hooks/useKeyboardShortcuts";
-import { generateGuide } from "./services/api";
 import { exportPatternToMIDI } from "./utils/midiExport";
-import type { Pattern, Expansion, GuideStep } from "./types";
+import type { Pattern, Expansion } from "./types";
 import "./styles/global.css";
 
 type PageType = "generator" | "expansions" | "settings";
@@ -38,8 +37,6 @@ export default function App() {
   const [selectedExpansion, setSelectedExpansion] = useState<Expansion | null>(
     null,
   );
-  const [guide, setGuide] = useState<GuideStep[] | null>(null);
-  const [guideLoading, setGuideLoading] = useState(false);
   const [generatorLoading, setGeneratorLoading] = useState(false);
   const [generatorError, setGeneratorError] = useState<string | null>(null);
   const [showSaveDialog, setShowSaveDialog] = useState(false);
@@ -106,8 +103,7 @@ export default function App() {
         expansion_id: selectedExpansion.id,
         expansion_name: selectedExpansion.name,
       });
-      setGuide(result);
-      setCurrentPage("guide");
+      setCurrentPage("generator");
     } catch (err) {
       toast.show({
         type: "error",
