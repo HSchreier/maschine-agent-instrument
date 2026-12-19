@@ -232,7 +232,7 @@ class PatternExporter:
     @staticmethod
     def validate_pattern(pattern: Dict[str, Any]) -> bool:
         """
-        Validate pattern has required fields.
+        Validate pattern has required fields and valid values.
 
         Args:
             pattern: Pattern dict to validate
@@ -241,4 +241,18 @@ class PatternExporter:
             True if valid, False otherwise
         """
         required_fields = ["grid", "tempo", "style"]
-        return all(field in pattern for field in required_fields)
+        if not all(field in pattern for field in required_fields):
+            return False
+
+        # Grid must not be empty
+        if not pattern["grid"]:
+            return False
+
+        # Validate velocities are in valid MIDI range (0-127)
+        grid = pattern["grid"]
+        for row in grid:
+            for velocity in row:
+                if not isinstance(velocity, (int, float)) or velocity < 0 or velocity > 127:
+                    return False
+
+        return True
