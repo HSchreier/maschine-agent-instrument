@@ -18,6 +18,13 @@ export function HeaderNav({ currentPage, onPageChange }: HeaderNavProps) {
 
   return (
     <nav className={styles.headerNav}>
+      <div className={styles.branding}>
+        <img src="/favicon-32x32.png" alt="MAI Logo" className={styles.logo} />
+        <div className={styles.appTitle}>
+          <h1 className={styles.appName}>Maschine Agent Instrument</h1>
+          <p className={styles.appSubtitle}>Hardware-Inspired Pattern Editor</p>
+        </div>
+      </div>
       <div className={styles.tabs}>
         {pages.map(page => (
           <button

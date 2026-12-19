@@ -6,7 +6,7 @@ from app.models.hardware import (
     SendPatternResponse,
     MIDIDevice
 )
-from app.services.midi_manager import (
+from app.services.midi_device_manager import (
     MIDIManager,
     DeviceNotFound,
     MIDISendError

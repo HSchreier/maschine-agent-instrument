@@ -1,26 +1,26 @@
 .patternGrid {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  align-items: stretch;
+  justify-content: flex-start;
   height: 100%;
-  gap: var(--spacing-lg);
-  padding: var(--spacing-lg);
+  gap: var(--spacing-md);
+  padding: 0;
 }
 
 .gridContainer {
   display: grid;
   grid-template-columns: repeat(16, 1fr);
   grid-template-rows: repeat(8, 1fr);
-  gap: var(--spacing-xs);
+  gap: 2px;
   padding: var(--spacing-md);
   background-color: var(--color-bg);
   border: 2px solid var(--color-primary);
   border-radius: var(--radius-md);
-  aspect-ratio: 2 / 1;
+  flex: 1;
   width: 100%;
-  max-width: 1000px;
-  min-height: 350px;
+  min-height: 300px;
+  min-width: 400px;
 }
 
 .gridRow {
@@ -36,6 +36,8 @@
   padding: var(--spacing-xl);
   color: var(--color-text-secondary);
   text-align: center;
+  flex: 1;
+  min-height: 300px;
 }
 
 .placeholderIcon {

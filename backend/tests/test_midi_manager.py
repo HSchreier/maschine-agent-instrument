@@ -1,6 +1,6 @@
 import pytest
 from unittest.mock import Mock, patch, MagicMock
-from app.services.midi_manager import (
+from app.services.midi_device_manager import (
     MIDIManager,
     DeviceNotFound,
     MIDISendError
@@ -10,7 +10,7 @@ from app.services.midi_manager import (
 @pytest.fixture
 def mock_midi_manager():
     """Create MIDI manager with mocked rtmidi."""
-    with patch('app.services.midi_manager.rtmidi.MidiOut') as mock:
+    with patch('app.services.midi_device_manager.rtmidi.MidiOut') as mock:
         manager = MIDIManager()
         manager.midiout = mock.return_value
         return manager

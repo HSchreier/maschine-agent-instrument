@@ -129,7 +129,7 @@ class TestHardwareAPI:
     @patch('app.api.v1.hardware.get_midi_manager')
     def test_send_pattern_device_not_found(self, mock_get_manager):
         """Test sending to non-existent device."""
-        from app.services.midi_manager import DeviceNotFound
+        from app.services.midi_device_manager import DeviceNotFound
 
         mock_manager = MagicMock()
         mock_manager.send_pattern.side_effect = DeviceNotFound("Device 999 not found")
@@ -153,7 +153,7 @@ class TestHardwareAPI:
     @patch('app.api.v1.hardware.get_midi_manager')
     def test_send_pattern_midi_error(self, mock_get_manager):
         """Test MIDI send error handling."""
-        from app.services.midi_manager import MIDISendError
+        from app.services.midi_device_manager import MIDISendError
 
         mock_manager = MagicMock()
         mock_manager.send_pattern.side_effect = MIDISendError("MIDI port error")

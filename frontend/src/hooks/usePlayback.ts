@@ -1,23 +1,31 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import type { Pattern } from '../types';
+import { MidiSequencer, type SequencerState } from '../services/MidiSequencer';
 
 export interface PlaybackState {
   isPlaying: boolean;
+  isPaused: boolean;
+  isLooping: boolean;
   currentTime: number;
   duration: number;
   progress: number;
+  currentBpm: number;
+  currentStep: number;
   mutedTracks: Set<number>;
 }
 
 export function usePlayback(pattern: Pattern | null) {
   const audioContextRef = useRef<AudioContext | null>(null);
-  const oscillatorsRef = useRef<Map<string, OscillatorNode>>(new Map());
-  const gainsRef = useRef<Map<string, GainNode>>(new Map());
+  const sequencerRef = useRef<MidiSequencer | null>(null);
   const [playbackState, setPlaybackState] = useState<PlaybackState>({
     isPlaying: false,
+    isPaused: false,
+    isLooping: false,
     currentTime: 0,
     duration: 0,
     progress: 0,
+    currentBpm: 120,
+    currentStep: 0,
     mutedTracks: new Set(),
   });
 
@@ -25,138 +33,82 @@ export function usePlayback(pattern: Pattern | null) {
     if (audioContextRef.current) return;
     const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
     audioContextRef.current = audioContext;
+    sequencerRef.current = new MidiSequencer(audioContext);
+
+    // Wire up sequencer callbacks
+    sequencerRef.current.onStateChange((state: SequencerState) => {
+      setPlaybackState(prev => ({
+        ...prev,
+        isPlaying: state.isPlaying,
+        isPaused: state.isPaused,
+        isLooping: state.isLooping,
+        currentTime: state.currentTime,
+        duration: state.duration,
+        progress: state.progress,
+        currentBpm: state.currentBpm,
+        currentStep: state.currentStep,
+      }));
+    });
   }, []);
 
-  const getFrequency = (rowIdx: number): number => {
-    const baseFreq = 110;
-    const semitones = [0, 2, 4, 5, 7, 9, 11, 12];
-    return baseFreq * Math.pow(2, (semitones[rowIdx % 8] + (rowIdx >> 3) * 12) / 12);
-  };
-
-  const playNote = useCallback((rowIdx: number, velocity: number, startTime: number, duration: number) => {
-    if (!audioContextRef.current || playbackState.mutedTracks.has(rowIdx)) return;
-
-    const ctx = audioContextRef.current;
-    const freq = getFrequency(rowIdx);
-    const volumeScale = velocity / 127;
-
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-
-    osc.frequency.value = freq;
-    osc.type = rowIdx % 2 === 0 ? 'sine' : 'triangle';
-
-    gain.gain.setValueAtTime(volumeScale * 0.3, startTime);
-    gain.gain.exponentialRampToValueAtTime(0.01, startTime + duration);
-
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-
-    osc.start(startTime);
-    osc.stop(startTime + duration);
-
-    const key = `${rowIdx}-${startTime}`;
-    oscillatorsRef.current.set(key, osc);
-    gainsRef.current.set(key, gain);
-  }, [playbackState.mutedTracks]);
+  // Load pattern when it changes
+  useEffect(() => {
+    if (!pattern) return;
+    if (!audioContextRef.current) {
+      initAudioContext();
+    }
+    sequencerRef.current?.loadPattern(pattern);
+  }, [pattern, initAudioContext]);
 
   const play = useCallback(() => {
-    if (!pattern) return;
-
     initAudioContext();
-    const ctx = audioContextRef.current!;
-
-    const bpm = pattern.tempo;
-    const beatDuration = 60 / bpm;
-    const stepDuration = beatDuration / 4;
-    const totalSteps = pattern.grid[0]?.length || 16;
-    const duration = totalSteps * stepDuration;
-
-    setPlaybackState(prev => ({
-      ...prev,
-      isPlaying: true,
-      duration,
-    }));
-
-    let startTime = ctx.currentTime;
-
-    const scheduleSteps = () => {
-      pattern.grid.forEach((row, rowIdx) => {
-        row.forEach((velocity, colIdx) => {
-          if (velocity > 0) {
-            const noteStartTime = startTime + colIdx * stepDuration;
-            playNote(rowIdx, velocity, noteStartTime, stepDuration * 0.9);
-          }
-        });
-      });
-    };
-
-    scheduleSteps();
-
-    const updateProgress = setInterval(() => {
-      setPlaybackState(prev => {
-        const elapsed = ctx.currentTime - startTime;
-        if (elapsed >= duration) {
-          stop();
-          return { ...prev, isPlaying: false, currentTime: 0, progress: 0 };
-        }
-        return {
-          ...prev,
-          currentTime: elapsed,
-          progress: elapsed / duration,
-        };
-      });
-    }, 50);
-
-    return () => clearInterval(updateProgress);
-  }, [pattern, playNote, initAudioContext]);
+    sequencerRef.current?.play();
+  }, [initAudioContext]);
 
   const stop = useCallback(() => {
-    oscillatorsRef.current.forEach(osc => {
-      try {
-        osc.stop();
-      } catch {
-        // Already stopped
-      }
-    });
-    oscillatorsRef.current.clear();
-    gainsRef.current.clear();
-
-    setPlaybackState(prev => ({
-      ...prev,
-      isPlaying: false,
-      currentTime: 0,
-      progress: 0,
-    }));
+    sequencerRef.current?.stop();
   }, []);
 
-  const toggleMute = useCallback((trackIdx: number) => {
-    setPlaybackState(prev => {
-      const newMuted = new Set(prev.mutedTracks);
-      if (newMuted.has(trackIdx)) {
-        newMuted.delete(trackIdx);
-      } else {
-        newMuted.add(trackIdx);
-      }
-      return { ...prev, mutedTracks: newMuted };
-    });
+  const pause = useCallback(() => {
+    sequencerRef.current?.pause();
   }, []);
 
-  const reset = useCallback(() => {
-    stop();
-  }, [stop]);
+  const resume = useCallback(() => {
+    sequencerRef.current?.resume();
+  }, []);
 
+  const toggleLoop = useCallback(() => {
+    sequencerRef.current?.toggleLoop();
+  }, []);
+
+  const setBpm = useCallback((bpm: number) => {
+    sequencerRef.current?.setBpm(bpm);
+  }, []);
+
+  const togglePlayback = useCallback(() => {
+    if (playbackState.isPlaying) {
+      stop();
+    } else {
+      play();
+    }
+  }, [playbackState.isPlaying, play, stop]);
+
+  // Cleanup on unmount
   useEffect(() => {
     return () => {
-      stop();
+      sequencerRef.current?.stop();
     };
-  }, [stop]);
+  }, []);
 
   return {
     playbackState,
     play,
     stop,
-    toggleMute,
-    reset,
+    pause,
+    resume,
+    togglePlayback,
+    toggleLoop,
+    setBpm,
+    sequencer: sequencerRef.current,
   };
 }

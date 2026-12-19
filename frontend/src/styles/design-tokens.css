@@ -43,6 +43,14 @@
   --color-error: #FF4444;              /* Error state / Error messages */
   --color-error-bg: #440000;           /* Error background */
 
+  /* Hardware Pad Colors (Authentic Drum Machine Gradient) */
+  --color-pad-red: #C41E3A;            /* Deep Red - Pad 1 */
+  --color-pad-orange: #FF8C00;         /* Orange - Pad 2 */
+  --color-pad-gold: #FFD700;           /* Gold - Pad 3 */
+  --color-pad-light: #E8E8E8;          /* Light - Pad 4 */
+  --color-pad-cyan: #00D9FF;           /* Cyan - Pad 5 */
+  --color-pad-gradient: linear-gradient(90deg, #C41E3A, #FF8C00, #FFD700, #E8E8E8, #00D9FF);
+
   /* Borders & Dividers */
   --color-border: #444444;             /* Default border */
   --color-border-light: #555555;       /* Lighter border */

@@ -138,6 +138,30 @@ All metrics exceed targets by 2–25×:
 
 ---
 
+## ⚠️ Known Limitations
+
+**Hardware Integration (Phase 4):**
+- 🔴 **Expansion selection is MANUAL** - You must select your expansion in Maschine GUI first. The app cannot load expansions programmatically (no MIDI API exists).
+- 🔴 **VST3 not supported** - VST3 program change is broken (VST3 spec issue, not specific to Maschine). Use VST2 or AU plugin instead.
+- 🟡 **~26-30ms MIDI latency** - Hardware limitation. Configure MIDI offset in Maschine if needed.
+- 🟡 **Multi-channel routing requires setup** - Manual Maschine configuration needed for multi-sound playback.
+
+**What This Means:**
+1. Generate pattern in app ✅
+2. Preview pattern in app player ✅
+3. **Manually select expansion in Maschine GUI** ⚠️
+4. Send pattern to hardware ✅
+
+**What You Can Do Instead:**
+- Export pattern to JSON or MIDI file
+- Copy pattern data to clipboard
+- Integrate with external expansion loaders
+- Use standalone app preview without hardware
+
+**[Full documentation →](docs/PHASE_4_REVISED_APPROACH.md)**
+
+---
+
 ## 🛠️ System Requirements
 
 | Requirement | Minimum | Recommended |
@@ -162,19 +186,28 @@ All metrics exceed targets by 2–25×:
 
 ## 🗺️ Roadmap
 
-### **Phase 1: MVP** ✅ (Current)
+### **Phase 1: MVP** ✅
 - ✅ Pattern generation (5 styles)
 - ✅ Expansions library (114 items)
 - ✅ Project guides (6 steps)
 - ✅ Native macOS app
 - ✅ Full test coverage
 
-### **Phase 2: Hardware & Platforms** (Q1 2027)
-- 🔄 Real Maschine hardware testing
+### **Phase 4: Realistic MIDI Integration** 🔄 (Current)
+- 🔄 USB hardware detection (5s polling)
+- 🔄 MIDI pattern playback (notes 36-51 mapping)
+- 🔄 Local pattern player preview (Web Audio synthesis)
+- 🔄 Pattern export (JSON/MIDI/text formats)
+- ⚠️ **User-manual expansion selection** (not automated)
+
+**[Phase 4 Details →](docs/PHASE_4_REVISED_APPROACH.md)** | **[Implementation Plan →](REFACTORING_CHECKLIST.md)**
+
+### **Phase 2: Hardware & Platforms** (Future)
+- 🔄 Real Maschine hardware testing & validation
 - 🔄 Windows & Linux builds
 - 🔄 ARM/M1 support
 
-### **Phase 3: Cloud & Community** (Q2 2027)
+### **Phase 3: Cloud & Community** (Future)
 - 📋 Cloud sync for patterns
 - 👥 User accounts
 - 🔗 Pattern sharing
