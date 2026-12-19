@@ -21,7 +21,7 @@
 }
 
 .conversation::-webkit-scrollbar-thumb:hover {
-  background-color: #EC3013;
+  background-color: #ec3013;
 }
 
 .message {
@@ -60,7 +60,7 @@
 }
 
 .message.user .messageContent {
-  background-color: #EC3013;
+  background-color: #ec3013;
   color: #fff;
   font-weight: 500;
 }
@@ -91,7 +91,9 @@
 }
 
 @keyframes dots {
-  0%, 60%, 100% {
+  0%,
+  60%,
+  100% {
     opacity: 0.3;
   }
   30% {

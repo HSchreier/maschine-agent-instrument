@@ -1,6 +1,6 @@
-import { useState, useCallback } from 'react';
-import { useLocalStorage } from './useLocalStorage';
-import type { Pattern } from '../types';
+import { useState, useCallback } from "react";
+import { useLocalStorage } from "./useLocalStorage";
+import type { Pattern } from "../types";
 
 export interface PatternHistoryEntry {
   grid: number[][];
@@ -14,7 +14,10 @@ export interface PatternHistoryEntry {
 }
 
 export function usePatternHistory(maxSize: number = 5) {
-  const [history, setHistory] = useLocalStorage<PatternHistoryEntry[]>('pattern-history', []);
+  const [history, setHistory] = useLocalStorage<PatternHistoryEntry[]>(
+    "pattern-history",
+    [],
+  );
   const [currentIndex, setCurrentIndex] = useState(-1);
 
   const addPattern = useCallback(
@@ -43,7 +46,7 @@ export function usePatternHistory(maxSize: number = 5) {
         return updated;
       });
     },
-    [currentIndex, maxSize, setHistory]
+    [currentIndex, maxSize, setHistory],
   );
 
   const undo = useCallback((): PatternHistoryEntry | null => {

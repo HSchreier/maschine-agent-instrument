@@ -21,7 +21,7 @@
 
 .inputField:focus {
   outline: none;
-  border-color: #EC3013;
+  border-color: #ec3013;
   box-shadow: 0 0 0 2px rgba(236, 48, 19, 0.2);
 }
 
@@ -36,7 +36,7 @@
 }
 
 .sendButton {
-  background-color: #EC3013;
+  background-color: #ec3013;
   border: none;
   color: #fff;
   width: 36px;
@@ -68,6 +68,6 @@
 }
 
 .sendButton:focus-visible {
-  outline: 2px solid #EC3013;
+  outline: 2px solid #ec3013;
   outline-offset: 2px;
 }

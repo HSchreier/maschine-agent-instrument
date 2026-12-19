@@ -5,7 +5,7 @@
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background-color: #EC3013;
+  background-color: #ec3013;
   border: none;
   color: #fff;
   font-size: 24px;
@@ -29,7 +29,7 @@
 }
 
 .button:focus-visible {
-  outline: 2px solid #EC3013;
+  outline: 2px solid #ec3013;
   outline-offset: 2px;
 }
 

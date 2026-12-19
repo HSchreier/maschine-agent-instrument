@@ -1,14 +1,18 @@
-import type { ReactNode } from 'react';
-import './Layout.css';
+import type { ReactNode } from "react";
+import "./Layout.css";
 
 interface LayoutProps {
   children: ReactNode;
-  currentPage?: 'generator' | 'expansions' | 'guide';
-  onPageChange?: (page: 'generator' | 'expansions' | 'guide') => void;
+  currentPage?: "generator" | "expansions" | "guide";
+  onPageChange?: (page: "generator" | "expansions" | "guide") => void;
 }
 
-export function Layout({ children, currentPage = 'generator', onPageChange }: LayoutProps) {
-  const handleNavClick = (page: 'generator' | 'expansions' | 'guide') => {
+export function Layout({
+  children,
+  currentPage = "generator",
+  onPageChange,
+}: LayoutProps) {
+  const handleNavClick = (page: "generator" | "expansions" | "guide") => {
     onPageChange?.(page);
   };
 
@@ -19,20 +23,20 @@ export function Layout({ children, currentPage = 'generator', onPageChange }: La
           <h1 className="header-title">🎛️ MAI</h1>
           <nav className="header-nav">
             <button
-              className={`nav-link ${currentPage === 'generator' ? 'active' : ''}`}
-              onClick={() => handleNavClick('generator')}
+              className={`nav-link ${currentPage === "generator" ? "active" : ""}`}
+              onClick={() => handleNavClick("generator")}
             >
               Generator
             </button>
             <button
-              className={`nav-link ${currentPage === 'expansions' ? 'active' : ''}`}
-              onClick={() => handleNavClick('expansions')}
+              className={`nav-link ${currentPage === "expansions" ? "active" : ""}`}
+              onClick={() => handleNavClick("expansions")}
             >
               Expansions
             </button>
             <button
-              className={`nav-link ${currentPage === 'guide' ? 'active' : ''}`}
-              onClick={() => handleNavClick('guide')}
+              className={`nav-link ${currentPage === "guide" ? "active" : ""}`}
+              onClick={() => handleNavClick("guide")}
             >
               Guide
             </button>
@@ -41,9 +45,7 @@ export function Layout({ children, currentPage = 'generator', onPageChange }: La
       </header>
 
       <main className="layout-main">
-        <div className="main-container">
-          {children}
-        </div>
+        <div className="main-container">{children}</div>
       </main>
 
       <footer className="layout-footer">

@@ -1,6 +1,6 @@
-import type { Pattern } from '../../types';
-import { GridCell } from './GridCell';
-import styles from './PatternGrid.module.css';
+import type { Pattern } from "../../types";
+import { GridCell } from "./GridCell";
+import styles from "./PatternGrid.module.css";
 
 export interface PatternGridProps {
   pattern: Pattern | null;
@@ -9,7 +9,12 @@ export interface PatternGridProps {
   onClearRow?: (row: number) => void;
 }
 
-export function PatternGrid({ pattern, isLoading, onCellChange, onClearRow }: PatternGridProps) {
+export function PatternGrid({
+  pattern,
+  isLoading,
+  onCellChange,
+  onClearRow,
+}: PatternGridProps) {
   if (isLoading) {
     return (
       <div className={styles.patternGrid}>

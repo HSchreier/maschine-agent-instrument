@@ -1,17 +1,20 @@
-import { useRef, useEffect } from 'react';
-import styles from './ClaudeControlPanel.module.css';
-import { ClaudeChat } from './ClaudeChat';
-import { ClaudeInput } from './ClaudeInput';
-import { useClaudeChat } from '../../hooks/useClaudeChat';
+import { useRef, useEffect } from "react";
+import styles from "./ClaudeControlPanel.module.css";
+import { ClaudeChat } from "./ClaudeChat";
+import { ClaudeInput } from "./ClaudeInput";
+import { useClaudeChat } from "../../hooks/useClaudeChat";
 
-export type ConnectionState = 'thinking' | 'connected' | 'error';
+export type ConnectionState = "thinking" | "connected" | "error";
 
 interface ClaudeControlPanelProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-export function ClaudeControlPanel({ isOpen, onClose }: ClaudeControlPanelProps) {
+export function ClaudeControlPanel({
+  isOpen,
+  onClose,
+}: ClaudeControlPanelProps) {
   const { messages, isLoading, error, sendMessage } = useClaudeChat();
   const panelRef = useRef<HTMLDivElement | null>(null);
   const conversationRef = useRef<HTMLDivElement | null>(null);
@@ -24,18 +27,22 @@ export function ClaudeControlPanel({ isOpen, onClose }: ClaudeControlPanelProps)
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === "Escape") {
         onClose();
       }
     };
 
     if (isOpen) {
-      document.addEventListener('keydown', handleKeyDown);
-      return () => document.removeEventListener('keydown', handleKeyDown);
+      document.addEventListener("keydown", handleKeyDown);
+      return () => document.removeEventListener("keydown", handleKeyDown);
     }
   }, [isOpen, onClose]);
 
-  const connectionState: ConnectionState = error ? 'error' : isLoading ? 'thinking' : 'connected';
+  const connectionState: ConnectionState = error
+    ? "error"
+    : isLoading
+      ? "thinking"
+      : "connected";
 
   const handleSendMessage = async (prompt: string) => {
     await sendMessage(prompt);
@@ -44,14 +51,14 @@ export function ClaudeControlPanel({ isOpen, onClose }: ClaudeControlPanelProps)
   return (
     <>
       <div
-        className={`${styles.overlay} ${isOpen ? styles.overlayActive : ''}`}
+        className={`${styles.overlay} ${isOpen ? styles.overlayActive : ""}`}
         onClick={onClose}
         aria-hidden={!isOpen}
       />
 
       <div
         ref={panelRef}
-        className={`${styles.panel} ${isOpen ? styles.panelOpen : ''}`}
+        className={`${styles.panel} ${isOpen ? styles.panelOpen : ""}`}
         role="complementary"
         aria-label="Ask Claude panel"
         aria-hidden={!isOpen}
@@ -61,9 +68,9 @@ export function ClaudeControlPanel({ isOpen, onClose }: ClaudeControlPanelProps)
           <div className={styles.statusBadge} data-state={connectionState}>
             <div className={styles.statusDot} />
             <span>
-              {connectionState === 'thinking' && 'Thinking…'}
-              {connectionState === 'connected' && 'Connected'}
-              {connectionState === 'error' && 'Error'}
+              {connectionState === "thinking" && "Thinking…"}
+              {connectionState === "connected" && "Connected"}
+              {connectionState === "error" && "Error"}
             </span>
           </div>
           <button
@@ -85,7 +92,7 @@ export function ClaudeControlPanel({ isOpen, onClose }: ClaudeControlPanelProps)
         <ClaudeInput
           onSendMessage={handleSendMessage}
           isLoading={isLoading}
-          disabled={connectionState === 'error'}
+          disabled={connectionState === "error"}
         />
       </div>
     </>

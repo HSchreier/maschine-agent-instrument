@@ -1,16 +1,16 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
-import './Button.css';
+import type { ButtonHTMLAttributes, ReactNode } from "react";
+import "./Button.css";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'tertiary';
-  size?: 'sm' | 'md' | 'lg';
+  variant?: "primary" | "secondary" | "tertiary";
+  size?: "sm" | "md" | "lg";
   children: ReactNode;
   isLoading?: boolean;
 }
 
 export function Button({
-  variant = 'primary',
-  size = 'md',
+  variant = "primary",
+  size = "md",
   isLoading = false,
   disabled,
   children,
@@ -22,7 +22,7 @@ export function Button({
       disabled={disabled || isLoading}
       {...props}
     >
-      {isLoading ? '⏳ Loading...' : children}
+      {isLoading ? "⏳ Loading..." : children}
     </button>
   );
 }

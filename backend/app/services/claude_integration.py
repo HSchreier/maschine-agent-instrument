@@ -2,7 +2,7 @@
 
 import os
 import logging
-from typing import Optional
+from typing import Optional, Any
 from dataclasses import dataclass, asdict
 from datetime import datetime
 
@@ -35,7 +35,6 @@ class ClaudeIntegrationService:
         """Initialize Claude service."""
         self.api_key = os.getenv("ANTHROPIC_API_KEY", "")
         self.model = "claude-opus-5"  # Latest Claude model
-        self.temperature = 0.7
         self.max_tokens = 1000
         self.pattern_parser = PatternParser()
 
@@ -79,7 +78,11 @@ class ClaudeIntegrationService:
             ]
 
             # System prompt for pattern generation
-            system_prompt = """You are Claude, a music production assistant helping users create drum patterns in Native Instruments Maschine.
+            system_prompt = (
+                "You are Claude, a music production assistant helping users "
+                "create drum patterns in Native Instruments Maschine."
+            )
+            system_prompt += """
 
 You can help users:
 - Generate drum pattern ideas (kick, snare, hi-hat, percussion)
@@ -97,12 +100,16 @@ Keep responses concise and focused on actionable pattern advice."""
             response = client.messages.create(
                 model=self.model,
                 max_tokens=self.max_tokens,
-                temperature=self.temperature,
                 system=system_prompt,
-                messages=messages,
+                messages=messages,  # type: ignore
             )
 
-            return response.content[0].text
+            # Extract text from response
+            if response.content and len(response.content) > 0:
+                content = response.content[0]
+                if hasattr(content, "text"):
+                    return content.text  # type: ignore
+            return None
 
         except ImportError:
             logger.warning("anthropic package not installed, using mock response")
@@ -197,13 +204,25 @@ Keep responses concise and focused on actionable pattern advice."""
     def _generate_mock_response(self, user_message: str) -> str:
         """Generate mock Claude response for testing without API."""
         if "kick" in user_message.lower():
-            return "I'll create a solid 4-on-the-floor kick pattern with punchy hits on every beat. Perfect for house and techno styles."
+            return (
+                "I'll create a solid 4-on-the-floor kick pattern with punchy "
+                "hits on every beat. Perfect for house and techno styles."
+            )
         elif "snare" in user_message.lower():
-            return "Let's add some snappy snares on the 2 and 4, with ghost notes in between for movement."
+            return (
+                "Let's add some snappy snares on the 2 and 4, with ghost "
+                "notes in between for movement."
+            )
         elif "hat" in user_message.lower():
-            return "I'll program tight hi-hat rolls to build energy, switching between eighth and sixteenth notes."
+            return (
+                "I'll program tight hi-hat rolls to build energy, switching "
+                "between eighth and sixteenth notes."
+            )
         else:
-            return "Great pattern idea! I'll create a variation that combines the elements you described. Ready to send to Maschine?"
+            return (
+                "Great pattern idea! I'll create a variation that combines "
+                "the elements you described. Ready to send to Maschine?"
+            )
 
     def validate_api_key(self) -> bool:
         """Check if Claude API is properly configured."""

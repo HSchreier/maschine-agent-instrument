@@ -1,7 +1,7 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from "react";
 
 export interface HardwareStatusData {
-  status: 'connected' | 'disconnected' | 'not_found' | 'searching';
+  status: "connected" | "disconnected" | "not_found" | "searching";
   connected: boolean;
   deviceName: string;
   lastSeen: string | null;
@@ -10,12 +10,12 @@ export interface HardwareStatusData {
 }
 
 const DEFAULT_STATUS: HardwareStatusData = {
-  status: 'searching',
+  status: "searching",
   connected: false,
-  deviceName: '',
+  deviceName: "",
   lastSeen: null,
   deviceCount: 0,
-  message: 'Searching for Maschine...',
+  message: "Searching for Maschine...",
 };
 
 /**
@@ -29,24 +29,26 @@ export function useHardwareStatus() {
 
   const fetchStatus = useCallback(async () => {
     try {
-      const response = await fetch('http://127.0.0.1:8765/api/v1/hardware/status');
+      const response = await fetch(
+        "http://127.0.0.1:8765/api/v1/hardware/status",
+      );
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
       const data = await response.json();
 
       setStatus({
-        status: data.status || 'not_found',
+        status: data.status || "not_found",
         connected: data.connected || false,
-        deviceName: data.devices?.[0]?.name || '',
+        deviceName: data.devices?.[0]?.name || "",
         lastSeen: data.devices?.[0]?.last_seen || null,
         deviceCount: data.device_count || 0,
-        message: data.message || 'Unknown status',
+        message: data.message || "Unknown status",
       });
 
       setError(null);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Connection error');
-      setStatus(prev => ({ ...prev, status: 'not_found' }));
+      setError(err instanceof Error ? err.message : "Connection error");
+      setStatus((prev) => ({ ...prev, status: "not_found" }));
     } finally {
       setIsLoading(false);
     }

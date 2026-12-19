@@ -1,6 +1,6 @@
-import type { SelectHTMLAttributes } from 'react';
-import { useId } from 'react';
-import './Select.css';
+import type { SelectHTMLAttributes } from "react";
+import { useId } from "react";
+import "./Select.css";
 
 export interface SelectOption {
   value: string | number;
@@ -37,7 +37,7 @@ export function Select({
       <div className="select-container">
         <select
           id={selectId}
-          className={`select ${error ? 'select--error' : ''}`}
+          className={`select ${error ? "select--error" : ""}`}
           {...props}
         >
           {placeholder && <option value="">{placeholder}</option>}
@@ -50,7 +50,9 @@ export function Select({
         <span className="select-arrow">▼</span>
       </div>
       {error && <span className="select-error">{error}</span>}
-      {helperText && !error && <span className="select-helper">{helperText}</span>}
+      {helperText && !error && (
+        <span className="select-helper">{helperText}</span>
+      )}
     </div>
   );
 }

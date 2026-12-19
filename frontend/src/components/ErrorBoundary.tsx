@@ -1,6 +1,6 @@
-import React from 'react';
-import { errorService, ErrorCode } from '../services/errorService';
-import { ErrorAlert } from './common/ErrorAlert';
+import React from "react";
+import { errorService, ErrorCode } from "../services/errorService";
+import { ErrorAlert } from "./common/ErrorAlert";
 
 interface Props {
   children: React.ReactNode;
@@ -44,7 +44,7 @@ export class ErrorBoundary extends React.Component<Props, State> {
     });
 
     // Log to console for debugging
-    console.error('ErrorBoundary caught error:', error, errorInfo);
+    console.error("ErrorBoundary caught error:", error, errorInfo);
   }
 
   handleReset = () => {
@@ -58,27 +58,51 @@ export class ErrorBoundary extends React.Component<Props, State> {
   render() {
     if (this.state.hasError && this.state.error) {
       return (
-        <div style={{ padding: '20px', maxWidth: '600px', margin: '0 auto' }}>
+        <div style={{ padding: "20px", maxWidth: "600px", margin: "0 auto" }}>
           <ErrorAlert
             type="error"
             title="Unexpected Error"
-            message={this.state.error.message || 'An unexpected error occurred. Try restarting the app.'}
+            message={
+              this.state.error.message ||
+              "An unexpected error occurred. Try restarting the app."
+            }
             actions={[
-              { label: 'Try Again', onClick: this.handleReset, variant: 'primary' },
+              {
+                label: "Try Again",
+                onClick: this.handleReset,
+                variant: "primary",
+              },
             ]}
           />
 
           {import.meta.env.DEV && this.state.errorInfo && (
-            <details style={{ marginTop: '20px', whiteSpace: 'pre-wrap', fontSize: '12px' }}>
-              <summary style={{ cursor: 'pointer', fontWeight: 'bold' }}>
+            <details
+              style={{
+                marginTop: "20px",
+                whiteSpace: "pre-wrap",
+                fontSize: "12px",
+              }}
+            >
+              <summary style={{ cursor: "pointer", fontWeight: "bold" }}>
                 Technical Details (Development Only)
               </summary>
-              <div style={{ marginTop: '10px', background: '#f5f5f5', padding: '10px', borderRadius: '4px' }}>
+              <div
+                style={{
+                  marginTop: "10px",
+                  background: "#f5f5f5",
+                  padding: "10px",
+                  borderRadius: "4px",
+                }}
+              >
                 <div>Message: {this.state.error?.message}</div>
-                <div style={{ marginTop: '10px' }}>Stack:</div>
-                <div style={{ color: '#d32f2f' }}>{this.state.error?.stack}</div>
-                <div style={{ marginTop: '10px' }}>Component Stack:</div>
-                <div style={{ color: '#1976d2' }}>{this.state.errorInfo.componentStack}</div>
+                <div style={{ marginTop: "10px" }}>Stack:</div>
+                <div style={{ color: "#d32f2f" }}>
+                  {this.state.error?.stack}
+                </div>
+                <div style={{ marginTop: "10px" }}>Component Stack:</div>
+                <div style={{ color: "#1976d2" }}>
+                  {this.state.errorInfo.componentStack}
+                </div>
               </div>
             </details>
           )}

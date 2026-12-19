@@ -1,5 +1,5 @@
-import type { Pattern, Expansion } from '../../types';
-import styles from './PatternInfo.module.css';
+import type { Pattern, Expansion } from "../../types";
+import styles from "./PatternInfo.module.css";
 
 export interface PatternInfoProps {
   pattern: Pattern | null;
@@ -12,7 +12,7 @@ export function PatternInfo({ pattern, expansion }: PatternInfoProps) {
   }
 
   const { style, tempo, seed } = pattern;
-  const seedDisplay = typeof seed === 'number' ? String(seed) : seed;
+  const seedDisplay = typeof seed === "number" ? String(seed) : seed;
 
   return (
     <div className={styles.patternInfo}>
@@ -29,7 +29,9 @@ export function PatternInfo({ pattern, expansion }: PatternInfoProps) {
 
         <div className={styles.infoItem}>
           <div className={styles.label}>Seed</div>
-          <div className={styles.value} title={seedDisplay}>{seedDisplay}</div>
+          <div className={styles.value} title={seedDisplay}>
+            {seedDisplay}
+          </div>
         </div>
 
         <div className={styles.infoItem}>

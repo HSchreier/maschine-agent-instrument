@@ -1,4 +1,4 @@
-import type { Pattern } from '../types';
+import type { Pattern } from "../types";
 
 interface MIDIEvent {
   deltaTime: number;
@@ -10,24 +10,32 @@ interface MIDIEvent {
   value?: number;
 }
 
-export function exportPatternToMIDI(pattern: Pattern, filename: string = 'pattern.mid') {
+export function exportPatternToMIDI(
+  pattern: Pattern,
+  filename: string = "pattern.mid",
+) {
   const events: MIDIEvent[] = [];
   const ppq = 480; // Pulses per quarter note
   const bpm = pattern.tempo;
   const beatDuration = 60000 / bpm; // ms per beat
-  const stepDuration = (beatDuration / 4) * ppq / 1000; // in PPQ
+  const stepDuration = ((beatDuration / 4) * ppq) / 1000; // in PPQ
 
   // Set tempo
   const tempoBytes = numberTo3Bytes(Math.round(60000000 / bpm));
   events.push({
     deltaTime: 0,
-    eventType: 0xFF,
+    eventType: 0xff,
     channel: 0x51,
     value: tempoBytes,
   });
 
   // Add notes from grid
-  const noteOnEvents: { time: number; note: number; velocity: number; channel: number }[] = [];
+  const noteOnEvents: {
+    time: number;
+    note: number;
+    velocity: number;
+    channel: number;
+  }[] = [];
   const noteOffEvents: { time: number; note: number; channel: number }[] = [];
 
   pattern.grid.forEach((row, rowIdx) => {
@@ -36,20 +44,26 @@ export function exportPatternToMIDI(pattern: Pattern, filename: string = 'patter
       const time = colIdx * stepDuration;
       if (velocity > 0) {
         noteOnEvents.push({ time, note, velocity, channel: 0 });
-        noteOffEvents.push({ time: time + stepDuration * 0.9, note, channel: 0 });
+        noteOffEvents.push({
+          time: time + stepDuration * 0.9,
+          note,
+          channel: 0,
+        });
       }
     });
   });
 
   // Sort and convert to delta times
-  const allEvents = [...noteOnEvents, ...noteOffEvents].sort((a, b) => a.time - b.time);
+  const allEvents = [...noteOnEvents, ...noteOffEvents].sort(
+    (a, b) => a.time - b.time,
+  );
   let currentTime = 0;
 
   allEvents.forEach((event: any) => {
     const deltaTime = Math.round(event.time - currentTime);
     currentTime = event.time;
 
-    if ('velocity' in event) {
+    if ("velocity" in event) {
       // Note on
       events.push({
         deltaTime,
@@ -73,8 +87,8 @@ export function exportPatternToMIDI(pattern: Pattern, filename: string = 'patter
   // End of track
   events.push({
     deltaTime: 0,
-    eventType: 0xFF,
-    channel: 0x2F,
+    eventType: 0xff,
+    channel: 0x2f,
   });
 
   const midiBuffer = buildMIDIFile(events, ppq);
@@ -82,14 +96,16 @@ export function exportPatternToMIDI(pattern: Pattern, filename: string = 'patter
 }
 
 function numberTo3Bytes(num: number): number {
-  return (((num >> 16) & 0xFF) << 16) | ((num >> 8) & 0xFF) << 8 | (num & 0xFF);
+  return (
+    (((num >> 16) & 0xff) << 16) | (((num >> 8) & 0xff) << 8) | (num & 0xff)
+  );
 }
 
 function buildMIDIFile(events: MIDIEvent[], ppq: number): ArrayBuffer {
   const writer = new MIDIWriter();
 
   // Header chunk
-  writer.writeString('MThd'); // Chunk type
+  writer.writeString("MThd"); // Chunk type
   writer.writeInt32(6); // Chunk length
   writer.writeInt16(0); // Format type (0 = single track)
   writer.writeInt16(1); // Number of tracks
@@ -97,7 +113,7 @@ function buildMIDIFile(events: MIDIEvent[], ppq: number): ArrayBuffer {
 
   // Track chunk
   const trackData = encodeTrackEvents(events);
-  writer.writeString('MTrk'); // Chunk type
+  writer.writeString("MTrk"); // Chunk type
   writer.writeInt32(trackData.length); // Chunk length
   writer.writeBytes(trackData);
 
@@ -107,21 +123,21 @@ function buildMIDIFile(events: MIDIEvent[], ppq: number): ArrayBuffer {
 function encodeTrackEvents(events: MIDIEvent[]): Uint8Array {
   const data: number[] = [];
 
-  events.forEach(event => {
+  events.forEach((event) => {
     // Write variable length quantity for delta time
     data.push(...encodeVLQ(event.deltaTime));
 
-    if (event.eventType === 0xFF) {
+    if (event.eventType === 0xff) {
       // Meta event
-      data.push(0xFF);
+      data.push(0xff);
       data.push(event.channel);
       if (event.channel === 0x51 && event.value) {
         // Set tempo
         data.push(3);
-        data.push((event.value >> 16) & 0xFF);
-        data.push((event.value >> 8) & 0xFF);
-        data.push(event.value & 0xFF);
-      } else if (event.channel === 0x2F) {
+        data.push((event.value >> 16) & 0xff);
+        data.push((event.value >> 8) & 0xff);
+        data.push(event.value & 0xff);
+      } else if (event.channel === 0x2f) {
         // End of track
         data.push(0);
       }
@@ -138,12 +154,12 @@ function encodeTrackEvents(events: MIDIEvent[]): Uint8Array {
 
 function encodeVLQ(value: number): number[] {
   const bytes: number[] = [];
-  let v = value & 0x7F;
+  let v = value & 0x7f;
   value >>= 7;
 
   while (value > 0) {
     bytes.unshift(v | 0x80);
-    v = value & 0x7F;
+    v = value & 0x7f;
     value >>= 7;
   }
 
@@ -165,15 +181,15 @@ class MIDIWriter {
   }
 
   writeInt16(value: number) {
-    this.data.push((value >> 8) & 0xFF);
-    this.data.push(value & 0xFF);
+    this.data.push((value >> 8) & 0xff);
+    this.data.push(value & 0xff);
   }
 
   writeInt32(value: number) {
-    this.data.push((value >> 24) & 0xFF);
-    this.data.push((value >> 16) & 0xFF);
-    this.data.push((value >> 8) & 0xFF);
-    this.data.push(value & 0xFF);
+    this.data.push((value >> 24) & 0xff);
+    this.data.push((value >> 16) & 0xff);
+    this.data.push((value >> 8) & 0xff);
+    this.data.push(value & 0xff);
   }
 
   writeBytes(bytes: Uint8Array) {
@@ -186,9 +202,9 @@ class MIDIWriter {
 }
 
 function downloadFile(buffer: ArrayBuffer, filename: string) {
-  const blob = new Blob([buffer], { type: 'audio/midi' });
+  const blob = new Blob([buffer], { type: "audio/midi" });
   const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
+  const link = document.createElement("a");
   link.href = url;
   link.download = filename;
   document.body.appendChild(link);

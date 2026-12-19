@@ -5,9 +5,10 @@
 
 /* ========== API & Backend ========== */
 
-export type StyleEnum = 'techno' | 'house' | 'tech_house' | 'minimal' | 'dnb';
-export type TemplateEnum = 'standard' | 'minimal' | 'hip-hop' | 'ambient' | 'experimental';
-export type BassSynthEnum = 'electric' | 'acoustic' | 'synth' | 'wavetable';
+export type StyleEnum = "techno" | "house" | "tech_house" | "minimal" | "dnb";
+export type TemplateEnum =
+  "standard" | "minimal" | "hip-hop" | "ambient" | "experimental";
+export type BassSynthEnum = "electric" | "acoustic" | "synth" | "wavetable";
 
 export interface Pattern {
   style: StyleEnum;
@@ -16,7 +17,7 @@ export interface Pattern {
   template?: TemplateEnum;
   bass_synth?: BassSynthEnum;
   instruments: string[];
-  grid: number[][];  // 8 rows × 16 columns (8 instruments × 16 steps)
+  grid: number[][]; // 8 rows × 16 columns (8 instruments × 16 steps)
 }
 
 export interface GenerateRequest {
@@ -28,12 +29,12 @@ export interface GenerateRequest {
 }
 
 export interface StatusResponse {
-  status: 'ok';
+  status: "ok";
 }
 
 /* ========== Expansions Library ========== */
 
-export type ExpansionStatus = 'installed' | 'owned' | 'available';
+export type ExpansionStatus = "installed" | "owned" | "available";
 
 export interface Expansion {
   id: string;
@@ -63,7 +64,7 @@ export interface LibraryPresetsResponse {
 export interface GuideStep {
   step_number: number;
   title: string;
-  content: string;  // HTML
+  content: string; // HTML
   action: string;
   details: Record<string, string>;
 }
@@ -114,17 +115,23 @@ export interface LibraryState {
 /* ========== Constants ========== */
 
 export const INSTRUMENTS = [
-  'kick',
-  'snare',
-  'clap',
-  'tom',
-  'perc',
-  'closed_hat',
-  'open_hat',
-  'bass',
+  "kick",
+  "snare",
+  "clap",
+  "tom",
+  "perc",
+  "closed_hat",
+  "open_hat",
+  "bass",
 ] as const;
 
-export const STYLES: StyleEnum[] = ['techno', 'house', 'tech_house', 'minimal', 'dnb'];
+export const STYLES: StyleEnum[] = [
+  "techno",
+  "house",
+  "tech_house",
+  "minimal",
+  "dnb",
+];
 
 export const TEMPO_MIN = 20;
 export const TEMPO_MAX = 300;
@@ -136,8 +143,8 @@ export const VELOCITY_CHOICES = [70, 90, 110, 120] as const;
 /* ========== Component Props ========== */
 
 export interface ButtonProps {
-  variant?: 'primary' | 'secondary' | 'danger';
-  size?: 'sm' | 'md' | 'lg';
+  variant?: "primary" | "secondary" | "danger";
+  size?: "sm" | "md" | "lg";
   disabled?: boolean;
   loading?: boolean;
   onClick?: () => void;
@@ -148,7 +155,7 @@ export interface ButtonProps {
 }
 
 export interface InputProps {
-  type?: 'text' | 'number' | 'email' | 'password';
+  type?: "text" | "number" | "email" | "password";
   value?: string | number;
   onChange?: (value: string | number) => void;
   label?: string;
@@ -188,7 +195,7 @@ export interface ModalProps {
   open: boolean;
   onClose?: () => void;
   title?: string;
-  size?: 'sm' | 'md' | 'lg';
+  size?: "sm" | "md" | "lg";
   children: React.ReactNode;
   className?: string;
   closeButton?: boolean;
@@ -227,25 +234,25 @@ export interface ApiError {
 }
 
 export class NetworkError extends Error {
-  constructor(message = 'Network request failed') {
+  constructor(message = "Network request failed") {
     super(message);
-    this.name = 'NetworkError';
+    this.name = "NetworkError";
   }
 }
 
 export class ValidationError extends Error {
-  constructor(message = 'Validation failed') {
+  constructor(message = "Validation failed") {
     super(message);
-    this.name = 'ValidationError';
+    this.name = "ValidationError";
   }
 }
 
 export class ServerError extends Error {
   public statusCode: number;
 
-  constructor(statusCode: number, message = 'Server error') {
+  constructor(statusCode: number, message = "Server error") {
     super(message);
-    this.name = 'ServerError';
+    this.name = "ServerError";
     this.statusCode = statusCode;
   }
 }

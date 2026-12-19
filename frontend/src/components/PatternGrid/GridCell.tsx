@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import styles from './GridCell.module.css';
+import { useState } from "react";
+import styles from "./GridCell.module.css";
 
 export interface GridCellProps {
   velocity: number;
@@ -8,20 +8,28 @@ export interface GridCellProps {
   onVelocityChange?: (rowIdx: number, colIdx: number, velocity: number) => void;
 }
 
-export function GridCell({ velocity, rowIdx, colIdx, onVelocityChange }: GridCellProps) {
+export function GridCell({
+  velocity,
+  rowIdx,
+  colIdx,
+  onVelocityChange,
+}: GridCellProps) {
   const [isDragging, setIsDragging] = useState(false);
   const [hoverVelocity, setHoverVelocity] = useState<number | null>(null);
 
-  const displayVelocity = isDragging || hoverVelocity !== null ? (hoverVelocity ?? velocity) : velocity;
+  const displayVelocity =
+    isDragging || hoverVelocity !== null
+      ? (hoverVelocity ?? velocity)
+      : velocity;
   const opacity = displayVelocity / 127;
   const isActive = displayVelocity > 0;
 
   // Velocity coloring: high (red), medium (orange), low (dark), off (gray)
   const getColor = () => {
-    if (!isActive) return '#3a3a3a';
-    if (displayVelocity >= 100) return '#EC3013'; // bright red
-    if (displayVelocity >= 60) return '#ba2010'; // medium red
-    return '#8b1707'; // dark red
+    if (!isActive) return "#3a3a3a";
+    if (displayVelocity >= 100) return "#EC3013"; // bright red
+    if (displayVelocity >= 60) return "#ba2010"; // medium red
+    return "#8b1707"; // dark red
   };
 
   const handleMouseDown = (e: React.MouseEvent) => {
@@ -78,11 +86,11 @@ export function GridCell({ velocity, rowIdx, colIdx, onVelocityChange }: GridCel
 
   return (
     <div
-      className={`${styles.gridCell} ${isActive ? styles.active : styles.inactive} ${isDragging ? styles.dragging : ''}`}
+      className={`${styles.gridCell} ${isActive ? styles.active : styles.inactive} ${isDragging ? styles.dragging : ""}`}
       style={{
         backgroundColor: getColor(),
         opacity: isActive ? Math.max(0.4, opacity) : 0.15,
-        cursor: isDragging ? 'ns-resize' : 'pointer',
+        cursor: isDragging ? "ns-resize" : "pointer",
       }}
       data-row={rowIdx}
       data-col={colIdx}

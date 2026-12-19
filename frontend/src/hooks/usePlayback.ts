@@ -1,6 +1,6 @@
-import { useState, useCallback, useRef, useEffect } from 'react';
-import type { Pattern } from '../types';
-import { MidiSequencer, type SequencerState } from '../services/MidiSequencer';
+import { useState, useCallback, useRef, useEffect } from "react";
+import type { Pattern } from "../types";
+import { MidiSequencer, type SequencerState } from "../services/MidiSequencer";
 
 export interface PlaybackState {
   isPlaying: boolean;
@@ -31,13 +31,15 @@ export function usePlayback(pattern: Pattern | null) {
 
   const initAudioContext = useCallback(() => {
     if (audioContextRef.current) return;
-    const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
+    const audioContext = new (
+      window.AudioContext || (window as any).webkitAudioContext
+    )();
     audioContextRef.current = audioContext;
     sequencerRef.current = new MidiSequencer(audioContext);
 
     // Wire up sequencer callbacks
     sequencerRef.current.onStateChange((state: SequencerState) => {
-      setPlaybackState(prev => ({
+      setPlaybackState((prev) => ({
         ...prev,
         isPlaying: state.isPlaying,
         isPaused: state.isPaused,

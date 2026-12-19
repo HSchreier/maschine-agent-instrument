@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
-import styles from './Toast.module.css';
+import { useEffect, useState } from "react";
+import styles from "./Toast.module.css";
 
-export type ToastType = 'success' | 'error' | 'warning' | 'info';
+export type ToastType = "success" | "error" | "warning" | "info";
 
 export interface ToastMessage {
   id: string;
@@ -19,7 +19,7 @@ interface ToastProps {
 export function Toast({ messages, onDismiss }: ToastProps) {
   return (
     <div className={styles.container}>
-      {messages.map(toast => (
+      {messages.map((toast) => (
         <ToastItem key={toast.id} toast={toast} onDismiss={onDismiss} />
       ))}
     </div>
@@ -47,20 +47,20 @@ function ToastItem({ toast, onDismiss }: ToastItemProps) {
 
   const getIcon = () => {
     switch (toast.type) {
-      case 'success':
-        return '✅';
-      case 'error':
-        return '❌';
-      case 'warning':
-        return '⚠️';
-      case 'info':
-        return 'ℹ️';
+      case "success":
+        return "✅";
+      case "error":
+        return "❌";
+      case "warning":
+        return "⚠️";
+      case "info":
+        return "ℹ️";
     }
   };
 
   return (
     <div
-      className={`${styles.toast} ${styles[toast.type]} ${isExiting ? styles.exiting : ''}`}
+      className={`${styles.toast} ${styles[toast.type]} ${isExiting ? styles.exiting : ""}`}
       role="alert"
     >
       <div className={styles.icon}>{getIcon()}</div>
@@ -90,27 +90,27 @@ function ToastItem({ toast, onDismiss }: ToastItemProps) {
 export function useToast() {
   const [messages, setMessages] = useState<ToastMessage[]>([]);
 
-  const show = (toast: Omit<ToastMessage, 'id'>) => {
+  const show = (toast: Omit<ToastMessage, "id">) => {
     const id = `${Date.now()}-${Math.random()}`;
-    setMessages(prev => [...prev, { ...toast, id }]);
+    setMessages((prev) => [...prev, { ...toast, id }]);
     return id;
   };
 
   const dismiss = (id: string) => {
-    setMessages(prev => prev.filter(m => m.id !== id));
+    setMessages((prev) => prev.filter((m) => m.id !== id));
   };
 
   const success = (title: string, message?: string) =>
-    show({ type: 'success', title, message: message || '' });
+    show({ type: "success", title, message: message || "" });
 
   const error = (title: string, message?: string) =>
-    show({ type: 'error', title, message: message || '', duration: 6000 });
+    show({ type: "error", title, message: message || "", duration: 6000 });
 
   const warning = (title: string, message?: string) =>
-    show({ type: 'warning', title, message: message || '' });
+    show({ type: "warning", title, message: message || "" });
 
   const info = (title: string, message?: string) =>
-    show({ type: 'info', title, message: message || '' });
+    show({ type: "info", title, message: message || "" });
 
   return { messages, show, dismiss, success, error, warning, info };
 }

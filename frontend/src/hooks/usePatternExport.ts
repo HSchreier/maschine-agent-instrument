@@ -1,7 +1,7 @@
-import { useCallback, useState } from 'react';
-import type { Pattern } from '../types';
+import { useCallback, useState } from "react";
+import type { Pattern } from "../types";
 
-export type ExportFormat = 'json' | 'midi' | 'text';
+export type ExportFormat = "json" | "midi" | "text";
 
 export interface ExportResult {
   success: boolean;
@@ -23,18 +23,21 @@ export function usePatternExport() {
     async (pattern: Pattern): Promise<ExportResult> => {
       setIsExporting(true);
       try {
-        const response = await fetch('http://127.0.0.1:8765/api/v1/patterns/export/json', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(pattern),
-        });
+        const response = await fetch(
+          "http://127.0.0.1:8765/api/v1/patterns/export/json",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(pattern),
+          },
+        );
 
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
         const data = await response.text();
         const result: ExportResult = {
           success: true,
-          format: 'json',
+          format: "json",
           data,
           timestamp: Date.now(),
         };
@@ -44,8 +47,8 @@ export function usePatternExport() {
       } catch (error) {
         const result: ExportResult = {
           success: false,
-          format: 'json',
-          error: error instanceof Error ? error.message : 'Export failed',
+          format: "json",
+          error: error instanceof Error ? error.message : "Export failed",
           timestamp: Date.now(),
         };
         setLastExport(result);
@@ -54,25 +57,28 @@ export function usePatternExport() {
         setIsExporting(false);
       }
     },
-    []
+    [],
   );
 
   const exportMIDI = useCallback(
     async (pattern: Pattern): Promise<ExportResult> => {
       setIsExporting(true);
       try {
-        const response = await fetch('http://127.0.0.1:8765/api/v1/patterns/export/midi', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(pattern),
-        });
+        const response = await fetch(
+          "http://127.0.0.1:8765/api/v1/patterns/export/midi",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(pattern),
+          },
+        );
 
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
         const data = await response.arrayBuffer();
         const result: ExportResult = {
           success: true,
-          format: 'midi',
+          format: "midi",
           data,
           timestamp: Date.now(),
         };
@@ -82,8 +88,8 @@ export function usePatternExport() {
       } catch (error) {
         const result: ExportResult = {
           success: false,
-          format: 'midi',
-          error: error instanceof Error ? error.message : 'Export failed',
+          format: "midi",
+          error: error instanceof Error ? error.message : "Export failed",
           timestamp: Date.now(),
         };
         setLastExport(result);
@@ -92,25 +98,28 @@ export function usePatternExport() {
         setIsExporting(false);
       }
     },
-    []
+    [],
   );
 
   const exportText = useCallback(
     async (pattern: Pattern): Promise<ExportResult> => {
       setIsExporting(true);
       try {
-        const response = await fetch('http://127.0.0.1:8765/api/v1/patterns/export/text', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(pattern),
-        });
+        const response = await fetch(
+          "http://127.0.0.1:8765/api/v1/patterns/export/text",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(pattern),
+          },
+        );
 
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
         const data = await response.text();
         const result: ExportResult = {
           success: true,
-          format: 'text',
+          format: "text",
           data,
           timestamp: Date.now(),
         };
@@ -120,8 +129,8 @@ export function usePatternExport() {
       } catch (error) {
         const result: ExportResult = {
           success: false,
-          format: 'text',
-          error: error instanceof Error ? error.message : 'Export failed',
+          format: "text",
+          error: error instanceof Error ? error.message : "Export failed",
           timestamp: Date.now(),
         };
         setLastExport(result);
@@ -130,31 +139,34 @@ export function usePatternExport() {
         setIsExporting(false);
       }
     },
-    []
+    [],
   );
 
-  const copyToClipboard = useCallback(async (text: string): Promise<boolean> => {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch (error) {
-      console.error('Clipboard error:', error);
-      return false;
-    }
-  }, []);
+  const copyToClipboard = useCallback(
+    async (text: string): Promise<boolean> => {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (error) {
+        console.error("Clipboard error:", error);
+        return false;
+      }
+    },
+    [],
+  );
 
   const downloadFile = useCallback(
     (data: ArrayBuffer | string, filename: string, mimeType: string) => {
       let blob: Blob;
 
-      if (typeof data === 'string') {
+      if (typeof data === "string") {
         blob = new Blob([data], { type: mimeType });
       } else {
         blob = new Blob([data], { type: mimeType });
       }
 
       const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
+      const link = document.createElement("a");
       link.href = url;
       link.download = filename;
       document.body.appendChild(link);
@@ -162,7 +174,7 @@ export function usePatternExport() {
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
     },
-    []
+    [],
   );
 
   return {

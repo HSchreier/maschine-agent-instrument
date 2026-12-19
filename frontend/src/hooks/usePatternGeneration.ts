@@ -3,10 +3,10 @@
  * Manages pattern generation state and API calls
  */
 
-import { useState } from 'react';
-import { generatePattern } from '../services/api';
-import { handleApiError } from '../services/api';
-import type { GenerateRequest, Pattern } from '../types/index';
+import { useState } from "react";
+import { generatePattern } from "../services/api";
+import { handleApiError } from "../services/api";
+import type { GenerateRequest, Pattern } from "../types/index";
 
 export function usePatternGeneration() {
   const [pattern, setPattern] = useState<Pattern | null>(null);
@@ -22,7 +22,7 @@ export function usePatternGeneration() {
     } catch (err) {
       const errorMessage = handleApiError(err);
       setError(errorMessage);
-      console.error('Pattern generation failed:', errorMessage);
+      console.error("Pattern generation failed:", errorMessage);
     } finally {
       setLoading(false);
     }

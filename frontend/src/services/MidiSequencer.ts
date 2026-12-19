@@ -4,7 +4,7 @@
  * Supports any MIDI instrument and hardware integration
  */
 
-import type { Pattern } from '../types';
+import type { Pattern } from "../types";
 
 export interface SequencerState {
   isPlaying: boolean;
@@ -27,14 +27,14 @@ export interface MidiNote {
 
 // Standard MIDI drum note mapping (GM Level 1)
 export const DRUM_NOTE_MAP: Record<number, string> = {
-  36: 'kick',      // Bass Drum
-  38: 'snare',     // Acoustic Snare
-  42: 'closedHat', // Closed Hi-Hat
-  46: 'openHat',   // Open Hi-Hat
-  43: 'tom1',      // High Tom
-  45: 'tom2',      // Mid Tom
-  41: 'tom3',      // Low Tom
-  49: 'perc',      // Cymbal Crash
+  36: "kick", // Bass Drum
+  38: "snare", // Acoustic Snare
+  42: "closedHat", // Closed Hi-Hat
+  46: "openHat", // Open Hi-Hat
+  43: "tom1", // High Tom
+  45: "tom2", // Mid Tom
+  41: "tom3", // Low Tom
+  49: "perc", // Cymbal Crash
 };
 
 // Map row index to MIDI note
@@ -290,16 +290,43 @@ export class MidiSequencer {
         this.playSynth(gain, 150, 0.5, startTime, note.duration, true);
         break;
       case 38: // Snare
-        this.playNoise(gain, 'highpass', 2000, 0.3, startTime, note.duration * 0.4);
+        this.playNoise(
+          gain,
+          "highpass",
+          2000,
+          0.3,
+          startTime,
+          note.duration * 0.4,
+        );
         break;
       case 42: // Closed Hi-Hat
-        this.playNoise(gain, 'highpass', 7000, 0.15, startTime, note.duration * 0.15);
+        this.playNoise(
+          gain,
+          "highpass",
+          7000,
+          0.15,
+          startTime,
+          note.duration * 0.15,
+        );
         break;
       case 46: // Open Hi-Hat
-        this.playNoise(gain, 'highpass', 6000, 0.2, startTime, note.duration * 0.5);
+        this.playNoise(
+          gain,
+          "highpass",
+          6000,
+          0.2,
+          startTime,
+          note.duration * 0.5,
+        );
         break;
       default:
-        this.playSynth(gain, 300 + (note.note - 36) * 50, 0.2, startTime, note.duration);
+        this.playSynth(
+          gain,
+          300 + (note.note - 36) * 50,
+          0.2,
+          startTime,
+          note.duration,
+        );
     }
   }
 
@@ -310,12 +337,22 @@ export class MidiSequencer {
   /**
    * Play synth tone
    */
-  private playSynth(gain: GainNode, freq: number, vol: number, startTime: number, duration: number, pitchDecay = false) {
+  private playSynth(
+    gain: GainNode,
+    freq: number,
+    vol: number,
+    startTime: number,
+    duration: number,
+    pitchDecay = false,
+  ) {
     const osc = this.audioContext.createOscillator();
     osc.frequency.value = freq;
 
     if (pitchDecay) {
-      osc.frequency.exponentialRampToValueAtTime(0.01, startTime + duration * 0.5);
+      osc.frequency.exponentialRampToValueAtTime(
+        0.01,
+        startTime + duration * 0.5,
+      );
     }
 
     gain.gain.setValueAtTime(vol, startTime);
@@ -329,8 +366,19 @@ export class MidiSequencer {
   /**
    * Play noise
    */
-  private playNoise(gain: GainNode, type: BiquadFilterType, freq: number, vol: number, startTime: number, duration: number) {
-    const buffer = this.audioContext.createBuffer(1, this.audioContext.sampleRate * duration, this.audioContext.sampleRate);
+  private playNoise(
+    gain: GainNode,
+    type: BiquadFilterType,
+    freq: number,
+    vol: number,
+    startTime: number,
+    duration: number,
+  ) {
+    const buffer = this.audioContext.createBuffer(
+      1,
+      this.audioContext.sampleRate * duration,
+      this.audioContext.sampleRate,
+    );
     const data = buffer.getChannelData(0);
     for (let i = 0; i < buffer.length; i++) data[i] = Math.random() * 2 - 1;
 
@@ -353,7 +401,7 @@ export class MidiSequencer {
    * Stop all playing notes
    */
   private stopAllNotes() {
-    this.oscillators.forEach(osc => {
+    this.oscillators.forEach((osc) => {
       try {
         osc.stop();
       } catch {}

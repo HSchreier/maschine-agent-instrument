@@ -1,6 +1,6 @@
-import type { RefObject } from 'react';
-import styles from './ClaudeChat.module.css';
-import type { ChatMessage } from '../../hooks/useClaudeChat';
+import type { RefObject } from "react";
+import styles from "./ClaudeChat.module.css";
+import type { ChatMessage } from "../../hooks/useClaudeChat";
 
 interface ClaudeChatProps {
   messages: ChatMessage[];
@@ -8,10 +8,14 @@ interface ClaudeChatProps {
   conversationRef: RefObject<HTMLDivElement | null>;
 }
 
-export function ClaudeChat({ messages, isLoading, conversationRef }: ClaudeChatProps) {
+export function ClaudeChat({
+  messages,
+  isLoading,
+  conversationRef,
+}: ClaudeChatProps) {
   return (
     <div className={styles.conversation} ref={conversationRef}>
-      {messages.map(message => (
+      {messages.map((message) => (
         <div
           key={message.id}
           className={`${styles.message} ${styles[message.role]}`}

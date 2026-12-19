@@ -1,5 +1,5 @@
-import { useHardwareStatus } from '../../hooks/useHardwareStatus';
-import styles from './HardwareStatus.module.css';
+import { useHardwareStatus } from "../../hooks/useHardwareStatus";
+import styles from "./HardwareStatus.module.css";
 
 /**
  * Hardware Status Bar Component
@@ -10,16 +10,16 @@ export function HardwareStatus() {
   const { status, isConnected, isLoading } = useHardwareStatus();
 
   const getStatusIcon = () => {
-    if (isLoading) return '⟳';
-    if (isConnected) return '✅';
-    if (status.status === 'not_found') return '⭕';
-    return '❌';
+    if (isLoading) return "⟳";
+    if (isConnected) return "✅";
+    if (status.status === "not_found") return "⭕";
+    return "❌";
   };
 
   const getStatusClass = () => {
     if (isLoading) return styles.searching;
     if (isConnected) return styles.connected;
-    if (status.status === 'not_found') return styles.notFound;
+    if (status.status === "not_found") return styles.notFound;
     return styles.disconnected;
   };
 
@@ -33,10 +33,8 @@ export function HardwareStatus() {
           <span className={styles.deviceName}>{status.deviceName}</span>
         )}
 
-        {!isConnected && status.status === 'not_found' && (
-          <span className={styles.hint}>
-            • Plug in Maschine via USB
-          </span>
+        {!isConnected && status.status === "not_found" && (
+          <span className={styles.hint}>• Plug in Maschine via USB</span>
         )}
 
         {isConnected && (

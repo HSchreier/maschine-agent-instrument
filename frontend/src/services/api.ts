@@ -11,10 +11,10 @@ import type {
   LibraryPresetsResponse,
   GuideStep,
   GenerateGuideRequest,
-} from '../types/index';
+} from "../types/index";
 
 // Backend URL (local sidecar process)
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://127.0.0.1:8765';
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://127.0.0.1:8765";
 
 // Request timeout (10 seconds for sidecar startup + network)
 const REQUEST_TIMEOUT = 10000;
@@ -24,7 +24,7 @@ const REQUEST_TIMEOUT = 10000;
  */
 async function fetchWithTimeout<T>(
   url: string,
-  options: RequestInit = {}
+  options: RequestInit = {},
 ): Promise<T> {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT);
@@ -34,7 +34,7 @@ async function fetchWithTimeout<T>(
       ...options,
       signal: controller.signal,
       headers: {
-        'Content-Type': 'application/json',
+        "Content-Type": "application/json",
         ...options.headers,
       },
     });
@@ -42,7 +42,7 @@ async function fetchWithTimeout<T>(
     if (!response.ok) {
       const errorBody = await response.json().catch(() => ({}));
       throw new Error(
-        `HTTP ${response.status}: ${errorBody.detail || response.statusText}`
+        `HTTP ${response.status}: ${errorBody.detail || response.statusText}`,
       );
     }
 
@@ -58,22 +58,26 @@ async function fetchWithTimeout<T>(
 export async function checkStatus(retries = 3): Promise<StatusResponse> {
   for (let i = 0; i < retries; i++) {
     try {
-      return await fetchWithTimeout<StatusResponse>(`${BACKEND_URL}/api/v1/status`);
+      return await fetchWithTimeout<StatusResponse>(
+        `${BACKEND_URL}/api/v1/status`,
+      );
     } catch (err) {
       if (i === retries - 1) throw err;
       // Wait before retry (exponential backoff)
       await new Promise((r) => setTimeout(r, Math.pow(2, i) * 500));
     }
   }
-  throw new Error('Failed to connect to backend');
+  throw new Error("Failed to connect to backend");
 }
 
 /**
  * API: Generate Pattern
  */
-export async function generatePattern(request: GenerateRequest): Promise<Pattern> {
+export async function generatePattern(
+  request: GenerateRequest,
+): Promise<Pattern> {
   return fetchWithTimeout<Pattern>(`${BACKEND_URL}/api/v1/patterns/generate`, {
-    method: 'POST',
+    method: "POST",
     body: JSON.stringify(request),
   });
 }
@@ -91,16 +95,19 @@ export async function getExpansions(params?: {
 }): Promise<LibraryPresetsResponse> {
   const queryString = params
     ? new URLSearchParams(
-        Object.entries(params).reduce<Record<string, string>>((acc, [key, value]) => {
-          if (value !== undefined && value !== null) {
-            acc[key] = String(value);
-          }
-          return acc;
-        }, {})
+        Object.entries(params).reduce<Record<string, string>>(
+          (acc, [key, value]) => {
+            if (value !== undefined && value !== null) {
+              acc[key] = String(value);
+            }
+            return acc;
+          },
+          {},
+        ),
       ).toString()
-    : '';
+    : "";
 
-  const url = `${BACKEND_URL}/api/v1/library/presets${queryString ? `?${queryString}` : ''}`;
+  const url = `${BACKEND_URL}/api/v1/library/presets${queryString ? `?${queryString}` : ""}`;
   return fetchWithTimeout<LibraryPresetsResponse>(url);
 }
 
@@ -108,13 +115,15 @@ export async function getExpansions(params?: {
  * API: Generate Project Guide
  * Returns 6-step guide for a given pattern + expansion
  */
-export async function generateGuide(request: GenerateGuideRequest): Promise<GuideStep[]> {
+export async function generateGuide(
+  request: GenerateGuideRequest,
+): Promise<GuideStep[]> {
   const response = await fetchWithTimeout<{ steps: GuideStep[] }>(
     `${BACKEND_URL}/api/v1/guide/generate`,
     {
-      method: 'POST',
+      method: "POST",
       body: JSON.stringify(request),
-    }
+    },
   );
   return response.steps;
 }
@@ -136,7 +145,9 @@ export interface ListDevicesResponse {
 }
 
 export async function getHardwareDevices(): Promise<ListDevicesResponse> {
-  return fetchWithTimeout<ListDevicesResponse>(`${BACKEND_URL}/api/v1/hardware/devices`);
+  return fetchWithTimeout<ListDevicesResponse>(
+    `${BACKEND_URL}/api/v1/hardware/devices`,
+  );
 }
 
 /**
@@ -153,21 +164,31 @@ export interface SendPatternResponse {
 export async function sendPatternToMaschine(
   deviceId: number,
   pattern: Pattern,
-  expansionId?: string
+  expansionId?: string,
 ): Promise<SendPatternResponse> {
-  return fetchWithTimeout<SendPatternResponse>(`${BACKEND_URL}/api/v1/hardware/send`, {
-    method: 'POST',
-    body: JSON.stringify({ device_id: deviceId, pattern, expansion_id: expansionId }),
-  });
+  return fetchWithTimeout<SendPatternResponse>(
+    `${BACKEND_URL}/api/v1/hardware/send`,
+    {
+      method: "POST",
+      body: JSON.stringify({
+        device_id: deviceId,
+        pattern,
+        expansion_id: expansionId,
+      }),
+    },
+  );
 }
 
 /**
  * API: Refresh hardware device list
  */
 export async function refreshHardwareDevices(): Promise<ListDevicesResponse> {
-  return fetchWithTimeout<ListDevicesResponse>(`${BACKEND_URL}/api/v1/hardware/refresh`, {
-    method: 'POST',
-  });
+  return fetchWithTimeout<ListDevicesResponse>(
+    `${BACKEND_URL}/api/v1/hardware/refresh`,
+    {
+      method: "POST",
+    },
+  );
 }
 
 /**
@@ -176,32 +197,36 @@ export async function refreshHardwareDevices(): Promise<ListDevicesResponse> {
  */
 export function handleApiError(error: unknown): string {
   if (error instanceof Error) {
-    if (error.name === 'AbortError') {
-      return 'Request took too long. Backend may be unresponsive. Try again.';
+    if (error.name === "AbortError") {
+      return "Request took too long. Backend may be unresponsive. Try again.";
     }
 
     const message = error.message.toLowerCase();
 
     // Network errors
-    if (message.includes('fetch') || message.includes('network')) {
-      return 'Network connection lost. Check your connection and try again.';
+    if (message.includes("fetch") || message.includes("network")) {
+      return "Network connection lost. Check your connection and try again.";
     }
 
     // Connection refused (backend not running)
-    if (message.includes('econnrefused') || message.includes('refused')) {
-      return 'Cannot connect to pattern engine. Is the app running? Try restarting.';
+    if (message.includes("econnrefused") || message.includes("refused")) {
+      return "Cannot connect to pattern engine. Is the app running? Try restarting.";
     }
 
     // HTTP status errors
-    if (message.includes('http')) {
-      if (message.includes('500') || message.includes('502') || message.includes('503')) {
-        return 'Backend error. Try again or restart the app.';
+    if (message.includes("http")) {
+      if (
+        message.includes("500") ||
+        message.includes("502") ||
+        message.includes("503")
+      ) {
+        return "Backend error. Try again or restart the app.";
       }
-      if (message.includes('404')) {
-        return 'Resource not found.';
+      if (message.includes("404")) {
+        return "Resource not found.";
       }
-      if (message.includes('400')) {
-        return 'Invalid request. Check your input.';
+      if (message.includes("400")) {
+        return "Invalid request. Check your input.";
       }
     }
 
@@ -211,5 +236,5 @@ export function handleApiError(error: unknown): string {
     }
   }
 
-  return 'Something went wrong. Please try again.';
+  return "Something went wrong. Please try again.";
 }

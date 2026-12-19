@@ -1,11 +1,14 @@
-import styles from './AskClaudeButton.module.css';
+import styles from "./AskClaudeButton.module.css";
 
 interface AskClaudeButtonProps {
   onClick: () => void;
   disabled?: boolean;
 }
 
-export function AskClaudeButton({ onClick, disabled = false }: AskClaudeButtonProps) {
+export function AskClaudeButton({
+  onClick,
+  disabled = false,
+}: AskClaudeButtonProps) {
   return (
     <button
       className={styles.button}

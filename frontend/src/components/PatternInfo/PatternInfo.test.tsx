@@ -1,20 +1,29 @@
-import { describe, it, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
-import { PatternInfo } from './PatternInfo';
-import type { Pattern } from '../../types';
+import { describe, it, expect } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { PatternInfo } from "./PatternInfo";
+import type { Pattern } from "../../types";
 
-describe('PatternInfo', () => {
-  it('renders nothing when pattern is null', () => {
+describe("PatternInfo", () => {
+  it("renders nothing when pattern is null", () => {
     const { container } = render(<PatternInfo pattern={null} />);
     expect(container.firstChild).toBeNull();
   });
 
-  it('displays pattern metadata', () => {
+  it("displays pattern metadata", () => {
     const mockPattern: Pattern = {
-      style: 'techno',
+      style: "techno",
       tempo: 120,
       seed: 123,
-      instruments: ['kick', 'snare', 'clap', 'tom', 'perc', 'closed_hat', 'open_hat', 'bass'],
+      instruments: [
+        "kick",
+        "snare",
+        "clap",
+        "tom",
+        "perc",
+        "closed_hat",
+        "open_hat",
+        "bass",
+      ],
       grid: Array(8).fill(Array(16).fill(0)),
     };
 
@@ -26,12 +35,21 @@ describe('PatternInfo', () => {
     expect(screen.getByText(/8×16/)).toBeInTheDocument();
   });
 
-  it('displays different styles correctly', () => {
+  it("displays different styles correctly", () => {
     const mockPattern: Pattern = {
-      style: 'house',
+      style: "house",
       tempo: 128,
       seed: 456,
-      instruments: ['kick', 'snare', 'clap', 'tom', 'perc', 'closed_hat', 'open_hat', 'bass'],
+      instruments: [
+        "kick",
+        "snare",
+        "clap",
+        "tom",
+        "perc",
+        "closed_hat",
+        "open_hat",
+        "bass",
+      ],
       grid: Array(8).fill(Array(16).fill(0)),
     };
 
@@ -41,12 +59,21 @@ describe('PatternInfo', () => {
     expect(screen.getByText(/128 BPM/i)).toBeInTheDocument();
   });
 
-  it('displays all required fields', () => {
+  it("displays all required fields", () => {
     const mockPattern: Pattern = {
-      style: 'dnb',
+      style: "dnb",
       tempo: 170,
       seed: 789,
-      instruments: ['kick', 'snare', 'clap', 'tom', 'perc', 'closed_hat', 'open_hat', 'bass'],
+      instruments: [
+        "kick",
+        "snare",
+        "clap",
+        "tom",
+        "perc",
+        "closed_hat",
+        "open_hat",
+        "bass",
+      ],
       grid: Array(8).fill(Array(16).fill(0)),
     };
 

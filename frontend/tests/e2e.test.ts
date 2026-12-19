@@ -3,12 +3,12 @@
  * Tests complete user flows across all features
  */
 
-import { describe, it, expect, beforeAll } from 'vitest';
+import { describe, it, expect, beforeAll } from "vitest";
 
-const BASE_URL = 'http://localhost:1420';
-const BACKEND_URL = 'http://127.0.0.1:8765';
+const BASE_URL = "http://localhost:1420";
+const BACKEND_URL = "http://127.0.0.1:8765";
 
-describe('E2E: Complete User Flows', () => {
+describe("E2E: Complete User Flows", () => {
   beforeAll(async () => {
     // Wait for backend to be ready
     let retries = 10;
@@ -18,53 +18,53 @@ describe('E2E: Complete User Flows', () => {
         if (res.ok) break;
       } catch {
         retries--;
-        if (retries === 0) throw new Error('Backend not ready');
+        if (retries === 0) throw new Error("Backend not ready");
         await new Promise((r) => setTimeout(r, 500));
       }
     }
   });
 
-  describe('Generator Page', () => {
-    it('should load generator page', async () => {
+  describe("Generator Page", () => {
+    it("should load generator page", async () => {
       const res = await fetch(BASE_URL);
       expect(res.status).toBe(200);
       const html = await res.text();
-      expect(html).toContain('root');
+      expect(html).toContain("root");
     });
 
-    it('should detect backend connection', async () => {
+    it("should detect backend connection", async () => {
       const res = await fetch(`${BACKEND_URL}/api/v1/status`);
       expect(res.status).toBe(200);
       const data = await res.json();
-      expect(data.status).toBe('ok');
+      expect(data.status).toBe("ok");
     });
 
-    it('should generate pattern with valid seed', async () => {
+    it("should generate pattern with valid seed", async () => {
       const res = await fetch(`${BACKEND_URL}/api/v1/patterns/generate`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          style: 'techno',
+          style: "techno",
           tempo: 128,
           seed: 42,
         }),
       });
       expect(res.status).toBe(200);
       const data = await res.json();
-      expect(data).toHaveProperty('grid');
-      expect(data).toHaveProperty('style');
-      expect(data).toHaveProperty('tempo');
+      expect(data).toHaveProperty("grid");
+      expect(data).toHaveProperty("style");
+      expect(data).toHaveProperty("tempo");
       expect(Array.isArray(data.grid)).toBe(true);
       expect(data.grid.length).toBe(8); // 8 instruments
       expect(data.grid[0].length).toBe(16); // 16 steps
     });
 
-    it('should validate style parameter', async () => {
+    it("should validate style parameter", async () => {
       const res = await fetch(`${BACKEND_URL}/api/v1/patterns/generate`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          style: 'invalid_style',
+          style: "invalid_style",
           tempo: 128,
           seed: 42,
         }),
@@ -72,12 +72,12 @@ describe('E2E: Complete User Flows', () => {
       expect(res.status).toBe(400);
     });
 
-    it('should validate tempo parameter', async () => {
+    it("should validate tempo parameter", async () => {
       const res = await fetch(`${BACKEND_URL}/api/v1/patterns/generate`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          style: 'techno',
+          style: "techno",
           tempo: 999, // out of range
           seed: 42,
         }),
@@ -85,12 +85,12 @@ describe('E2E: Complete User Flows', () => {
       expect(res.status).toBe(400);
     });
 
-    it('should be deterministic with same seed', async () => {
+    it("should be deterministic with same seed", async () => {
       const res1 = await fetch(`${BACKEND_URL}/api/v1/patterns/generate`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          style: 'house',
+          style: "house",
           tempo: 120,
           seed: 123,
         }),
@@ -98,10 +98,10 @@ describe('E2E: Complete User Flows', () => {
       const data1 = await res1.json();
 
       const res2 = await fetch(`${BACKEND_URL}/api/v1/patterns/generate`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          style: 'house',
+          style: "house",
           tempo: 120,
           seed: 123,
         }),
@@ -111,12 +111,12 @@ describe('E2E: Complete User Flows', () => {
       expect(JSON.stringify(data1.grid)).toBe(JSON.stringify(data2.grid));
     });
 
-    it('should differ with different seeds', async () => {
+    it("should differ with different seeds", async () => {
       const res1 = await fetch(`${BACKEND_URL}/api/v1/patterns/generate`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          style: 'dnb',
+          style: "dnb",
           tempo: 160,
           seed: 1,
         }),
@@ -124,10 +124,10 @@ describe('E2E: Complete User Flows', () => {
       const data1 = await res1.json();
 
       const res2 = await fetch(`${BACKEND_URL}/api/v1/patterns/generate`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          style: 'dnb',
+          style: "dnb",
           tempo: 160,
           seed: 2,
         }),
@@ -138,38 +138,38 @@ describe('E2E: Complete User Flows', () => {
     });
   });
 
-  describe('API Contract', () => {
-    it('should return valid pattern shape', async () => {
+  describe("API Contract", () => {
+    it("should return valid pattern shape", async () => {
       const res = await fetch(`${BACKEND_URL}/api/v1/patterns/generate`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          style: 'minimal',
+          style: "minimal",
           tempo: 125,
           seed: 999,
         }),
       });
       const data = await res.json();
 
-      expect(data).toHaveProperty('style');
-      expect(data).toHaveProperty('tempo');
-      expect(data).toHaveProperty('seed');
-      expect(data).toHaveProperty('instruments');
-      expect(data).toHaveProperty('grid');
+      expect(data).toHaveProperty("style");
+      expect(data).toHaveProperty("tempo");
+      expect(data).toHaveProperty("seed");
+      expect(data).toHaveProperty("instruments");
+      expect(data).toHaveProperty("grid");
 
-      expect(typeof data.style).toBe('string');
-      expect(typeof data.tempo).toBe('number');
-      expect(typeof data.seed).toBe('number');
+      expect(typeof data.style).toBe("string");
+      expect(typeof data.tempo).toBe("number");
+      expect(typeof data.seed).toBe("number");
       expect(Array.isArray(data.instruments)).toBe(true);
       expect(Array.isArray(data.grid)).toBe(true);
     });
 
-    it('should have velocities in valid MIDI range', async () => {
+    it("should have velocities in valid MIDI range", async () => {
       const res = await fetch(`${BACKEND_URL}/api/v1/patterns/generate`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          style: 'techno',
+          style: "techno",
           tempo: 128,
           seed: 42,
         }),
@@ -187,14 +187,14 @@ describe('E2E: Complete User Flows', () => {
     });
   });
 
-  describe('Multiple Styles', () => {
-    const styles = ['techno', 'house', 'tech_house', 'minimal', 'dnb'];
+  describe("Multiple Styles", () => {
+    const styles = ["techno", "house", "tech_house", "minimal", "dnb"];
 
     styles.forEach((style) => {
       it(`should generate ${style} pattern`, async () => {
         const res = await fetch(`${BACKEND_URL}/api/v1/patterns/generate`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             style,
             tempo: 128,

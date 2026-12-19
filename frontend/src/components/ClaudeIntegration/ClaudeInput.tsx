@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import styles from './ClaudeInput.module.css';
+import { useState } from "react";
+import styles from "./ClaudeInput.module.css";
 
 interface ClaudeInputProps {
   onSendMessage: (message: string) => void;
@@ -7,19 +7,23 @@ interface ClaudeInputProps {
   disabled?: boolean;
 }
 
-export function ClaudeInput({ onSendMessage, isLoading, disabled = false }: ClaudeInputProps) {
-  const [input, setInput] = useState('');
+export function ClaudeInput({
+  onSendMessage,
+  isLoading,
+  disabled = false,
+}: ClaudeInputProps) {
+  const [input, setInput] = useState("");
 
   const handleSend = () => {
     const trimmed = input.trim();
     if (trimmed && !isLoading && !disabled) {
       onSendMessage(trimmed);
-      setInput('');
+      setInput("");
     }
   };
 
   const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
+    if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       handleSend();
     }
@@ -32,7 +36,7 @@ export function ClaudeInput({ onSendMessage, isLoading, disabled = false }: Clau
         className={styles.inputField}
         placeholder="Describe your pattern..."
         value={input}
-        onChange={e => setInput(e.target.value)}
+        onChange={(e) => setInput(e.target.value)}
         onKeyPress={handleKeyPress}
         disabled={isLoading || disabled}
         aria-label="Pattern description"

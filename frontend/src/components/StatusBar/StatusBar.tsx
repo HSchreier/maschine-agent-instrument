@@ -1,18 +1,20 @@
-import { useHardwarePolling } from '../../hooks/useHardwarePolling';
-import { SendPatternButton } from '../SendPatternButton';
-import styles from './StatusBar.module.css';
+import { useHardwarePolling } from "../../hooks/useHardwarePolling";
+import { SendPatternButton } from "../SendPatternButton";
+import styles from "./StatusBar.module.css";
 
 export function StatusBar() {
   const { status, selectedDevice } = useHardwarePolling();
 
   const statusConfig = {
-    connected: { icon: '🔌', label: 'Connected', color: '--color-success' },
-    searching: { icon: '🔄', label: 'Searching...', color: '--color-warning' },
-    disconnected: { icon: '⚠️', label: 'Disconnected', color: '--color-error' },
-    error: { icon: '❌', label: 'Error', color: '--color-error' }
+    connected: { icon: "🔌", label: "Connected", color: "--color-success" },
+    searching: { icon: "🔄", label: "Searching...", color: "--color-warning" },
+    disconnected: { icon: "⚠️", label: "Disconnected", color: "--color-error" },
+    error: { icon: "❌", label: "Error", color: "--color-error" },
   };
 
-  const config = statusConfig[status as keyof typeof statusConfig] || statusConfig.disconnected;
+  const config =
+    statusConfig[status as keyof typeof statusConfig] ||
+    statusConfig.disconnected;
 
   return (
     <div className={styles.statusBar}>

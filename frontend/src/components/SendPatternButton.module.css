@@ -46,7 +46,7 @@
 }
 
 /* Loading spinner */
-.sendButton:has(> .icon:contains('⟳')) .icon {
+.sendButton:has(> .icon:contains("⟳")) .icon {
   animation: spin 1s linear infinite;
 }
 

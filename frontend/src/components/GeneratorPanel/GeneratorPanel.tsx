@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import { generatePattern } from '../../services/api';
-import { Button, Input, Select, Stack } from '../common';
-import { TEMPO_RANGES, STYLES } from '../../constants';
-import type { StyleEnum, Pattern } from '../../types';
-import styles from './GeneratorPanel.module.css';
+import { useState } from "react";
+import { generatePattern } from "../../services/api";
+import { Button, Input, Select, Stack } from "../common";
+import { TEMPO_RANGES, STYLES } from "../../constants";
+import type { StyleEnum, Pattern } from "../../types";
+import styles from "./GeneratorPanel.module.css";
 
 export interface GeneratorPanelProps {
   onPatternGenerated?: (pattern: Pattern) => void;
@@ -19,18 +19,22 @@ interface GeneratorState {
   isLoading: boolean;
 }
 
-export function GeneratorPanel({ onPatternGenerated, onError, onLoading }: GeneratorPanelProps) {
+export function GeneratorPanel({
+  onPatternGenerated,
+  onError,
+  onLoading,
+}: GeneratorPanelProps) {
   const [state, setState] = useState<GeneratorState>({
-    styleInput: 'techno',
-    tempoInput: '120',
-    seedInput: '',
+    styleInput: "techno",
+    tempoInput: "120",
+    seedInput: "",
     error: null,
     isLoading: false,
   });
 
   const handleGenerate = async () => {
     if (!state.seedInput.trim()) {
-      const err = 'Seed is required';
+      const err = "Seed is required";
       setState((s) => ({ ...s, error: err }));
       onError?.(err);
       return;
@@ -40,7 +44,7 @@ export function GeneratorPanel({ onPatternGenerated, onError, onLoading }: Gener
     onLoading?.(true);
 
     try {
-      const seedNum = parseInt(state.seedInput.replace(/\D/g, ''), 10) || 1;
+      const seedNum = parseInt(state.seedInput.replace(/\D/g, ""), 10) || 1;
       const result = await generatePattern({
         style: state.styleInput as StyleEnum,
         tempo: Number(state.tempoInput),
@@ -50,7 +54,7 @@ export function GeneratorPanel({ onPatternGenerated, onError, onLoading }: Gener
       onLoading?.(false);
       onPatternGenerated?.(result);
     } catch (err) {
-      const errorMsg = `Failed to generate: ${err instanceof Error ? err.message : 'Unknown error'}`;
+      const errorMsg = `Failed to generate: ${err instanceof Error ? err.message : "Unknown error"}`;
       setState((s) => ({
         ...s,
         error: errorMsg,
@@ -72,9 +76,16 @@ export function GeneratorPanel({ onPatternGenerated, onError, onLoading }: Gener
           <Select
             label="Style"
             value={state.styleInput}
-            options={Object.entries(STYLES).map(([key, label]) => ({ value: key, label }))}
+            options={Object.entries(STYLES).map(([key, label]) => ({
+              value: key,
+              label,
+            }))}
             onChange={(e) =>
-              setState((s) => ({ ...s, styleInput: e.target.value, error: null }))
+              setState((s) => ({
+                ...s,
+                styleInput: e.target.value,
+                error: null,
+              }))
             }
           />
         </div>
@@ -88,9 +99,13 @@ export function GeneratorPanel({ onPatternGenerated, onError, onLoading }: Gener
               label: range.label,
             }))}
             onChange={(e) => {
-              const selectedKey = e.target.value.split('-')[0];
-              const selectedRange = TEMPO_RANGES[selectedKey as keyof typeof TEMPO_RANGES];
-              setState((s) => ({ ...s, tempoInput: String(selectedRange.min) }));
+              const selectedKey = e.target.value.split("-")[0];
+              const selectedRange =
+                TEMPO_RANGES[selectedKey as keyof typeof TEMPO_RANGES];
+              setState((s) => ({
+                ...s,
+                tempoInput: String(selectedRange.min),
+              }));
             }}
           />
         </div>
@@ -100,7 +115,9 @@ export function GeneratorPanel({ onPatternGenerated, onError, onLoading }: Gener
             label="Seed (pattern name)"
             placeholder="e.g., 'dawn-breaks'"
             value={state.seedInput}
-            onChange={(e) => setState((s) => ({ ...s, seedInput: e.target.value }))}
+            onChange={(e) =>
+              setState((s) => ({ ...s, seedInput: e.target.value }))
+            }
             error={state.error || undefined}
             helperText="Deterministic pattern name"
           />
@@ -119,7 +136,9 @@ export function GeneratorPanel({ onPatternGenerated, onError, onLoading }: Gener
           <Button
             variant="secondary"
             size="sm"
-            onClick={() => setState((s) => ({ ...s, seedInput: '', error: null }))}
+            onClick={() =>
+              setState((s) => ({ ...s, seedInput: "", error: null }))
+            }
           >
             Clear
           </Button>

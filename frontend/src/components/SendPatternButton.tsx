@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import { sendPatternToMaschine } from '../services/api';
-import { useHardwarePolling } from '../hooks/useHardwarePolling';
-import type { Pattern, Expansion } from '../types/index';
-import type { ToastMessage } from './Toast';
-import styles from './SendPatternButton.module.css';
+import { useState } from "react";
+import { sendPatternToMaschine } from "../services/api";
+import { useHardwarePolling } from "../hooks/useHardwarePolling";
+import type { Pattern, Expansion } from "../types/index";
+import type { ToastMessage } from "./Toast";
+import styles from "./SendPatternButton.module.css";
 
 interface SendPatternButtonProps {
   pattern: Pattern | null;
@@ -14,7 +14,7 @@ interface SendPatternButtonProps {
 export function SendPatternButton({
   pattern,
   expansion,
-  onSend
+  onSend,
 }: SendPatternButtonProps) {
   const { selectedDevice } = useHardwarePolling();
   const [loading, setLoading] = useState(false);
@@ -34,25 +34,29 @@ export function SendPatternButton({
     setShowConfirm(false);
 
     try {
-      const response = await sendPatternToMaschine(selectedDevice.id, pattern, expansion?.id);
+      const response = await sendPatternToMaschine(
+        selectedDevice.id,
+        pattern,
+        expansion?.id,
+      );
 
       const message: ToastMessage = {
         id: `send-${Date.now()}`,
-        type: 'success',
-        title: '✅ Pattern sent successfully!',
+        type: "success",
+        title: "✅ Pattern sent successfully!",
         message: `Sent ${response.message_count} notes to ${selectedDevice.name}`,
-        duration: 4000
+        duration: 4000,
       };
 
       onSend?.(true, message);
     } catch (error) {
-      const errorMsg = error instanceof Error ? error.message : 'Unknown error';
+      const errorMsg = error instanceof Error ? error.message : "Unknown error";
       const message: ToastMessage = {
         id: `send-error-${Date.now()}`,
-        type: 'error',
-        title: '❌ Failed to send pattern',
+        type: "error",
+        title: "❌ Failed to send pattern",
         message: errorMsg,
-        duration: 6000
+        duration: 6000,
       };
 
       onSend?.(false, message);
@@ -71,7 +75,7 @@ export function SendPatternButton({
         <div className={styles.backdrop} onClick={handleCancel} />
         <div className={styles.modal}>
           <h3 className={styles.title}>
-            Send Pattern to {selectedDevice?.name || 'Maschine'}?
+            Send Pattern to {selectedDevice?.name || "Maschine"}?
           </h3>
           <div className={styles.details}>
             <div className={styles.detail}>
@@ -115,15 +119,15 @@ export function SendPatternButton({
       disabled={isDisabled}
       title={
         !pattern
-          ? 'Generate a pattern first'
+          ? "Generate a pattern first"
           : selectedDevice === null
-            ? 'No device connected'
-            : 'Send pattern to Maschine'
+            ? "No device connected"
+            : "Send pattern to Maschine"
       }
     >
-      <span className={styles.icon}>{loading ? '⟳' : '🎛️'}</span>
+      <span className={styles.icon}>{loading ? "⟳" : "🎛️"}</span>
       <span className={styles.text}>
-        {loading ? 'Sending...' : 'Send to Maschine'}
+        {loading ? "Sending..." : "Send to Maschine"}
       </span>
     </button>
   );
