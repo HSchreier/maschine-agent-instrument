@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { MainLayout } from './components/layout/MainLayout';
 import { HeaderNav } from './components/HeaderNav';
 import { HelpMenu } from './components/HelpMenu/HelpMenu';
+import { ClaudeIntegration } from './components/ClaudeIntegration/ClaudeIntegration';
 import { StatusBar } from './components/StatusBar/StatusBar';
 import { GeneratorPanel } from './components/GeneratorPanel/GeneratorPanel';
 import { PatternGrid } from './components/PatternGrid/PatternGrid';
@@ -141,6 +142,7 @@ export default function App() {
   return (
     <ErrorBoundary>
       <EulaDialog />
+      <ClaudeIntegration />
       <div style={{ display: 'flex', flexDirection: 'column', height: '100vh', position: 'relative' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingRight: 16 }}>
           <div style={{ flex: 1 }}>
