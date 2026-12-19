@@ -9,7 +9,7 @@ Export drum patterns in multiple formats:
 
 import json
 import logging
-from typing import Dict, List, Any
+from typing import Dict, Any
 from datetime import datetime
 
 logger = logging.getLogger(__name__)
@@ -97,7 +97,6 @@ class PatternExporter:
         try:
             # Try to import mido (MIDI library)
             try:
-                import mido
                 from mido import MidiFile, MidiTrack, Message
             except ImportError:
                 logger.warning("mido not installed, returning basic MIDI data")
@@ -179,7 +178,7 @@ class PatternExporter:
             lines.append(f"Pattern: {pattern.get('name', 'Untitled')}")
             lines.append(f"Style: {pattern.get('style', 'unknown')}")
             lines.append(f"Tempo: {pattern.get('tempo', 120)} BPM")
-            lines.append(f"Time: 4/4 (16 steps)")
+            lines.append("Time: 4/4 (16 steps)")
             lines.append(f"Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
             lines.append("")
 

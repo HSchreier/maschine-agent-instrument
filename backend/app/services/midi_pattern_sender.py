@@ -49,7 +49,7 @@ class MIDIPatternSender:
         self.current_device_id = None
         self.message_delay_ms = 5  # delay between MIDI messages
 
-    def send_pattern(
+    def send_pattern(  # noqa: C901
         self,
         device_id: int,
         pattern: Dict[str, Any],
