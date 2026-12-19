@@ -6,9 +6,9 @@
 
 **Professional drum pattern generation for Native Instruments Maschine — now as a native macOS app.**
 
-[![Tests](https://github.com/HSchreier/maschine-agent-instrument/actions/workflows/test.yml/badge.svg?branch=dev)](https://github.com/HSchreier/maschine-agent-instrument/actions)
+[![Tests](https://github.com/HSchreier/maschine-agent-instrument/actions/workflows/ci-cd.yml/badge.svg?branch=dev)](https://github.com/HSchreier/maschine-agent-instrument/actions)
 [![Backend Tests](https://img.shields.io/badge/Backend%20Tests-33%2F33%20passing-brightgreen)](docs/PERFORMANCE.md)
-[![Security](https://img.shields.io/badge/Security-PASSING-brightgreen)](.github/workflows/security.yml)
+[![Security](https://img.shields.io/badge/Security-PASSING-brightgreen)](https://github.com/HSchreier/maschine-agent-instrument/actions/workflows/security.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 [**Download v0.1.0**](https://github.com/HSchreier/maschine-agent-instrument/releases/tag/v0.1.0-beta) • [**Quick Start**](QUICKSTART.md) • [**Docs**](#-complete-documentation) • [**Issues**](https://github.com/HSchreier/maschine-agent-instrument/issues)
