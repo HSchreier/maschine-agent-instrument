@@ -14,11 +14,11 @@ export function AskClaudeButton({
       className={styles.button}
       onClick={onClick}
       disabled={disabled}
-      title="Ask Claude for help (Alt+K)"
+      title="Ask Claude for help (Cmd+K)"
       aria-label="Ask Claude"
       aria-expanded={false}
     >
-      ?
+      🤖
     </button>
   );
 }

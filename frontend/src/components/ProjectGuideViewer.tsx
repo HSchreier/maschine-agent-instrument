@@ -186,7 +186,7 @@ export function ProjectGuideViewer({
   return (
     <div className="guide">
       <div className="guide-header">
-        <h2>🎓 Getting Started Guide</h2>
+        <h2>🎯 Project Guide</h2>
         <p>
           {completedCount} of {steps.length} steps completed
         </p>
