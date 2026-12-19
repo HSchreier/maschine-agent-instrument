@@ -5,7 +5,9 @@ import { GeneratorPanel } from "./GeneratorPanel";
 // Mock the API
 vi.mock("../../services/api", () => ({
   generatePattern: vi.fn(),
-  handleApiError: vi.fn((err: any) => typeof err === "string" ? err : "Unknown error"),
+  handleApiError: vi.fn((err: any) =>
+    typeof err === "string" ? err : "Unknown error",
+  ),
 }));
 
 import { generatePattern } from "../../services/api";

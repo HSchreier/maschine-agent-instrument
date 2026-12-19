@@ -97,7 +97,8 @@ describe("Claude Integration Components", () => {
 
     it("should have keyboard shortcut Cmd+K", () => {
       const shortcut = { ctrlKey: false, metaKey: true, key: "k" };
-      const isShortcut = (shortcut.ctrlKey || shortcut.metaKey) && shortcut.key === "k";
+      const isShortcut =
+        (shortcut.ctrlKey || shortcut.metaKey) && shortcut.key === "k";
       expect(isShortcut).toBe(true);
     });
 
@@ -147,7 +148,10 @@ describe("Claude Integration Components", () => {
     it("should return pattern object with success flag", () => {
       const response = {
         success: true,
-        pattern: { notes: [36, 36, 38, 42], metadata: { style: "techno", bpm: 128 } },
+        pattern: {
+          notes: [36, 36, 38, 42],
+          metadata: { style: "techno", bpm: 128 },
+        },
         claude_response: "Generated a techno kick pattern",
       };
       expect(response.success).toBe(true);
@@ -166,7 +170,9 @@ describe("Claude Integration Components", () => {
         notes: [36, 38, 42, 46],
         metadata: { style: "techno", bpm: 128 },
       };
-      const allValidMaschineNotes = pattern.notes.every((note) => note >= 36 && note <= 51);
+      const allValidMaschineNotes = pattern.notes.every(
+        (note) => note >= 36 && note <= 51,
+      );
       expect(allValidMaschineNotes).toBe(true);
     });
   });

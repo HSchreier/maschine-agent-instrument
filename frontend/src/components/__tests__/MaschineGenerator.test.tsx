@@ -22,7 +22,9 @@ vi.mock("../../services/api", () => ({
       grid: Array(8).fill(Array(16).fill(0)),
     }),
   ),
-  handleApiError: vi.fn((err: any) => typeof err === "string" ? err : "Unknown error"),
+  handleApiError: vi.fn((err: any) =>
+    typeof err === "string" ? err : "Unknown error",
+  ),
 }));
 
 describe("MaschineGenerator", () => {

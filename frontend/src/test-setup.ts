@@ -4,11 +4,19 @@ import { beforeEach, afterEach, vi } from "vitest";
 
 // Mock AudioContext
 class MockAudioContext {
-  createOscillator() { return {}; }
-  createGain() { return { gain: { value: 0 } }; }
+  createOscillator() {
+    return {};
+  }
+  createGain() {
+    return { gain: { value: 0 } };
+  }
   destination = {};
-  close() { return Promise.resolve(); }
-  resume() { return Promise.resolve(); }
+  close() {
+    return Promise.resolve();
+  }
+  resume() {
+    return Promise.resolve();
+  }
 }
 
 window.AudioContext = MockAudioContext as any;
@@ -31,10 +39,10 @@ window.AudioContext = MockAudioContext as any;
 // Mock service APIs with validation
 vi.mock("./services/api", () => {
   const validStyles = ["techno", "house", "tech_house", "minimal", "dnb"];
-  
+
   return {
     checkStatus: vi.fn(() => Promise.resolve({ status: "ok" })),
-    
+
     generatePattern: vi.fn((req) => {
       // Validate style
       if (!validStyles.includes(req.style)) {
@@ -51,7 +59,7 @@ vi.mock("./services/api", () => {
         grid: Array(8).fill(Array(16).fill(0)),
       });
     }),
-    
+
     getExpansions: vi.fn((params) => {
       const limit = params?.limit || 10;
       return Promise.resolve({
@@ -67,28 +75,46 @@ vi.mock("./services/api", () => {
       });
     }),
 
-    generateGuide: vi.fn(() => Promise.resolve({
-      steps: [
-        { step: 1, action: "Select pattern", details: "Choose a pattern style" },
-        { step: 2, action: "Adjust pattern", details: "Fine-tune the pattern" },
-      ],
-      total_steps: 2,
-    })),
-    
-    getHardwareDevices: vi.fn(() => Promise.resolve({
-      devices: [{ id: "dev1", name: "Maschine+", connected: true }],
-    })),
-    
-    sendPatternToMaschine: vi.fn(() => Promise.resolve({
-      success: true,
-      message: "Pattern sent",
-    })),
-    
-    refreshHardwareDevices: vi.fn(() => Promise.resolve({
-      devices: [{ id: "dev1", name: "Maschine+", connected: true }],
-    })),
+    generateGuide: vi.fn(() =>
+      Promise.resolve({
+        steps: [
+          {
+            step: 1,
+            action: "Select pattern",
+            details: "Choose a pattern style",
+          },
+          {
+            step: 2,
+            action: "Adjust pattern",
+            details: "Fine-tune the pattern",
+          },
+        ],
+        total_steps: 2,
+      }),
+    ),
 
-    handleApiError: vi.fn((err: any) => typeof err === "string" ? err : "Unknown error"),
+    getHardwareDevices: vi.fn(() =>
+      Promise.resolve({
+        devices: [{ id: "dev1", name: "Maschine+", connected: true }],
+      }),
+    ),
+
+    sendPatternToMaschine: vi.fn(() =>
+      Promise.resolve({
+        success: true,
+        message: "Pattern sent",
+      }),
+    ),
+
+    refreshHardwareDevices: vi.fn(() =>
+      Promise.resolve({
+        devices: [{ id: "dev1", name: "Maschine+", connected: true }],
+      }),
+    ),
+
+    handleApiError: vi.fn((err: any) =>
+      typeof err === "string" ? err : "Unknown error",
+    ),
   };
 });
 
