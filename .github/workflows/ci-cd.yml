@@ -79,7 +79,7 @@ jobs:
         run: npm test
 
       - name: Upload coverage
-        uses: codecov/codecov-action@c3ddbf1ccf85d2439c1a4c5ed9ba7a73ca23cce5
+        uses: codecov/codecov-action@v4
         with:
           directory: frontend/coverage
 
@@ -104,7 +104,7 @@ jobs:
           cache-dependency-path: 'frontend/package-lock.json'
 
       - name: Setup Rust
-        uses: actions-rs/toolchain@16499b5e05bf2e26461f0a72c2bccf1ab04edb0a
+        uses: actions-rs/toolchain@v1
         with:
           toolchain: stable
           override: true
@@ -118,7 +118,7 @@ jobs:
         run: npm run build
 
       - name: Build Tauri app
-        uses: tauri-apps/tauri-action@6b6e45c3e7d58e39aa1326c74a54bac46f0d7c7f
+        uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
