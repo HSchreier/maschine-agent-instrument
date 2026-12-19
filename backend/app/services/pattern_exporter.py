@@ -97,7 +97,8 @@ class PatternExporter:
         try:
             # Try to import mido (MIDI library)
             try:
-                from mido import MidiFile, MidiTrack, Message
+                from mido import MidiFile, MidiTrack, Message, MetaMessage
+                from io import BytesIO
             except ImportError:
                 logger.warning("mido not installed, returning basic MIDI data")
                 # Fallback: return JSON as placeholder
@@ -114,43 +115,43 @@ class PatternExporter:
             # Add tempo (microseconds per beat)
             tempo = pattern.get("tempo", 120)
             microseconds_per_beat = int(60_000_000 / tempo)
-            track.append(Message('set_tempo', tempo=microseconds_per_beat))
+            track.append(MetaMessage('set_tempo', tempo=microseconds_per_beat))
 
             # Pattern timing
             grid = pattern.get("grid", [])
-            if not grid:
-                return mid.save()
+            if grid:
+                # Calculate step duration in MIDI ticks
+                # Assumption: 16 steps per 4 beats
+                step_duration = int(96 * 4 / 16)  # ticks per step
 
-            # Calculate step duration in MIDI ticks
-            # Assumption: 16 steps per 4 beats
-            step_duration = int(96 * 4 / 16)  # ticks per step
+                # Add notes from pattern grid
+                for step in range(16):
+                    for instrument_idx, row in enumerate(grid):
+                        if step < len(row):
+                            velocity = row[step]
+                            if velocity > 0:
+                                # Note on
+                                note_num = PatternExporter.MIDI_NOTE_MAP[instrument_idx % 8]
+                                track.append(Message(
+                                    'note_on',
+                                    note=note_num,
+                                    velocity=int(velocity),
+                                    time=0
+                                ))
 
-            # Add notes from pattern grid
-            for step in range(16):
-                for instrument_idx, row in enumerate(grid):
-                    if step < len(row):
-                        velocity = row[step]
-                        if velocity > 0:
-                            # Note on
-                            note_num = PatternExporter.MIDI_NOTE_MAP[instrument_idx % 8]
-                            track.append(Message(
-                                'note_on',
-                                note=note_num,
-                                velocity=int(velocity),
-                                time=0
-                            ))
-
-                            # Note off (after 75% of step)
-                            hold_time = int(step_duration * 0.75)
-                            track.append(Message(
-                                'note_off',
-                                note=note_num,
-                                velocity=0,
-                                time=hold_time
-                            ))
+                                # Note off (after 75% of step)
+                                hold_time = int(step_duration * 0.75)
+                                track.append(Message(
+                                    'note_off',
+                                    note=note_num,
+                                    velocity=0,
+                                    time=hold_time
+                                ))
 
             # Save to bytes
-            return mid.save()
+            buffer = BytesIO()
+            mid.save(file=buffer)
+            return buffer.getvalue()
 
         except Exception as e:
             logger.error(f"Error exporting to MIDI: {e}")
@@ -226,6 +227,73 @@ class PatternExporter:
 
         except Exception as e:
             logger.error(f"Error exporting to text: {e}")
+            raise
+
+    @staticmethod
+    def from_midi(midi_bytes: bytes) -> Dict[str, Any]:
+        """
+        Import pattern from MIDI file bytes.
+
+        Args:
+            midi_bytes: MIDI file content as bytes
+
+        Returns:
+            Pattern dict with grid, tempo, style, name
+        """
+        try:
+            from mido import MidiFile
+            from io import BytesIO
+        except ImportError:
+            logger.error("mido not installed, cannot load MIDI files")
+            raise
+
+        try:
+            # Parse MIDI file
+            mid = MidiFile(file=BytesIO(midi_bytes))
+
+            # Extract tempo from first track
+            tempo = 120  # default
+            for msg in mid.tracks[0]:
+                if msg.type == 'set_tempo':
+                    tempo = int(60_000_000 / msg.tempo)
+                    break
+
+            # Initialize 8-instrument grid with 16 steps each
+            grid = [[0] * 16 for _ in range(8)]
+
+            # Map MIDI notes to instruments
+            note_to_instrument = {
+                PatternExporter.MIDI_NOTE_MAP[i]: i
+                for i in range(8)
+            }
+
+            # Parse notes from first track
+            current_step = 0
+            ticks_per_step = int(96 * 4 / 16)  # Assuming 96 ticks per beat
+
+            for msg in mid.tracks[0]:
+                if msg.type == 'note_on' and msg.velocity > 0:
+                    # Find which step and instrument
+                    step = current_step // ticks_per_step
+                    if step < 16:
+                        instrument = note_to_instrument.get(msg.note, 0)
+                        grid[instrument][step] = msg.velocity
+
+                current_step += msg.time
+
+            pattern = {
+                "grid": grid,
+                "tempo": tempo,
+                "style": "minimal",  # Use a valid Style enum value
+                "seed": 0,  # Loaded pattern gets seed 0
+                "instruments": PatternExporter.INSTRUMENT_NAMES[:len(grid)],
+            }
+
+            logger.info(f"Loaded pattern from MIDI: {tempo} BPM")
+            return pattern
+
+        except Exception as e:
+            logger.error(f"Error loading MIDI file: {e}")
             raise
 
     @staticmethod
