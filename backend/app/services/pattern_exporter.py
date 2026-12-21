@@ -47,18 +47,52 @@ class PatternExporter:
         "Perc"
     ]
 
-    # Instrument-specific note duration ratios (as fraction of step duration)
-    # Kick: longer sustain for depth; Hi-Hat: very short click; etc.
-    INSTRUMENT_DURATIONS = [
-        0.75,  # Kick: 75% of step (longer decay)
-        0.25,  # Snare: 25% of step (punchy)
-        0.1,   # Hi-Hat: 10% of step (crisp click)
-        0.4,   # Tom 1: 40% of step (medium)
-        0.4,   # Tom 2: 40% of step (medium)
-        0.4,   # Tom 3: 40% of step (medium)
-        0.3,   # Clap: 30% of step (decay)
-        0.2,   # Perc: 20% of step (short)
-    ]
+    # Instrument-specific note duration ratios by preset
+    DURATION_PRESETS = {
+        "default": [
+            0.75,  # Kick: 75% of step (longer decay)
+            0.25,  # Snare: 25% of step (punchy)
+            0.1,   # Hi-Hat: 10% of step (crisp click)
+            0.4,   # Tom 1: 40% of step (medium)
+            0.4,   # Tom 2: 40% of step (medium)
+            0.4,   # Tom 3: 40% of step (medium)
+            0.3,   # Clap: 30% of step (decay)
+            0.2,   # Perc: 20% of step (short)
+        ],
+        "punchy": [
+            0.5,   # Kick: shorter
+            0.2,   # Snare: very short
+            0.08,  # Hi-Hat: crisp click
+            0.25,  # Tom: shorter
+            0.25,  # Tom: shorter
+            0.25,  # Tom: shorter
+            0.2,   # Clap: short
+            0.15,  # Perc: very short
+        ],
+        "sustain": [
+            0.9,   # Kick: longer decay
+            0.4,   # Snare: longer
+            0.2,   # Hi-Hat: longer click
+            0.6,   # Tom: longer
+            0.6,   # Tom: longer
+            0.6,   # Tom: longer
+            0.5,   # Clap: longer decay
+            0.4,   # Perc: longer
+        ],
+        "balanced": [
+            0.65,  # Kick: medium-long
+            0.3,   # Snare: medium-short
+            0.15,  # Hi-Hat: medium click
+            0.35,  # Tom: medium
+            0.35,  # Tom: medium
+            0.35,  # Tom: medium
+            0.25,  # Clap: medium
+            0.18,  # Perc: medium-short
+        ],
+    }
+
+    # Backward compatibility
+    INSTRUMENT_DURATIONS = DURATION_PRESETS["default"]
 
     # MIDI timing: 480 ticks per beat provides 5x finer resolution than 96 TPB
     # This allows sub-millisecond accuracy for drum machines and matches DAW standards
@@ -78,6 +112,11 @@ class PatternExporter:
     def _normalize_velocity(velocity: int) -> int:
         """Normalize velocity to valid MIDI range (1-127)."""
         return int(max(1, min(127, velocity)))
+
+    @staticmethod
+    def _get_durations(preset: str = "default") -> list[float]:
+        """Get note durations for a preset."""
+        return PatternExporter.DURATION_PRESETS.get(preset, PatternExporter.DURATION_PRESETS["default"])
 
     @staticmethod
     def _apply_swing(step: int, ticks_per_step: int, swing: float = 0.0) -> int:
@@ -195,6 +234,12 @@ class PatternExporter:
                 swing = 0.0
             swing = max(0.0, min(0.5, swing))  # Clamp to 0.0-0.5 range
 
+            # Get duration preset from pattern
+            duration_preset = pattern.get("duration_preset", "default")
+            if not isinstance(duration_preset, str):
+                duration_preset = "default"
+            durations = PatternExporter._get_durations(duration_preset)
+
             # Build note events with absolute timing
             events = []  # List of (absolute_time, message)
 
@@ -214,8 +259,8 @@ class PatternExporter:
                     note_num = PatternExporter.MIDI_NOTE_MAP[instrument_idx % 8]
                     velocity_int = PatternExporter._normalize_velocity(velocity)
 
-                    # Get instrument-specific duration ratio
-                    duration_ratio = PatternExporter.INSTRUMENT_DURATIONS[instrument_idx % 8]
+                    # Get instrument-specific duration ratio from preset
+                    duration_ratio = durations[instrument_idx % 8]
                     note_hold_ticks = int(ticks_per_step * duration_ratio)
 
                     # Note on at step start (channel 9 = drum channel)
