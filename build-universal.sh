@@ -2,8 +2,16 @@
 set -e
 
 # NEVER use system versions - load ALL version managers
-export NVM_DIR="$HOME/.nvm"
-. "$NVM_DIR/nvm.sh" || { echo "❌ nvm not found"; exit 1; }
+# Check for Homebrew or standard nvm install
+if [ -f "/opt/homebrew/opt/nvm/nvm.sh" ]; then
+  . "/opt/homebrew/opt/nvm/nvm.sh" || { echo "❌ nvm not found"; exit 1; }
+elif [ -f "$HOME/.nvm/nvm.sh" ]; then
+  . "$HOME/.nvm/nvm.sh" || { echo "❌ nvm not found"; exit 1; }
+else
+  echo "❌ nvm not found in /opt/homebrew/opt/nvm/nvm.sh or $HOME/.nvm/nvm.sh"
+  exit 1
+fi
+
 eval "$(pyenv init --path)" || { echo "❌ pyenv not found"; exit 1; }
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env" || { echo "❌ rustup not found"; exit 1; }
 

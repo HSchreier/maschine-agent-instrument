@@ -25,16 +25,19 @@ jobs:
           # Install version managers
           brew install nvm pyenv
 
-          # Initialize for this step
+          # Initialize nvm from Homebrew location
           export NVM_DIR="$HOME/.nvm"
-          . "$NVM_DIR/nvm.sh"
+          mkdir -p "$NVM_DIR"
+          . "/opt/homebrew/opt/nvm/nvm.sh"
           eval "$(pyenv init --path)"
 
           # Install versions
           nvm install 22.23.5
           pyenv install 3.11 || true
 
-          # Set as default for all subsequent steps
+          # Set as default for all subsequent steps (use Homebrew nvm path)
+          echo "export NVM_DIR=$HOME/.nvm" >> $GITHUB_ENV
+          echo '. /opt/homebrew/opt/nvm/nvm.sh' >> $GITHUB_ENV
           echo "$HOME/.nvm/versions/node/v22.23.5/bin" >> $GITHUB_PATH
           echo "$HOME/.pyenv/versions/3.11.*/bin" >> $GITHUB_PATH
           echo "$HOME/.cargo/bin" >> $GITHUB_PATH
@@ -46,6 +49,7 @@ jobs:
 
           # Verify all versions
           echo "✅ Tools installed:"
+          . "/opt/homebrew/opt/nvm/nvm.sh"
           node --version
           npm --version
           python --version
