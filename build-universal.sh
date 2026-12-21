@@ -1,7 +1,19 @@
 #!/bin/bash
 set -e
 
+# Load nvm and pyenv
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+eval "$(pyenv init --path)" 2>/dev/null || true
+
+# Set versions
+nvm use 22.23.5 2>/dev/null || true
+pyenv local 3.11 2>/dev/null || true
+
 echo "🏗️  Building universal macOS binary (x86_64 + ARM64)..."
+echo "  Node: $(node --version)"
+echo "  Python: $(python --version)"
+echo ""
 
 cd src-tauri
 
