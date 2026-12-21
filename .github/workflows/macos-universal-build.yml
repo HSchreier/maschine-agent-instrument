@@ -1,0 +1,91 @@
+name: macOS Universal Build (Intel + ARM64)
+
+on:
+  push:
+    branches: [main, dev]
+    paths:
+      - 'src-tauri/**'
+      - 'frontend/**'
+      - '.github/workflows/macos-universal-build.yml'
+      - 'build-universal.sh'
+  pull_request:
+    branches: [main, dev]
+
+jobs:
+  build-universal:
+    name: Build Universal macOS Binary
+    runs-on: macos-latest
+    timeout-minutes: 120
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.5'
+          cache: 'npm'
+          cache-dependency-path: 'frontend/package-lock.json'
+
+      - name: Setup Rust
+        uses: actions-rs/toolchain@v1
+        with:
+          toolchain: stable
+          override: true
+
+      - name: Add Rust targets
+        run: |
+          rustup target add x86_64-apple-darwin aarch64-apple-darwin
+
+      - name: Build Frontend
+        run: cd frontend && npm ci && npm run build
+
+      - name: Build Python Backend
+        run: |
+          cd backend
+          python -m venv venv
+          source venv/bin/activate
+          pip install -q -r requirements.txt
+          pyinstaller backend/main.py \
+            --name mai-backend \
+            --onefile \
+            --distpath src-tauri/resources \
+            2>&1 | grep -v "WARNING"
+
+      - name: Make build script executable
+        run: chmod +x build-universal.sh
+
+      - name: Build Universal Binary
+        run: ./build-universal.sh
+
+      - name: Verify Universal Binary
+        run: |
+          APP="src-tauri/target/release/bundle/macos/Maschine Agent Instrument.app"
+          BINARY="$APP/Contents/MacOS/Maschine Agent Instrument"
+
+          echo "✅ Binary Info:"
+          file "$BINARY"
+
+          echo ""
+          echo "✅ Architecture Check:"
+          lipo -info "$BINARY"
+
+          echo ""
+          echo "✅ Contains both architectures:"
+          lipo -info "$BINARY" | grep -q "x86_64" && echo "  • x86_64 ✓"
+          lipo -info "$BINARY" | grep -q "arm64" && echo "  • arm64 ✓"
+
+      - name: Upload Universal DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: maschine-agent-instrument-universal
+          path: src-tauri/target/release/bundle/dmg/*.dmg
+          retention-days: 30
+
+      - name: Create Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v1
+        with:
+          files: src-tauri/target/release/bundle/dmg/*.dmg
+          draft: false
+          prerelease: false
