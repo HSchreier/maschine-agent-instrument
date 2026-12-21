@@ -27,6 +27,15 @@ jobs:
           cache: 'npm'
           cache-dependency-path: 'frontend/package-lock.json'
 
+      - name: Setup Python 3.11 with pyenv
+        run: |
+          brew install pyenv
+          eval "$(pyenv init --path)"
+          pyenv install 3.11 || true
+          pyenv local 3.11
+          python --version
+          pip --version
+
       - name: Setup Rust
         uses: actions-rs/toolchain@v1
         with:
@@ -42,6 +51,8 @@ jobs:
 
       - name: Build Python Backend
         run: |
+          eval "$(pyenv init --path)"
+          pyenv local 3.11
           cd backend
           python -m venv venv
           source venv/bin/activate
@@ -49,7 +60,7 @@ jobs:
           pyinstaller backend/main.py \
             --name mai-backend \
             --onefile \
-            --distpath src-tauri/resources \
+            --distpath ../src-tauri/resources \
             2>&1 | grep -v "WARNING"
 
       - name: Make build script executable
