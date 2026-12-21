@@ -1,42 +1,31 @@
 #!/bin/bash
 set -e
 
-# Multi-platform build script: macOS (Intel + ARM64), Windows, Linux
-# Local testing only - requires platform-specific build tools
+# Windows build script for Tauri app
+# Local testing only - requires Windows build environment
 
-echo "🏗️  Building for multiple platforms..."
+echo "🏗️  Building for Windows..."
 echo ""
 
-# Load version managers
+# Load version managers (macOS)
 if [ -f "/opt/homebrew/opt/nvm/nvm.sh" ]; then
   . "/opt/homebrew/opt/nvm/nvm.sh"
 elif [ -f "$HOME/.nvm/nvm.sh" ]; then
   . "$HOME/.nvm/nvm.sh"
-else
-  echo "❌ nvm not found"; exit 1
 fi
 
-eval "$(pyenv init --path)" 2>/dev/null || { echo "❌ pyenv not found"; exit 1; }
-[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env" || { echo "❌ rustup not found"; exit 1; }
+eval "$(pyenv init --path)" 2>/dev/null || true
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
-nvm use 22.23.5 || { echo "❌ Node 22.23.5 not installed"; exit 1; }
-pyenv local 3.11 || { echo "❌ Python 3.11 not installed"; exit 1; }
-
-echo "✅ Tool Versions:"
-echo "  Node: $(node --version)"
-echo "  Python: $(python --version)"
-echo "  Rust: $(rustc --version)"
-echo "  Platforms available: $(rustup target list | grep installed | wc -l) installed"
+echo "📦 Build target: x86_64-pc-windows-msvc"
 echo ""
-
-# Build for each platform
-echo "📦 Available build targets:"
-echo "  macOS:  x86_64-apple-darwin (Intel) + aarch64-apple-darwin (ARM64/M1)"
-echo "  Linux:  x86_64-unknown-linux-gnu"
-echo "  Windows: x86_64-pc-windows-msvc"
+echo "⚠️  Cross-compilation note:"
+echo "  For Windows builds on macOS, you need:"
+echo "  - Visual Studio Build Tools (Windows)"
+echo "  - Or MinGW toolchain"
 echo ""
-echo "Build with: npm run tauri build -- --target <target>"
-echo ""
-echo "Example:"
-echo "  npm run tauri build -- --target x86_64-unknown-linux-gnu"
+echo "Build command:"
 echo "  npm run tauri build -- --target x86_64-pc-windows-msvc"
+echo ""
+echo "Full instructions:"
+echo "  https://tauri.app/docs/getting-started/prerequisites#windows"
