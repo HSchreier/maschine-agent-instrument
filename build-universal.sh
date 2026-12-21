@@ -1,18 +1,20 @@
 #!/bin/bash
 set -e
 
-# Load nvm and pyenv
+# NEVER use system versions - load nvm and pyenv ONLY
 export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
-eval "$(pyenv init --path)" 2>/dev/null || true
+. "$NVM_DIR/nvm.sh" || { echo "❌ nvm not found"; exit 1; }
+eval "$(pyenv init --path)" || { echo "❌ pyenv not found"; exit 1; }
 
-# Set versions
-nvm use 22.23.5 2>/dev/null || true
-pyenv local 3.11 2>/dev/null || true
+# Set to specific versions
+nvm use 22.23.5 || { echo "❌ Node 22.23.5 not installed"; exit 1; }
+pyenv local 3.11 || { echo "❌ Python 3.11 not installed"; exit 1; }
 
+# Verify correct versions
 echo "🏗️  Building universal macOS binary (x86_64 + ARM64)..."
-echo "  Node: $(node --version)"
-echo "  Python: $(python --version)"
+echo "  Node: $(node --version) (from: $(which node))"
+echo "  npm: $(npm --version) (from: $(which npm))"
+echo "  Python: $(python --version) (from: $(which python))"
 echo ""
 
 cd src-tauri
