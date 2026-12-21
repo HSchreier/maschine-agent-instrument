@@ -70,8 +70,9 @@ mkdir -p "$UNIVERSAL_APP/Contents/Resources/mai-backend"
 # Combine app binaries
 lipo -create "$X64_BIN" "$ARM64_BIN" -output "$UNIVERSAL_BIN"
 
-# Combine backend binaries
-lipo -create "$X64_BACKEND" "$ARM64_BACKEND" -output "$UNIVERSAL_BACKEND"
+# Backend is x86_64 only (PyInstaller limitation - builds only on native arch)
+# Just copy the x86_64 backend - runs on ARM64 via Rosetta
+cp "$X64_BACKEND" "$UNIVERSAL_BACKEND"
 
 # Copy resources from x86_64
 cp -r "$X64_APP/Contents/Resources"/* "$UNIVERSAL_APP/Contents/Resources/" 2>/dev/null || true
