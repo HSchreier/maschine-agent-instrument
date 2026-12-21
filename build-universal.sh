@@ -31,15 +31,24 @@ echo ""
 
 cd src-tauri
 
+# Build frontend first
+echo "📦 Building frontend..."
+cd ../frontend
+npm ci --prefer-offline
+npm run build
+cd ../src-tauri
+
 # Build for x86_64
+echo ""
 echo "📦 Building for x86_64-apple-darwin..."
-cargo tauri build --target x86_64-apple-darwin --verbose 2>&1 | tail -20
+npm run tauri build -- --target x86_64-apple-darwin 2>&1 | tail -30
 
 # Build for aarch64
 echo ""
 echo "📦 Building for aarch64-apple-darwin..."
-cargo tauri build --target aarch64-apple-darwin --verbose 2>&1 | tail -20
+npm run tauri build -- --target aarch64-apple-darwin 2>&1 | tail -30
 
 echo ""
 echo "✅ Build complete!"
-echo "📍 Binaries in src-tauri/target/"
+echo "📍 App bundles:"
+ls -lh target/*/release/bundle/macos/Maschine*.app 2>/dev/null || echo "  (binaries in target/*/release/bundle/)"
