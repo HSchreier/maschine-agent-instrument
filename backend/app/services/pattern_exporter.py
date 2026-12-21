@@ -47,6 +47,23 @@ class PatternExporter:
         "Perc"
     ]
 
+    # Instrument-specific note duration ratios (as fraction of step duration)
+    # Kick: longer sustain for depth; Hi-Hat: very short click; etc.
+    INSTRUMENT_DURATIONS = [
+        0.75,  # Kick: 75% of step (longer decay)
+        0.25,  # Snare: 25% of step (punchy)
+        0.1,   # Hi-Hat: 10% of step (crisp click)
+        0.4,   # Tom 1: 40% of step (medium)
+        0.4,   # Tom 2: 40% of step (medium)
+        0.4,   # Tom 3: 40% of step (medium)
+        0.3,   # Clap: 30% of step (decay)
+        0.2,   # Perc: 20% of step (short)
+    ]
+
+    # MIDI timing: 480 ticks per beat provides 5x finer resolution than 96 TPB
+    # This allows sub-millisecond accuracy for drum machines and matches DAW standards
+    TICKS_PER_BEAT = 480
+
     @staticmethod
     def to_json(pattern: Dict[str, Any]) -> str:
         """
@@ -87,10 +104,10 @@ class PatternExporter:
         Export pattern as MIDI file compatible with Maschine.
 
         - Uses MIDI channel 10 (0x9) for drum sounds (GM standard)
-        - Absolute cumulative timing for proper sequencing
-        - 16 steps per bar with 96 ticks per beat (quarter note)
-        - Each step = 24 ticks (1/16 note)
-        - Notes held for 50% of step duration
+        - 480 ticks per beat for sub-millisecond accuracy
+        - 16 steps per bar with 120 ticks per step
+        - Instrument-specific note durations for realistic sound
+        - Proper event ordering with absolute timing conversion
 
         Args:
             pattern: Pattern dict with grid, tempo, style
@@ -108,7 +125,7 @@ class PatternExporter:
         try:
             mid = MidiFile()
             mid.type = 0  # Single track
-            mid.ticks_per_beat = 96
+            mid.ticks_per_beat = PatternExporter.TICKS_PER_BEAT
 
             track = MidiTrack()
             mid.tracks.append(track)
@@ -126,10 +143,9 @@ class PatternExporter:
                 mid.save(file=buffer)
                 return buffer.getvalue()
 
-            # Calculate timing: 16 steps per 4 beats
-            # 96 ticks/beat * 4 beats / 16 steps = 24 ticks per step
-            ticks_per_step = int(96 * 4 / 16)  # 24 ticks
-            note_hold_ticks = int(ticks_per_step * 0.5)  # 50% of step = 12 ticks
+            # Calculate timing: 16 steps per 4 beats at high resolution
+            # 480 ticks/beat * 4 beats / 16 steps = 120 ticks per step
+            ticks_per_step = int(PatternExporter.TICKS_PER_BEAT * 4 / 16)  # 120 ticks
 
             # Build note events with absolute timing
             events = []  # List of (absolute_time, message)
@@ -149,13 +165,17 @@ class PatternExporter:
                     note_num = PatternExporter.MIDI_NOTE_MAP[instrument_idx % 8]
                     velocity_int = int(max(1, min(127, velocity)))
 
+                    # Get instrument-specific duration ratio
+                    duration_ratio = PatternExporter.INSTRUMENT_DURATIONS[instrument_idx % 8]
+                    note_hold_ticks = int(ticks_per_step * duration_ratio)
+
                     # Note on at step start (channel 9 = drum channel)
                     events.append((
                         step_start_time,
                         Message('note_on', note=note_num, velocity=velocity_int, channel=9)
                     ))
 
-                    # Note off after hold time
+                    # Note off after instrument-specific hold time
                     note_off_time = step_start_time + note_hold_ticks
                     events.append((
                         note_off_time,
@@ -264,6 +284,9 @@ class PatternExporter:
         """
         Import pattern from MIDI file bytes.
 
+        Uses absolute timing accumulation to avoid precision loss through
+        integer division. Finds closest grid step for each note event.
+
         Args:
             midi_bytes: MIDI file content as bytes
 
@@ -297,19 +320,26 @@ class PatternExporter:
                 for i in range(8)
             }
 
-            # Parse notes from first track
-            current_step = 0
-            ticks_per_step = int(96 * 4 / 16)  # Assuming 96 ticks per beat
+            # Calculate timing from MIDI file's ticks_per_beat
+            ticks_per_beat = mid.ticks_per_beat or PatternExporter.TICKS_PER_BEAT
+            ticks_per_step = int(ticks_per_beat * 4 / 16)
+
+            # Parse notes from first track using absolute timing
+            absolute_ticks = 0  # Accumulate absolute time, not relative
 
             for msg in mid.tracks[0]:
-                if msg.type == 'note_on' and msg.velocity > 0:
-                    # Find which step and instrument
-                    step = current_step // ticks_per_step
-                    if step < 16:
-                        instrument = note_to_instrument.get(msg.note, 0)
-                        grid[instrument][step] = msg.velocity
+                # Accumulate absolute time from relative message timing
+                absolute_ticks += msg.time
 
-                current_step += msg.time
+                if msg.type == 'note_on' and msg.velocity > 0:
+                    # Find closest grid step (round to nearest step)
+                    # This preserves timing precision without truncation
+                    step = round(absolute_ticks / ticks_per_step)
+
+                    if 0 <= step < 16:
+                        instrument = note_to_instrument.get(msg.note, 0)
+                        # Keep highest velocity if note already exists
+                        grid[instrument][step] = max(grid[instrument][step], msg.velocity)
 
             pattern = {
                 "grid": grid,
@@ -319,7 +349,7 @@ class PatternExporter:
                 "instruments": PatternExporter.INSTRUMENT_NAMES[:len(grid)],
             }
 
-            logger.info(f"Loaded pattern from MIDI: {tempo} BPM")
+            logger.info(f"Loaded pattern from MIDI: {tempo} BPM, {ticks_per_beat} TPB")
             return pattern
 
         except Exception as e:
