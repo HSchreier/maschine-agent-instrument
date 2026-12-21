@@ -3,7 +3,7 @@ import { SendPatternButton } from "../SendPatternButton";
 import styles from "./StatusBar.module.css";
 
 export function StatusBar() {
-  const { status, selectedDevice } = useHardwarePolling();
+  const { status, selectedDevice, error } = useHardwarePolling();
 
   const statusConfig = {
     connected: { icon: "🔌", label: "Connected", color: "--color-success" },
@@ -31,6 +31,11 @@ export function StatusBar() {
       </div>
 
       <div className={styles.right}>
+        {error && (
+          <div className={styles.debugError} title={error}>
+            🐛 {error}
+          </div>
+        )}
         <SendPatternButton pattern={null} />
       </div>
     </div>

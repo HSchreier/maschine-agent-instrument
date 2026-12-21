@@ -72,6 +72,10 @@ class MIDIPatternSender:
             Dict with status, message count, timing info
         """
         try:
+            # Validate MIDI is initialized
+            if self.midi_manager.midiout is None:
+                raise RuntimeError("MIDI output not initialized")
+
             # Validate inputs
             if not self.midi_manager.validate_device(device_id):
                 raise ValueError(f"Invalid device ID: {device_id}")
@@ -83,9 +87,15 @@ class MIDIPatternSender:
             if channels is None:
                 channels = list(range(1, 9))
 
-            # Open device
-            self.midi_manager.midiout.open_port(device_id)
-            self.current_device_id = device_id
+            # Open device - force refresh first to catch hotplug changes
+            try:
+                self.midi_manager.midiout.open_port(device_id)
+                self.current_device_id = device_id
+            except Exception as e:
+                # Likely stale device ID after hotplug - force refresh and retry
+                logger.warning(f"Failed to open device {device_id}: {e}. Refreshing device list...")
+                self.midi_manager.get_available_devices(force_refresh=True)
+                raise ValueError(f"Device {device_id} unavailable or disconnected: {e}")
 
             # Generate MIDI messages
             messages = self._pattern_to_midi_messages(pattern, channels)

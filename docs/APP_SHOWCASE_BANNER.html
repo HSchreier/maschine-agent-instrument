@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App Showcase</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .header h1 {
+      color: white;
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -1px;
+    }
+
+    .header p {
+      color: #B0B8D1;
+      font-size: 18px;
+      font-weight: 400;
+    }
+
+    .accent-line {
+      height: 4px;
+      background: linear-gradient(90deg, #C41E3A, #FFD700, #00D9FF);
+      border-radius: 2px;
+      width: 60px;
+      margin: 20px auto;
+    }
+
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+
+    .screenshot-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      border-radius: 12px;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .screenshot-card:hover {
+      border-color: rgba(255, 215, 0, 0.5);
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .screenshot-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .screenshot-label {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .screenshot-label h3 {
+      color: #FFD700;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .screenshot-label p {
+      color: #B0B8D1;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .features-section {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(0, 217, 255, 0.2);
+      border-radius: 12px;
+      padding: 40px;
+      margin-top: 40px;
+    }
+
+    .features-section h2 {
+      color: #FFD700;
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 30px;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    .features-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-item {
+      background: rgba(255, 255, 255, 0.02);
+      border-left: 4px solid #FFD700;
+      padding: 20px;
+      border-radius: 6px;
+    }
+
+    .feature-item h4 {
+      color: #FFD700;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .feature-item p {
+      color: #B0B8D1;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .cta-button {
+      display: inline-block;
+      background: linear-gradient(90deg, #C41E3A, #FFD700);
+      color: white;
+      padding: 16px 40px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      text-align: center;
+      transition: all 0.3s ease;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(196, 30, 58, 0.3);
+    }
+
+    .cta-container {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .header h1 {
+        font-size: 32px;
+      }
+
+      .screenshots-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .features-section {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🎚️ App Showcase</h1>
+      <div class="accent-line"></div>
+      <p>Professional drum pattern generation in action</p>
+    </div>
+
+    <div class="screenshots-grid">
+      <div class="screenshot-card">
+        <img src="docs/screenshots/desktop.png" alt="Desktop Application">
+        <div class="screenshot-label">
+          <h3>💻 Main Interface</h3>
+          <p>Generate patterns with style selection and real-time preview</p>
+        </div>
+      </div>
+
+      <div class="screenshot-card">
+        <img src="docs/screenshots/expansions.png" alt="Expansions Browser">
+        <div class="screenshot-label">
+          <h3>📚 Expansions Library</h3>
+          <p>Browse 114 official Maschine expansions with search & filter</p>
+        </div>
+      </div>
+
+      <div class="screenshot-card">
+        <img src="docs/screenshots/guide.png" alt="Project Guide">
+        <div class="screenshot-label">
+          <h3>📖 Project Guides</h3>
+          <p>Step-by-step walkthroughs tailored to your style choice</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="features-section">
+      <h2>✨ WHAT YOU GET</h2>
+      <div class="features-list">
+        <div class="feature-item">
+          <h4>🎯 5 PATTERN STYLES</h4>
+          <p>Techno, House, Tech House, Minimal, D&B — all configurable 20–300 BPM</p>
+        </div>
+        <div class="feature-item">
+          <h4>⚡ ULTRA FAST</h4>
+          <p>Pattern generation in <400ms, library queries in <150ms</p>
+        </div>
+        <div class="feature-item">
+          <h4>💾 SAVE/LOAD MIDI</h4>
+          <p>Export as .mid files for any DAW or import MIDI back into app</p>
+        </div>
+        <div class="feature-item">
+          <h4>🔐 PRIVACY FIRST</h4>
+          <p>No tracking, no data collection, GDPR compliant, all local</p>
+        </div>
+        <div class="feature-item">
+          <h4>📚 114 EXPANSIONS</h4>
+          <p>Complete official Maschine library, browsable and searchable</p>
+        </div>
+        <div class="feature-item">
+          <h4>📱 NATIVE APP</h4>
+          <p>Double-click to launch, no terminal, no Docker, no browser tabs</p>
+        </div>
+      </div>
+
+      <div class="cta-container">
+        <a href="https://github.com/HSchreier/maschine-agent-instrument/releases/tag/v0.1.0-beta" class="cta-button">
+          ⬇️ Download v0.1.0 Beta
+        </a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

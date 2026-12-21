@@ -10,6 +10,7 @@ import time
 from typing import Dict, List, Optional
 from dataclasses import dataclass, field
 from datetime import datetime
+from app.services.midi_device_manager import is_maschine_device
 
 logger = logging.getLogger(__name__)
 
@@ -113,7 +114,7 @@ class HardwareMonitor:
             True if at least one Maschine device is connected
         """
         for device in self.devices.values():
-            if device.connected and ('Maschine' in device.name or 'Native Instruments' in device.name):
+            if device.connected and is_maschine_device(device.name):
                 return True
         return False
 
@@ -133,11 +134,7 @@ class HardwareMonitor:
         Returns:
             List of Maschine device info objects
         """
-        maschine_devices = []
-        for device in self.devices.values():
-            if 'Maschine' in device.name or 'Native Instruments' in device.name:
-                maschine_devices.append(device)
-        return maschine_devices
+        return [d for d in self.devices.values() if is_maschine_device(d.name)]
 
     def get_status(self) -> Dict:
         """

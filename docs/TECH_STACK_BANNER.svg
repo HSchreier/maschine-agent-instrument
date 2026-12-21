@@ -1,0 +1,73 @@
+<svg viewBox="0 0 1200 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradTech" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0e27;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1a1f3a;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accentGradTech" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#C41E3A;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00D9FF;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="400" fill="url(#bgGradTech)"/>
+  <rect width="1200" height="6" fill="url(#accentGradTech)"/>
+
+  <!-- Title -->
+  <text x="30" y="50" font-family="system-ui, sans-serif" font-size="32" font-weight="700" fill="#FFFFFF">
+    🛠️ Tech Stack
+  </text>
+
+  <!-- Sections -->
+  <text x="30" y="100" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#FFD700" letter-spacing="1">
+    FRONTEND
+  </text>
+  <text x="30" y="135" font-family="monospace" font-size="13" font-weight="400" fill="#B0B8D1">
+    React 19 • TypeScript 7 • Vite • Vitest • Oxlint • CSS Modules
+  </text>
+
+  <text x="30" y="180" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#FFD700" letter-spacing="1">
+    BACKEND
+  </text>
+  <text x="30" y="215" font-family="monospace" font-size="13" font-weight="400" fill="#B0B8D1">
+    FastAPI • Python 3.11 • SQLAlchemy • Pydantic • pytest • mido (MIDI)
+  </text>
+
+  <text x="30" y="260" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#FFD700" letter-spacing="1">
+    DESKTOP
+  </text>
+  <text x="30" y="295" font-family="monospace" font-size="13" font-weight="400" fill="#B0B8D1">
+    Tauri 2.13 • Rust 1.92 • WebView2 (Windows) • WKWebView (macOS)
+  </text>
+
+  <text x="600" y="100" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#FFD700" letter-spacing="1">
+    TESTING
+  </text>
+  <text x="600" y="135" font-family="monospace" font-size="13" font-weight="400" fill="#B0B8D1">
+    Vitest • pytest • E2E tests • Playwright • 33+ backend tests • 72+ total tests
+  </text>
+
+  <text x="600" y="180" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#FFD700" letter-spacing="1">
+    BUILD & RELEASE
+  </text>
+  <text x="600" y="215" font-family="monospace" font-size="13" font-weight="400" fill="#B0B8D1">
+    npm • Cargo • macOS signing • Code notarization • DMG packaging • GitHub Releases
+  </text>
+
+  <text x="600" y="260" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#FFD700" letter-spacing="1">
+    QUALITY ASSURANCE
+  </text>
+  <text x="600" y="295" font-family="monospace" font-size="13" font-weight="400" fill="#B0B8D1">
+    Prettier • TypeScript strict • Oxlint • Semgrep • Trivy • Gitleaks
+  </text>
+
+  <!-- Bottom accent -->
+  <rect y="394" width="1200" height="6" fill="url(#accentGradTech)"/>
+
+  <!-- Version info -->
+  <text x="1150" y="360" font-family="monospace" font-size="11" font-weight="500" fill="#888" text-anchor="end">
+    Node 22 • Python 3.11 • Rust 1.92
+  </text>
+</svg>

@@ -108,3 +108,38 @@ class TestPatternExporter:
         assert len(PatternExporter.INSTRUMENT_NAMES) == 8
         assert PatternExporter.INSTRUMENT_NAMES[0] == 'Kick'
         assert PatternExporter.INSTRUMENT_NAMES[1] == 'Snare'
+
+    def test_midi_roundtrip(self, sample_pattern):
+        """Test pattern can be exported to MIDI and loaded back"""
+        # Export to MIDI
+        midi_bytes = PatternExporter.to_midi(sample_pattern)
+        assert isinstance(midi_bytes, bytes)
+        assert len(midi_bytes) > 0
+
+        # Load from MIDI
+        loaded = PatternExporter.from_midi(midi_bytes)
+
+        # Verify loaded pattern has correct structure
+        assert 'grid' in loaded
+        assert 'tempo' in loaded
+        assert 'style' in loaded
+        assert 'seed' in loaded
+        assert loaded['tempo'] == sample_pattern['tempo']
+        assert len(loaded['grid']) == 8  # 8 instruments
+        assert len(loaded['grid'][0]) == 16  # 16 steps
+
+    def test_from_midi_preserves_tempo(self, sample_pattern):
+        """Test MIDI load preserves tempo"""
+        midi_bytes = PatternExporter.to_midi(sample_pattern)
+        loaded = PatternExporter.from_midi(midi_bytes)
+
+        assert loaded['tempo'] == 120
+
+    def test_from_midi_returns_valid_pattern(self, sample_pattern):
+        """Test loaded pattern passes validation"""
+        midi_bytes = PatternExporter.to_midi(sample_pattern)
+        loaded = PatternExporter.from_midi(midi_bytes)
+
+        # Remove name and other non-required fields
+        pattern_dict = {k: v for k, v in loaded.items() if k in ['grid', 'tempo', 'style']}
+        assert PatternExporter.validate_pattern(pattern_dict) is True

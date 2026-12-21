@@ -34,6 +34,7 @@ dist/
 .next/
 .nuxt/
 out/
+package-lock.json
 
 # IDE
 .vscode/
@@ -67,3 +68,4 @@ Thumbs.db
 
 # Docker
 docker-compose.override.yml
+package-lock.json

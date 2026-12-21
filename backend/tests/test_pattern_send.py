@@ -245,3 +245,121 @@ class TestPatternSend:
         assert response.status_code == 200
         # Verify MIDI manager was called with the pattern data
         mock_manager.send_pattern.assert_called_once()
+
+
+class TestPatternSaveLoad:
+    """Tests for pattern save/load endpoints."""
+
+    @pytest.fixture
+    def valid_save_pattern(self):
+        """Generate a valid pattern for saving."""
+        return {
+            "style": "minimal",
+            "tempo": 120,
+            "seed": 0,
+            "instruments": ["kick", "snare", "clap", "tom", "perc", "closed_hat", "open_hat", "bass"],
+            "grid": [
+                [100, 0, 80, 0, 100, 0, 100, 0, 100, 0, 100, 0, 100, 0, 100, 0],
+                [0, 0, 100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0, 100, 0],
+                [0, 50, 0, 50, 0, 50, 0, 50, 0, 50, 0, 50, 0, 50, 0, 50],
+                [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            ],
+        }
+
+    def test_save_pattern_success(self, valid_save_pattern):
+        """Test successful pattern save."""
+        response = client.post("/api/v1/patterns/save", json=valid_save_pattern)
+
+        assert response.status_code == 200
+        assert response.headers["content-type"] == "audio/midi"
+        assert len(response.content) > 0
+        # MIDI files start with 'MThd'
+        assert response.content[:4] == b'MThd'
+
+    def test_save_pattern_filename_header(self, valid_save_pattern):
+        """Test save response includes filename."""
+        response = client.post("/api/v1/patterns/save", json=valid_save_pattern)
+
+        assert response.status_code == 200
+        assert "Content-Disposition" in response.headers
+        assert "attachment" in response.headers["Content-Disposition"]
+
+    def test_save_pattern_invalid_pattern(self):
+        """Test save rejects invalid pattern."""
+        invalid_pattern = {"style": "minimal"}  # Missing required fields
+
+        response = client.post("/api/v1/patterns/save", json=invalid_pattern)
+
+        assert response.status_code == 400 or response.status_code == 422
+
+    def test_load_pattern_success(self, valid_save_pattern):
+        """Test successful pattern load."""
+        # First save a pattern
+        save_response = client.post("/api/v1/patterns/save", json=valid_save_pattern)
+        assert save_response.status_code == 200
+        midi_bytes = save_response.content
+
+        # Then load it
+        load_response = client.post(
+            "/api/v1/patterns/load",
+            files={"file": ("test.mid", midi_bytes, "audio/midi")}
+        )
+
+        assert load_response.status_code == 200
+        loaded = load_response.json()
+
+        # Verify loaded pattern structure
+        assert "grid" in loaded
+        assert "tempo" in loaded
+        assert "style" in loaded
+        assert loaded["tempo"] == 120
+
+    def test_load_pattern_grid_structure(self, valid_save_pattern):
+        """Test loaded pattern has correct grid structure."""
+        save_response = client.post("/api/v1/patterns/save", json=valid_save_pattern)
+        midi_bytes = save_response.content
+
+        load_response = client.post(
+            "/api/v1/patterns/load",
+            files={"file": ("test.mid", midi_bytes, "audio/midi")}
+        )
+
+        loaded = load_response.json()
+        assert len(loaded["grid"]) == 8  # 8 instruments
+        assert len(loaded["grid"][0]) == 16  # 16 steps
+
+    def test_load_pattern_no_file(self):
+        """Test load rejects missing file."""
+        response = client.post("/api/v1/patterns/load", files={})
+
+        assert response.status_code == 422
+
+    def test_load_pattern_empty_file(self):
+        """Test load rejects empty file."""
+        response = client.post(
+            "/api/v1/patterns/load",
+            files={"file": ("empty.mid", b"", "audio/midi")}
+        )
+
+        assert response.status_code == 400
+
+    def test_save_load_roundtrip(self, valid_save_pattern):
+        """Test pattern survives save/load roundtrip."""
+        # Save
+        save_response = client.post("/api/v1/patterns/save", json=valid_save_pattern)
+        midi_bytes = save_response.content
+
+        # Load
+        load_response = client.post(
+            "/api/v1/patterns/load",
+            files={"file": ("test.mid", midi_bytes, "audio/midi")}
+        )
+        loaded = load_response.json()
+
+        # Verify key properties preserved
+        assert loaded["tempo"] == valid_save_pattern["tempo"]
+        assert len(loaded["grid"]) == len(valid_save_pattern["grid"])

@@ -1,9 +1,18 @@
 import logging
+import sys
+import threading
 import time
 from typing import Dict, List
 import rtmidi
 
 logger = logging.getLogger(__name__)
+
+
+def is_maschine_device(port_name: str) -> bool:
+    """Check if a port name matches Maschine identifiers (case-insensitive)."""
+    port_lower = port_name.lower()
+    maschine_identifiers = ('maschine', 'native instruments', 'ni maschine')
+    return any(identifier in port_lower for identifier in maschine_identifiers)
 
 
 class MIDIException(Exception):
@@ -33,21 +42,44 @@ class MIDIManager:
     """
 
     REFRESH_INTERVAL = 5.0  # Seconds
-    MASCHINE_BRANDS = ('Maschine', 'Native Instruments')
+    # Maschine device identifiers (case-insensitive)
+    MASCHINE_IDENTIFIERS = (
+        'maschine',
+        'native instruments',
+        'ni maschine',  # Shorthand
+    )
 
     def __init__(self):
         self.cache: Dict = {}
         self._last_refresh = 0.0
         self.midiout = None
+        self._cache_lock = threading.Lock()  # Protect cache from concurrent access
         try:
-            self.midiout = rtmidi.MidiOut()
-            logger.info("MIDI output initialized successfully")
+            # Use CoreMIDI explicitly on macOS for consistency
+            if sys.platform == 'darwin':
+                try:
+                    rtapi = rtmidi.API_COREMIDI
+                    self.midiout = rtmidi.MidiOut(rtapi=rtapi)
+                    logger.info("MIDI output initialized with CoreMIDI on macOS")
+                except AttributeError:
+                    # Fallback if API_COREMIDI not available
+                    self.midiout = rtmidi.MidiOut()
+                    logger.info("MIDI output initialized (default API)")
+            else:
+                self.midiout = rtmidi.MidiOut()
+                logger.info(f"MIDI output initialized for {sys.platform}")
         except Exception as e:
-            logger.warning(f"Failed to initialize MIDI output: {e}. Device detection will work with fallback.")
+            error_msg = str(e).lower()
+            if 'permission' in error_msg or 'access' in error_msg:
+                logger.error(f"MIDI permission denied: {e}. Check System Preferences → Security & Privacy.")
+            elif 'coremidi' in error_msg:
+                logger.error(f"CoreMIDI unavailable: {e}. Install XCode Command Line Tools.")
+            else:
+                logger.warning(f"Failed to initialize MIDI output: {e}")
 
     def get_available_devices(self, force_refresh: bool = False) -> Dict:
         """
-        Get available MIDI devices with caching and hotplug detection.
+        Get available MIDI devices with caching and hotplug detection (thread-safe).
 
         Args:
             force_refresh: Force refresh device list even if cache is valid
@@ -57,60 +89,60 @@ class MIDIManager:
         """
         now = time.time()
 
-        # Check if cache is still valid
-        if not force_refresh and self.cache and (now - self._last_refresh) < self.REFRESH_INTERVAL:
-            return self.cache
+        with self._cache_lock:
+            # Check if cache is still valid
+            if not force_refresh and self.cache and (now - self._last_refresh) < self.REFRESH_INTERVAL:
+                return self.cache
 
-        # Return empty list if MIDI output not initialized
-        if self.midiout is None:
-            logger.warning("MIDI output not initialized - returning empty device list")
-            self.cache = {
-                'devices': [],
-                'maschine_devices': [],
-                'timestamp': now
-            }
-            self._last_refresh = now
-            return self.cache
+            # Return empty list if MIDI output not initialized, but DON'T cache it
+            # (user may grant permissions or reconnect later)
+            if self.midiout is None:
+                logger.warning("MIDI output not initialized - cannot enumerate devices")
+                return {
+                    'devices': [],
+                    'maschine_devices': [],
+                    'timestamp': now
+                }
 
-        # Refresh device list
-        try:
-            ports = self.midiout.get_ports()
-            maschine_devices = self._filter_maschine(ports)
+            # Refresh device list
+            try:
+                ports = self.midiout.get_ports()
+                maschine_devices = self._filter_maschine(ports)
 
-            self.cache = {
-                'devices': [
-                    {
-                        'id': i,
-                        'name': port,
-                        'vendor': 'Native Instruments',
-                        'connected': True,
-                        'type': 'maschine'
-                    }
-                    for i, port in enumerate(ports)
-                ],
-                'maschine_devices': maschine_devices,
-                'timestamp': now
-            }
-            self._last_refresh = now
+                self.cache = {
+                    'devices': [
+                        {
+                            'id': i,
+                            'name': port,
+                            'vendor': 'Native Instruments',
+                            'connected': True,
+                            'type': 'maschine'
+                        }
+                        for i, port in enumerate(ports)
+                    ],
+                    'maschine_devices': maschine_devices,
+                    'timestamp': now
+                }
+                self._last_refresh = now
 
-            logger.info(f"Device refresh: {len(ports)} total, {len(maschine_devices)} Maschine devices")
-            return self.cache
+                logger.info(f"Device refresh: {len(ports)} total, {len(maschine_devices)} Maschine devices")
+                return self.cache
 
-        except Exception as e:
-            logger.error(f"Failed to enumerate MIDI devices: {e}")
-            # Return empty cache on error
-            self.cache = {
-                'devices': [],
-                'maschine_devices': [],
-                'timestamp': now
-            }
-            return self.cache
+            except Exception as e:
+                logger.error(f"Failed to enumerate MIDI devices: {e}")
+                # Return empty on error (don't cache)
+                return {
+                    'devices': [],
+                    'maschine_devices': [],
+                    'timestamp': now
+                }
 
     def _filter_maschine(self, ports: List[str]) -> List[Dict]:
-        """Filter for Native Instruments Maschine devices."""
+        """Filter for Native Instruments Maschine devices (case-insensitive)."""
         maschine_devices = []
         for i, port in enumerate(ports):
-            if any(brand in port for brand in self.MASCHINE_BRANDS):
+            # Use shared filter function for consistency
+            if is_maschine_device(port):
                 maschine_devices.append({
                     'id': i,
                     'name': port,
@@ -143,8 +175,8 @@ class MIDIManager:
         if self.midiout is None:
             raise MIDISendError("MIDI output not initialized")
 
-        # Validate device
-        devices = self.get_available_devices()
+        # Force refresh device list immediately before send to catch hotplug changes
+        devices = self.get_available_devices(force_refresh=True)
         if device_id >= len(devices['devices']):
             msg = f"Device {device_id} not found "
             msg += f"(only {len(devices['devices'])} devices available)"
@@ -169,7 +201,6 @@ class MIDIManager:
                 if delay_ms > 0:
                     time.sleep(delay_ms / 1000.0)
 
-            self.midiout.close_port()
             logger.info(f"Successfully sent {len(messages)} MIDI messages to device {device_id}")
 
             return {

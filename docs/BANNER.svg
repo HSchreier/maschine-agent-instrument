@@ -1,0 +1,74 @@
+<svg viewBox="0 0 1200 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0e27;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1a1f3a;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#C41E3A;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00D9FF;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="300" fill="url(#bgGradient)"/>
+
+  <!-- Accent bar at top -->
+  <rect width="1200" height="6" fill="url(#accentGradient)"/>
+
+  <!-- Logo area background -->
+  <circle cx="150" cy="150" r="90" fill="#FFD700" opacity="0.08" filter="url(#glow)"/>
+
+  <!-- Logo SVG embedded -->
+  <g transform="translate(80, 80)">
+    <!-- Device body -->
+    <rect x="35" y="45" width="130" height="110" rx="8" fill="none" stroke="#FFD700" stroke-width="2.5" opacity="0.8"/>
+    <!-- Top panel with gradient -->
+    <rect x="35" y="45" width="130" height="25" rx="8" fill="url(#accentGradient)" opacity="0.3"/>
+    <text x="100" y="62" font-family="monospace" font-size="10" font-weight="bold" fill="#FFD700" text-anchor="middle">MAI</text>
+    <!-- Pad grid -->
+    <circle cx="62" cy="85" r="8" fill="#C41E3A" opacity="0.9"/>
+    <circle cx="100" cy="85" r="8" fill="#FFD700" opacity="0.8"/>
+    <circle cx="138" cy="85" r="8" fill="#00D9FF" opacity="0.7"/>
+    <circle cx="62" cy="115" r="8" fill="#FF8C00" opacity="0.95"/>
+    <circle cx="100" cy="115" r="8" fill="#FFD700" opacity="0.85"/>
+    <circle cx="138" cy="115" r="8" fill="#00D9FF" opacity="0.75"/>
+  </g>
+
+  <!-- Main heading -->
+  <text x="320" y="110" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="700" fill="#FFFFFF" letter-spacing="-1">
+    Maschine Agent
+  </text>
+  <text x="320" y="160" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="700" fill="url(#accentGradient)" letter-spacing="-1">
+    Instrument
+  </text>
+
+  <!-- Tagline -->
+  <text x="320" y="200" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="400" fill="#B0B8D1" letter-spacing="0.5">
+    Professional drum patterns for Native Instruments Maschine
+  </text>
+
+  <!-- Features bar -->
+  <text x="320" y="245" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" fill="#FFD700">
+    ✓ 5 Styles  ✓ 114 Expansions  ✓ MIDI Export/Import  ✓ Pattern Preview
+  </text>
+
+  <!-- Version badge -->
+  <g transform="translate(1020, 20)">
+    <rect width="160" height="40" rx="6" fill="#FFD700" opacity="0.1" stroke="#FFD700" stroke-width="1.5"/>
+    <text x="80" y="28" font-family="monospace" font-size="14" font-weight="600" fill="#FFD700" text-anchor="middle">
+      Beta v0.1.0
+    </text>
+  </g>
+
+  <!-- Bottom accent bar -->
+  <rect y="294" width="1200" height="6" fill="url(#accentGradient)"/>
+</svg>
