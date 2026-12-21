@@ -1,20 +1,30 @@
 #!/bin/bash
 set -e
 
-# NEVER use system versions - load nvm and pyenv ONLY
+# NEVER use system versions - load ALL version managers
 export NVM_DIR="$HOME/.nvm"
 . "$NVM_DIR/nvm.sh" || { echo "❌ nvm not found"; exit 1; }
 eval "$(pyenv init --path)" || { echo "❌ pyenv not found"; exit 1; }
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env" || { echo "❌ rustup not found"; exit 1; }
 
 # Set to specific versions
 nvm use 22.23.5 || { echo "❌ Node 22.23.5 not installed"; exit 1; }
 pyenv local 3.11 || { echo "❌ Python 3.11 not installed"; exit 1; }
 
-# Verify correct versions
+# Verify correct versions (must be from managed paths, not system)
 echo "🏗️  Building universal macOS binary (x86_64 + ARM64)..."
-echo "  Node: $(node --version) (from: $(which node))"
-echo "  npm: $(npm --version) (from: $(which npm))"
-echo "  Python: $(python --version) (from: $(which python))"
+echo ""
+echo "✅ Tool Versions:"
+echo "  Node: $(node --version)"
+echo "    Path: $(which node)"
+echo "  npm: $(npm --version)"
+echo "    Path: $(which npm)"
+echo "  Python: $(python --version)"
+echo "    Path: $(which python)"
+echo "  Rust: $(rustc --version)"
+echo "    Path: $(which rustc)"
+echo "  Cargo: $(cargo --version)"
+echo "    Path: $(which cargo)"
 echo ""
 
 cd src-tauri

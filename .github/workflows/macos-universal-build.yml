@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup nvm and pyenv
+      - name: Setup version managers (nvm, pyenv, rustup)
         run: |
           # Install version managers
           brew install nvm pyenv
@@ -37,21 +37,20 @@ jobs:
           # Set as default for all subsequent steps
           echo "$HOME/.nvm/versions/node/v22.23.5/bin" >> $GITHUB_PATH
           echo "$HOME/.pyenv/versions/3.11.*/bin" >> $GITHUB_PATH
+          echo "$HOME/.cargo/bin" >> $GITHUB_PATH
 
-          # Verify
+          # Setup Rust using rustup
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain stable
+          source $HOME/.cargo/env
+          rustup target add x86_64-apple-darwin aarch64-apple-darwin
+
+          # Verify all versions
+          echo "✅ Tools installed:"
           node --version
           npm --version
           python --version
-
-      - name: Setup Rust
-        uses: actions-rs/toolchain@v1
-        with:
-          toolchain: stable
-          override: true
-
-      - name: Add Rust targets
-        run: |
-          rustup target add x86_64-apple-darwin aarch64-apple-darwin
+          rustc --version
+          cargo --version
 
       - name: Build Frontend
         run: |
