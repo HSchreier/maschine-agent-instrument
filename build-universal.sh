@@ -49,7 +49,7 @@ npm run tauri build -- --target aarch64-apple-darwin 2>&1 | tail -20
 
 # Create universal binary
 echo ""
-echo "🔗 Creating universal binary with lipo..."
+echo "🔗 Creating universal binaries with lipo..."
 
 X64_APP="target/x86_64-apple-darwin/release/bundle/macos/Maschine Agent Instrument.app"
 ARM64_APP="target/aarch64-apple-darwin/release/bundle/macos/Maschine Agent Instrument.app"
@@ -59,12 +59,19 @@ X64_BIN="$X64_APP/Contents/MacOS/app"
 ARM64_BIN="$ARM64_APP/Contents/MacOS/app"
 UNIVERSAL_BIN="$UNIVERSAL_APP/Contents/MacOS/app"
 
+X64_BACKEND="$X64_APP/Contents/Resources/mai-backend/mai-backend"
+ARM64_BACKEND="$ARM64_APP/Contents/Resources/mai-backend/mai-backend"
+UNIVERSAL_BACKEND="$UNIVERSAL_APP/Contents/Resources/mai-backend/mai-backend"
+
 # Copy x86_64 build as base
 mkdir -p "$UNIVERSAL_APP/Contents/MacOS"
-mkdir -p "$UNIVERSAL_APP/Contents/Resources"
+mkdir -p "$UNIVERSAL_APP/Contents/Resources/mai-backend"
 
-# Combine binaries
+# Combine app binaries
 lipo -create "$X64_BIN" "$ARM64_BIN" -output "$UNIVERSAL_BIN"
+
+# Combine backend binaries
+lipo -create "$X64_BACKEND" "$ARM64_BACKEND" -output "$UNIVERSAL_BACKEND"
 
 # Copy resources from x86_64
 cp -r "$X64_APP/Contents/Resources"/* "$UNIVERSAL_APP/Contents/Resources/" 2>/dev/null || true
