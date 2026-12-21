@@ -11,14 +11,14 @@
 [![Frontend Tests](https://img.shields.io/badge/Frontend%20Tests-78%2F95%20passing-brightgreen)](frontend)
 [![Coverage](https://img.shields.io/badge/Coverage-98%25-brightgreen)](#-performance)
 [![Security](https://img.shields.io/badge/Security-PASSING-brightgreen)](https://github.com/HSchreier/maschine-agent-instrument/actions/workflows/security.yml)
-[![macOS Signing](https://img.shields.io/badge/macOS-Signed%20%26%20Notarized-blue)](https://github.com/HSchreier/maschine-agent-instrument/actions/workflows/macos-sign.yml)
+[![macOS Compatible](https://img.shields.io/badge/macOS-Compatible-blue)](#-quick-start)
 [![Node](https://img.shields.io/badge/Node-22-green.svg)](#-tech-stack--infrastructure)
 [![Python](https://img.shields.io/badge/Python-3.11-blue.svg)](#-tech-stack--infrastructure)
 [![Rust](https://img.shields.io/badge/Rust-1.92-orange.svg)](#-tech-stack--infrastructure)
 [![GitHub Stars](https://img.shields.io/github/stars/HSchreier/maschine-agent-instrument?style=flat&logo=github)](https://github.com/HSchreier/maschine-agent-instrument/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-[**Download v0.1.0**](https://github.com/HSchreier/maschine-agent-instrument/releases/tag/v0.1.0-beta) • [**Quick Start**](QUICKSTART.md) • [**Docs**](#-complete-documentation) • [**Issues**](https://github.com/HSchreier/maschine-agent-instrument/issues)
+[**Download v0.1.1**](https://github.com/HSchreier/maschine-agent-instrument/releases/tag/v0.1.1) • [**Quick Start**](QUICKSTART.md) • [**Docs**](#-complete-documentation) • [**Issues**](https://github.com/HSchreier/maschine-agent-instrument/issues)
 
 </div>
 
@@ -64,11 +64,10 @@ Manual Maschine workflows—kit selection, sequencing, iteration—consume **1�
 
 ```bash
 # 1. Download from:
-# https://github.com/HSchreier/maschine-agent-instrument/releases/tag/v0.1.0-beta
+# https://github.com/HSchreier/maschine-agent-instrument/releases/tag/v0.1.1
 #
 # Choose either:
-#   - Maschine.Agent.Instrument.zip (22.5 MB)
-#   - Maschine.Agent.Instrument_0.1.0_x64.dmg (21.7 MB)
+#   - Maschine.Agent.Instrument_0.1.0_x64.dmg (macOS installer)
 
 # 2a. If ZIP: Extract and double-click the app
 # 2b. If DMG: Open DMG and drag app to Applications folder
