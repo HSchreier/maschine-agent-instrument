@@ -28,9 +28,19 @@ echo "  Python: $(python --version) ($(which python))"
 echo "  Rust: $(rustc --version) ($(which rustc))"
 echo ""
 
-cd src-tauri
+# CRITICAL: Rebuild Python backend FIRST with latest code
+echo "📦 Building Python backend..."
+cd backend
+python -m pip install -q pyinstaller
+pyinstaller backend/main.py \
+  --name mai-backend \
+  --onefile \
+  --distpath ../src-tauri/resources \
+  2>&1 | grep -E "INFO|ERROR|completed|wrote" | tail -5
+cd ../src-tauri
 
-# Build frontend once
+# Build frontend
+echo ""
 echo "📦 Building frontend..."
 cd ../frontend
 npm ci --prefer-offline
