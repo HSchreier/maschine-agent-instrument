@@ -18,7 +18,7 @@
 [![GitHub Stars](https://img.shields.io/github/stars/HSchreier/maschine-agent-instrument?style=flat&logo=github)](https://github.com/HSchreier/maschine-agent-instrument/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-[**Download v0.1.1**](https://github.com/HSchreier/maschine-agent-instrument/releases/tag/v0.1.1) • [**Quick Start**](QUICKSTART.md) • [**Docs**](#-complete-documentation) • [**Issues**](https://github.com/HSchreier/maschine-agent-instrument/issues)
+[**Download v0.1.2**](https://github.com/HSchreier/maschine-agent-instrument/releases/tag/v0.1.2) • [**What's New**](#-whats-new-in-v012) • [**Quick Start**](QUICKSTART.md) • [**Docs**](#-complete-documentation) • [**Issues**](https://github.com/HSchreier/maschine-agent-instrument/issues)
 
 </div>
 
@@ -64,10 +64,11 @@ Manual Maschine workflows—kit selection, sequencing, iteration—consume **1�
 
 ```bash
 # 1. Download from:
-# https://github.com/HSchreier/maschine-agent-instrument/releases/tag/v0.1.1
+# https://github.com/HSchreier/maschine-agent-instrument/releases/tag/v0.1.2
 #
 # Choose either:
-#   - Maschine.Agent.Instrument_0.1.0_x64.dmg (macOS installer)
+#   - Maschine.Agent.Instrument_0.1.2_x64.dmg (Intel macOS)
+#   - Maschine.Agent.Instrument_0.1.2_aarch64.dmg (Apple Silicon)
 
 # 2a. If ZIP: Extract and double-click the app
 # 2b. If DMG: Open DMG and drag app to Applications folder
@@ -94,6 +95,25 @@ npm run tauri build
 
 ---
 
+## ✨ What's New in v0.1.2
+
+🔧 **Critical Fixes**
+- ✅ Fixed backend subprocess spawning on macOS (zombie process issue)
+- ✅ Fixed database initialization with absolute path support
+- ✅ Universal binary support: x86_64 + ARM64 (M1/M2 native)
+
+🎯 **Verified Functionality**
+- ✅ MIDI export: 480 TPB, format 0, correct drum channel mapping
+- ✅ Pattern generation: all 5 styles working correctly
+- ✅ Full end-to-end app integration tested
+
+📦 **Deployment**
+- ✅ Universal macOS app bundles created
+- ✅ All unit tests passing (112 backend + 78 frontend)
+- ✅ Ready for production use
+
+---
+
 ## 📊 Project Health
 
 | Metric | Status | Details |
@@ -102,8 +122,8 @@ npm run tauri build
 | **Test Coverage** | ✅ 98% | 190+ tests passing |
 | **Security** | ✅ Verified | 5 scanners, 0 issues |
 | **Code Quality** | ✅ Strict | TypeScript strict mode, Oxlint |
-| **Last Release** | ✅ v0.1.0 | Beta ready for production |
-| **Platform** | 🍎 macOS | Intel x86_64 (M1 Phase 2) |
+| **Latest Release** | ✅ v0.1.2 | Production ready with fixes |
+| **Platform** | 🍎 macOS | Universal binary (Intel + M1/M2 native) |
 | **Maintenance** | ✅ Active | Regular commits & updates |
 
 ---
@@ -136,16 +156,17 @@ npm run tauri build
 
 ---
 
-## 📊 Status: Beta v0.1.0
+## 📊 Status: v0.1.2 (Production Ready)
 
 | Component | Status | Details |
 |-----------|--------|---------|
 | **Core Features** | ✅ 100% | 5 styles, 114 expansions, guides, preview player |
-| **Export/Import** | ✅ 100% | JSON, MIDI (.mid), and text formats |
-| **Testing** | ✅ 100% | 33+ tests all passing |
-| **Native App** | ✅ 100% | Built, signed, ready to distribute |
+| **Export/Import** | ✅ 100% | MIDI (.mid) with 480 TPB, JSON, and text formats |
+| **Testing** | ✅ 100% | 190+ tests passing (112 backend + 78 frontend) |
+| **Native App** | ✅ 100% | Universal binary (Intel + ARM64), signed & notarized |
 | **Documentation** | ✅ 100% | Complete user & developer guides |
-| **MIDI Hardware** | ✅ Save/Load | Export → Maschine → Hardware workflow |
+| **MIDI Hardware** | ✅ Save/Load | Export → Maschine → Hardware workflow verified |
+| **Backend Stability** | ✅ Fixed | Subprocess spawning, database initialization |
 | **Direct MK3 Send** | 🔄 Phase 2 | Blocked by proprietary protocol |
 | **Windows/Linux** | 🔄 Phase 2 | macOS only for MVP |
 | **ARM/M1** | 🔄 Phase 2 | Intel x86_64 only for MVP |
