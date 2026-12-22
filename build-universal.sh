@@ -31,12 +31,7 @@ echo ""
 # CRITICAL: Rebuild Python backend FIRST with latest code
 echo "📦 Building Python backend..."
 cd backend
-python -m pip install -q pyinstaller
-pyinstaller backend/main.py \
-  --name mai-backend \
-  --onefile \
-  --distpath ../src-tauri/resources \
-  2>&1 | grep -E "INFO|ERROR|completed|wrote" | tail -5
+bash build_sidecar.sh 2>&1 | tail -10
 cd ../src-tauri
 
 # Build frontend

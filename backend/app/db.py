@@ -1,8 +1,14 @@
 import os
+from pathlib import Path
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./maschine_app.db")
+# Use XDG data home or fallback to home directory for database
+db_dir = Path(os.getenv("XDG_DATA_HOME", Path.home() / ".local/share")) / "maschine_agent_instrument"
+db_dir.mkdir(parents=True, exist_ok=True)
+db_path = db_dir / "maschine_app.db"
+
+DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{db_path}")
 
 engine = create_engine(
     DATABASE_URL,

@@ -1,4 +1,5 @@
-use std::process::{Child, Command};
+use std::fs::OpenOptions;
+use std::process::{Child, Command, Stdio};
 use std::sync::Mutex;
 
 use tauri::Manager;
@@ -21,12 +22,41 @@ fn spawn_backend(app: &tauri::AppHandle) -> Result<Child, Box<dyn std::error::Er
         return Err(format!("Backend executable not found at {:?}", backend_exe).into());
     }
 
-    let child = Command::new(&backend_exe)
+    // Redirect output to temp files for debugging
+    let log_file = "/tmp/mai-backend.log";
+    let stdout = OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(log_file)
+        .unwrap_or_else(|_| std::fs::File::open("/dev/null").unwrap());
+    let stderr = stdout.try_clone().unwrap_or_else(|_| std::fs::File::open("/dev/null").unwrap());
+
+    let mut child = Command::new(&backend_exe)
         .arg(BACKEND_PORT.to_string())
+        .current_dir(std::env::var("HOME").unwrap_or_else(|_| "/tmp".to_string()))
+        .stdout(Stdio::from(stdout))
+        .stderr(Stdio::from(stderr))
+        .stdin(Stdio::null())
         .spawn()
         .map_err(|e| format!("Failed to spawn backend: {}", e))?;
 
-    log::info!("backend process spawned successfully, PID: {:?}", child.id());
+    let pid = child.id();
+    log::info!("backend process spawned successfully, PID: {:?}", pid);
+
+    // Give it a moment to start, then check if still running
+    std::thread::sleep(std::time::Duration::from_millis(500));
+    match child.try_wait() {
+        Ok(Some(status)) => {
+            log::error!("backend process exited immediately with status: {:?}", status);
+            return Err(format!("Backend exited immediately: {:?}", status).into());
+        }
+        Ok(None) => {
+            log::info!("backend still running after startup");
+        }
+        Err(e) => {
+            log::error!("error checking backend status: {}", e);
+        }
+    }
 
     Ok(child)
 }
